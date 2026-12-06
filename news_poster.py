@@ -436,7 +436,16 @@ def run(cfg, page_id, token, dry):
                     time.sleep(8)
                     continue
                 log(f"⚠️  {f['name']} failed: {e}")
+    ist_today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+    done_today = sum(1 for e in state.get("log", [])
+                     if (datetime.fromisoformat(e["t"]) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d") == ist_today)
+    cap = cfg.get("max_posts_per_day", 0)
+    if cap and done_today >= cap:
+        log(f"Daily limit reached ({done_today}/{cap}) — not posting more today.")
+        return 0
     picks = pick_items(cfg, state, items)
+    if cap:
+        picks = picks[: max(0, cap - done_today)]
     if not picks:
         log("Nothing new to post.")
         return 0
