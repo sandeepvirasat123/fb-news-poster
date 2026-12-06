@@ -66,7 +66,9 @@
     "brand_name": "CricketFeverZone",
     "tagline": "YOUR DAILY DOSE OF CRICKET",
     "follow_line": "FOLLOW FOR ALL CRICKET UPDATES",
-    "banner_color": "#D3121B"
+    "banner_color": "#D3121B",
+    "style": "clean",
+    "follow_short": "Follow for daily cricket updates"
   },
   "questions": [
     "आपकी क्या राय है? 👇 कमेंट में बताइए",

@@ -94,7 +94,7 @@ def ai_image(title, extra_prompt=""):
     prompt = (f"{scene}, dramatic night atmosphere, glowing floodlights, orange embers and sparks floating in the air, "
               f"stormy cinematic sky, dark moody colour grade, photorealistic, wide shot, no text, no logos, "
               f"no watermark, no close-up faces {extra_prompt}").strip()
-    params = {"width": 1080, "height": 1080, "nologo": "true", "seed": random.randint(1, 10**6), "model": "flux"}
+    params = {"width": 1080, "height": 1350, "nologo": "true", "seed": random.randint(1, 10**6), "model": "flux"}
     tok = os.environ.get("POLLINATIONS_TOKEN", "").strip()
     if tok:
         params["token"] = tok
@@ -225,7 +225,7 @@ def _fit(draw, text, font_name, max_w, max_lines, start, smallest):
         size -= 4
 
 
-def _design_background():
+def _design_background(W=1080, H=1080):
     bg = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(bg)
     for y in range(H):
@@ -284,7 +284,8 @@ def _logo_icon(canvas, x, y, size, accent):
     return size
 
 
-def make_poster(item, cfg, bg=None, ai_bg=False):
+def make_poster_bold(item, cfg, bg=None, ai_bg=False):
+    W, H = 1080, 1080
     accent = _hex(cfg.get("accent", "#FFC400"))
     red = _hex(cfg.get("banner_color", "#D3121B"))
     label, main, sub, details = plan_text(item)
@@ -399,3 +400,84 @@ def make_poster(item, cfg, bg=None, ai_bg=False):
     out = io.BytesIO()
     canvas.save(out, "JPEG", quality=93, optimize=True)
     return out.getvalue()
+
+
+def make_poster_clean(item, cfg, bg=None, ai_bg=False):
+    """Clean photo post, 1080x1350 (4:5 = biggest size in the Facebook feed)."""
+    W, H = 1080, 1350
+    accent = _hex(cfg.get("accent", "#FFC400"))
+    red = _hex(cfg.get("banner_color", "#D3121B"))
+    label = plan_text(item)[0]
+    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]).strip()
+    title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)
+    hindi = has_hindi(title)
+
+    canvas = _design_background(W, H) if bg is None else _cover(bg, W, H)
+    canvas = ImageEnhance.Contrast(canvas).enhance(1.06)
+    canvas = ImageEnhance.Color(canvas).enhance(1.08)
+    # gradients: light at top (for logo), strong at bottom (for headline)
+    m = Image.new("L", (1, H))
+    for y in range(H):
+        top = max(0.0, 1 - y / 220) * 150
+        bot = max(0.0, (y - H * 0.42) / (H * 0.58)) ** 1.3 * 250
+        m.putpixel((0, y), int(min(250, top + bot)))
+    canvas = Image.composite(Image.new("RGB", (W, H), (6, 8, 14)), canvas, m.resize((W, H)))
+    d = ImageDraw.Draw(canvas)
+
+    # top: logo + name, date on the right
+    iw = _logo_icon(canvas, 44, 40, 64, accent)
+    d = ImageDraw.Draw(canvas)
+    name_f = _font("FiraSans-BlackItalic.ttf", 46)
+    _shadow_text(canvas, (44 + iw + 14, 72), cfg.get("brand_name", "CricketFeverZone"), name_f,
+                 (255, 255, 255), blur=4, offset=(2, 3), anchor="lm")
+    ist = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    df = _font("FiraSans-SemiBold.ttf", 30)
+    ds = f"{ist:%d %b %Y}"
+    dw = ImageDraw.Draw(canvas).textlength(ds, font=df)
+    d = ImageDraw.Draw(canvas)
+    d.rounded_rectangle([W - 44 - dw - 36, 50, W - 44, 96], radius=23, fill=(0, 0, 0, 0), outline=(255, 255, 255), width=2)
+    d.text((W - 44 - dw / 2 - 18, 73), ds, font=df, fill=(255, 255, 255), anchor="mm")
+
+    # headline block, bottom-aligned
+    maxw = W - 2 * 64
+    if hindi:
+        hf, lines, size = _fit(d, title, "Poppins-Bold.ttf", maxw, 4, 76, 50)
+        lh = int(size * 1.42)
+    else:
+        hf, lines, size = _fit(d, title, "FiraSans-BlackItalic.ttf", maxw, 4, 98, 52)
+        lh = int(size * 1.12)
+    if len(_wrap(d, title, hf, maxw)) > len(lines):
+        lines[-1] = lines[-1].rstrip(".,;:") + "…"
+    footer_y = H - 92
+    y_end = footer_y - 40
+    y0 = y_end - lh * len(lines)
+
+    # label pill
+    lf = _font("FiraSans-BlackItalic.ttf", 36)
+    lw = d.textlength(label, font=lf)
+    py = y0 - 84
+    d.rounded_rectangle([64, py, 64 + lw + 44, py + 58], radius=10, fill=red)
+    d.text((64 + 22, py + 29), label, font=lf, fill=(255, 255, 255), anchor="lm")
+
+    for i, line in enumerate(lines):
+        col = accent if i == 0 else (255, 255, 255)  # first line in yellow for punch
+        _shadow_text(canvas, (64, y0 + i * lh), line, hf, col, blur=5, offset=(2, 4), anchor="la")
+    d = ImageDraw.Draw(canvas)
+
+    # slim footer
+    d.line([(64, footer_y), (W - 64, footer_y)], fill=accent, width=3)
+    ff = _font("FiraSans-SemiBold.ttf", 28)
+    src = f"Source: {item.get('source', '')}" + ("  •  AI image" if ai_bg else "")
+    d.text((64, footer_y + 44), src, font=ff, fill=(200, 200, 200), anchor="lm")
+    fl = cfg.get("follow_short", "Follow for daily cricket updates")
+    d.text((W - 64, footer_y + 44), fl, font=ff, fill=accent, anchor="rm")
+
+    out = io.BytesIO()
+    canvas.save(out, "JPEG", quality=93, optimize=True)
+    return out.getvalue()
+
+
+def make_poster(item, cfg, bg=None, ai_bg=False):
+    if cfg.get("style", "clean") == "bold":
+        return make_poster_bold(item, cfg, bg, ai_bg)
+    return make_poster_clean(item, cfg, bg, ai_bg)
