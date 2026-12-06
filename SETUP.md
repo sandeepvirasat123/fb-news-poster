@@ -1,0 +1,85 @@
+# CricketFeverZone Auto-Poster — Setup (one time, ~20 minutes, 100% free)
+
+Once set up, it runs every hour on GitHub's servers (your laptop can be off),
+picks the newest cricket news from the feeds in `config.json`, and posts 2 stories per
+run to your Facebook Page. It never posts the same story twice.
+
+---
+
+## Step 0 — Create the Page (2 min)
+Facebook does not let apps create Pages, so do this by hand: Facebook app → Menu → **Pages → Create** → name **CricketFeverZone** → category **Sports & Recreation** (or *Fan Page*) → add a profile picture + cover → Create. Use this Page in Step 2.
+
+## Step 1 — Create a Meta app (5 min)
+1. Open https://developers.facebook.com → log in with the account that is **admin of your Page**.
+2. **My Apps → Create App** → use case: **"Manage everything on your Page"** (or type *Business*) → give it a name like `My News Poster` → Create.
+3. In the app: **App settings → Basic** → copy **App ID** and **App Secret** (keep the secret private).
+
+> You do NOT need App Review: you are an admin of both the app and the Page, so it works for your own Page while the app stays in development mode.
+
+## Step 2 — Get a never-expiring Page token (5 min)
+1. Open **Graph API Explorer**: https://developers.facebook.com/tools/explorer
+2. Top right: choose your app. Under **Permissions** add:
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_metadata`
+3. Click **Generate Access Token** → allow → **select your news Page** in the popup.
+4. Copy the token shown (this is a *short* user token, valid ~1 hour).
+5. Turn it into a permanent Page token. On any computer with Python:
+   ```bash
+   # Windows PowerShell: use  $env:FB_APP_ID="..."  instead of export
+   export FB_APP_ID="your app id"
+   export FB_APP_SECRET="your app secret"
+   export FB_USER_TOKEN="token from step 4"
+   python news_poster.py --get-token
+   ```
+   It prints each Page with its **FB_PAGE_ID** and **FB_PAGE_TOKEN** (never expires).
+
+   *(No Python handy? You can open Google Colab, upload `news_poster.py` + `config.json`, and run the same thing with `os.environ[...] = ...`.)*
+
+## Step 3 — Put it on GitHub (5 min)
+1. Create a new **private** repo, e.g. `fb-news-poster` (or a folder in your existing repo).
+2. Upload: `news_poster.py`, `config.json`, and `.github/workflows/news-poster.yml`
+   (keep the `.github/workflows/` folder path exactly).
+3. Repo → **Settings → Secrets and variables → Actions → New repository secret**:
+   - `FB_PAGE_ID` = the Page ID
+   - `FB_PAGE_TOKEN` = the Page token
+4. Repo → **Settings → Actions → General → Workflow permissions** → choose **Read and write** → Save.
+
+## Step 4 — Check, then go live
+1. Repo → **Actions** tab → *FB News Auto-Poster* → **Run workflow** → mode `check` → Run.
+   Open the run log. You want to see:
+   ```
+   ✅ Token works for Page: <your page>
+   ✅ Permissions: ... pages_manage_posts ...
+   ✅ Token never expires
+   ✅ Google News India (Hindi): 38 items ...
+   ```
+2. Run again with mode `dry-run` → the log shows the exact posts it would make.
+3. Run with mode `post` → check your Page. 🎉
+4. From now on it runs **every hour automatically**.
+
+---
+
+## Customize (edit `config.json` on GitHub)
+| Setting | What it does |
+|---|---|
+| `feeds` | News sources. Any RSS URL works. Topic feed from Google News: `https://news.google.com/rss/search?q=cricket&hl=hi&gl=IN&ceid=IN:hi` (change `cricket`) |
+| `max_posts_per_run` | Posts per hour (default 2 → ~48/day). Keep it ≤3 so FB doesn't treat the Page as spam. |
+| `max_age_hours` | Ignore news older than this |
+| `include_keywords` | Only post stories containing one of these words (empty = everything) |
+| `exclude_keywords` | Never post stories with these words |
+| `post_style` | `"link"` = link post with preview card (default). `"photo"` = posts the article image with caption |
+| `post_template` | Text layout. Placeholders: `{title}` `{summary}` `{source}` `{link}` `{hashtags}` |
+| `hashtags` | Added to every post |
+
+Change how often it runs: edit the `cron:` line in `.github/workflows/news-poster.yml`
+(`"17 */2 * * *"` = every 2 hours, `"17 2-16 * * *"` = hourly from 7:47 AM to 9:47 PM IST).
+
+## If something breaks
+- GitHub emails you when a run fails. Open **Actions** → the red run → read the log.
+- `Facebook error 190` → token invalid (password changed / removed app). Redo Step 2 and update the `FB_PAGE_TOKEN` secret.
+- `Facebook error 200` or `10` → a permission is missing. Redo Step 2 with all 4 permissions ticked.
+- "This token belongs to <your name>" → you used the user token; use the **Page** token printed by `--get-token`.
+- GitHub pauses scheduled workflows after **60 days without repo activity**. The bot's own commits to `posted.json` normally keep it active; if it ever pauses, click *Enable workflow* in the Actions tab.
+
+## Good to know
+- Posts contain headline + short summary + link to the original article — never the full article. That keeps you clear of copyright problems and is what Facebook expects from news Pages.
+- `posted.json` is the memory of what's been posted. Don't delete it (or old stories get re-posted).

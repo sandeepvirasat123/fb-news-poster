@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""
+FB News Auto-Poster
+-------------------
+Pulls the latest headlines from news RSS feeds and posts them to a Facebook Page
+through the official Graph API. Remembers what it already posted, so nothing is
+posted twice. Uses only the Python standard library (nothing to install).
+
+Usage:
+  python news_poster.py --check        # verify token, page and feeds (posts nothing)
+  python news_poster.py --dry-run      # show what WOULD be posted
+  python news_poster.py                # post for real
+  python news_poster.py --get-token    # turn a short token into a never-expiring Page token
+
+Secrets come from environment variables:
+  FB_PAGE_ID       your Page ID
+  FB_PAGE_TOKEN    your Page access token
+  (only for --get-token)  FB_APP_ID, FB_APP_SECRET, FB_USER_TOKEN
+"""
+
+import argparse
+import email.utils
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIG_PATH = os.path.join(HERE, "config.json")
+STATE_PATH = os.path.join(HERE, "posted.json")
+UA = "Mozilla/5.0 (compatible; FBNewsPoster/1.0)"
+
+
+# ---------------------------------------------------------------- helpers
+def log(msg):
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def save_json(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def http(url, data=None, timeout=30):
+    """GET (data=None) or POST form data. Returns (status, parsed JSON or text)."""
+    body = urllib.parse.urlencode(data).encode() if data is not None else None
+    req = urllib.request.Request(url, data=body, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            status = r.status
+    except urllib.error.HTTPError as e:
+        raw, status = e.read(), e.code
+    text = raw.decode("utf-8", errors="replace")
+    try:
+        return status, json.loads(text)
+    except ValueError:
+        return status, text
+
+
+def clean_text(s):
+    if not s:
+        return ""
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def norm_title(t):
+    t = re.sub(r"\s+-\s+[^-]{2,60}$", "", t)  # drop " - Source Name" (Google News style)
+    return re.sub(r"[^\w]+", "", t.lower())
+
+
+def item_key(title, link):
+    return hashlib.sha1(norm_title(title).encode()).hexdigest()[:16]
+
+
+def parse_date(s):
+    if not s:
+        return None
+    try:
+        d = email.utils.parsedate_to_datetime(s)
+    except (TypeError, ValueError):
+        try:
+            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d
+
+
+# ---------------------------------------------------------------- feeds
+def local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+def fetch_feed(feed):
+    url = feed["url"]
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read()
+    return parse_feed(raw, feed.get("name", url))
+
+
+def parse_feed(raw, source_name):
+    root = ET.fromstring(raw)
+    items = []
+    for el in root.iter():
+        if local(el.tag) not in ("item", "entry"):
+            continue
+        d = {"source": source_name, "title": "", "link": "", "summary": "", "date": None, "image": ""}
+        for ch in el:
+            t = local(ch.tag)
+            if t == "title":
+                d["title"] = clean_text(ch.text)
+            elif t == "link":
+                d["link"] = (ch.text or "").strip() or ch.get("href", "")
+            elif t in ("description", "summary") and not d["summary"]:
+                d["summary"] = clean_text(ch.text)
+                if not d["image"]:
+                    m = re.search(r'<img[^>]+src="([^"]+)"', ch.text or "")
+                    if m:
+                        d["image"] = m.group(1)
+            elif t in ("pubDate", "published", "updated") and not d["date"]:
+                d["date"] = parse_date((ch.text or "").strip())
+            elif t in ("content", "thumbnail") and ch.get("url") and not d["image"]:
+                d["image"] = ch.get("url")
+            elif t == "enclosure" and "image" in (ch.get("type") or "") and not d["image"]:
+                d["image"] = ch.get("url", "")
+        if d["title"] and d["link"]:
+            items.append(d)
+    return items
+
+
+def pick_items(cfg, state, items):
+    now = datetime.now(timezone.utc)
+    max_age = cfg.get("max_age_hours", 6) * 3600
+    inc = [k.lower() for k in cfg.get("include_keywords", [])]
+    exc = [k.lower() for k in cfg.get("exclude_keywords", [])]
+    seen = set(state.get("keys", []))
+    out, batch_keys = [], set()
+    for it in items:
+        k = item_key(it["title"], it["link"])
+        if k in seen or k in batch_keys:
+            continue
+        if it["date"] and (now - it["date"]).total_seconds() > max_age:
+            continue
+        text = (it["title"] + " " + it["summary"]).lower()
+        if inc and not any(w in text for w in inc):
+            continue
+        if any(w in text for w in exc):
+            continue
+        it["key"] = k
+        batch_keys.add(k)
+        out.append(it)
+    # newest first
+    out.sort(key=lambda x: x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc), reverse=True)
+    return out[: cfg.get("max_posts_per_run", 2)]
+
+
+def build_message(cfg, it):
+    summary = it["summary"]
+    if norm_title(summary).startswith(norm_title(it["title"])[:30]):
+        summary = ""  # Google News repeats the title as the summary
+    limit = cfg.get("summary_max_chars", 220)
+    if len(summary) > limit:
+        summary = summary[:limit].rsplit(" ", 1)[0] + "…"
+    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"])
+    msg = cfg.get("post_template", "{title}\n\n{summary}\n\n{hashtags}").format(
+        title=title, summary=summary, source=it["source"],
+        link=it["link"], hashtags=" ".join(cfg.get("hashtags", [])),
+    )
+    return re.sub(r"\n{3,}", "\n\n", msg).strip()
+
+
+# ---------------------------------------------------------------- facebook
+def graph(cfg):
+    return f"https://graph.facebook.com/{cfg.get('graph_version', 'v26.0')}"
+
+
+def post_to_facebook(cfg, page_id, token, it, message):
+    if cfg.get("post_style") == "photo" and it.get("image"):
+        url, data = f"{graph(cfg)}/{page_id}/photos", {
+            "url": it["image"], "caption": message + f"\n\n🔗 {it['link']}", "access_token": token}
+    else:
+        url, data = f"{graph(cfg)}/{page_id}/feed", {
+            "message": message, "link": it["link"], "access_token": token}
+    status, res = http(url, data)
+    if status == 200 and isinstance(res, dict) and ("id" in res or "post_id" in res):
+        return res.get("post_id") or res.get("id")
+    err = res.get("error", {}) if isinstance(res, dict) else {}
+    raise RuntimeError(f"Facebook error {err.get('code', status)}: {err.get('message', res)}")
+
+
+def check(cfg, page_id, token):
+    ok = True
+    log("Checking Facebook token & Page…")
+    if not page_id or not token:
+        log("  ❌ FB_PAGE_ID or FB_PAGE_TOKEN is not set.")
+        ok = False
+    else:
+        st, res = http(f"{graph(cfg)}/me?fields=id,name&access_token={urllib.parse.quote(token)}")
+        if st != 200:
+            log(f"  ❌ Token rejected: {res.get('error', {}).get('message', res) if isinstance(res, dict) else res}")
+            ok = False
+        elif res.get("id") != str(page_id):
+            log(f"  ❌ This token belongs to '{res.get('name')}' (id {res.get('id')}), not Page {page_id}.")
+            log("     You probably used a USER token. Run --get-token to get the PAGE token.")
+            ok = False
+        else:
+            log(f"  ✅ Token works for Page: {res.get('name')} ({page_id})")
+            st, res = http(f"{graph(cfg)}/debug_token?input_token={urllib.parse.quote(token)}"
+                           f"&access_token={urllib.parse.quote(token)}")
+            data = res.get("data", {}) if isinstance(res, dict) else {}
+            scopes = data.get("scopes", [])
+            if scopes:
+                need = ["pages_manage_posts", "pages_read_engagement"]
+                missing = [p for p in need if p not in scopes]
+                log(f"  {'✅' if not missing else '❌'} Permissions: {', '.join(scopes)}")
+                if missing:
+                    log(f"     Missing: {', '.join(missing)}")
+                    ok = False
+            exp = data.get("expires_at")
+            if exp == 0:
+                log("  ✅ Token never expires")
+            elif exp:
+                log(f"  ⚠️  Token expires {datetime.fromtimestamp(exp)} — run --get-token for a permanent one")
+    log("Checking news feeds…")
+    for f in cfg["feeds"]:
+        try:
+            items = fetch_feed(f)
+            log(f"  ✅ {f['name']}: {len(items)} items  e.g. “{items[0]['title'][:70]}”" if items
+                else f"  ⚠️  {f['name']}: reachable but 0 items")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ❌ {f['name']}: {e}")
+    log("All good — ready to post." if ok else "Fix the ❌ items above, then run --check again.")
+    return ok
+
+
+def get_permanent_token(cfg):
+    app_id, secret, short = (os.environ.get(k) for k in ("FB_APP_ID", "FB_APP_SECRET", "FB_USER_TOKEN"))
+    if not all([app_id, secret, short]):
+        sys.exit("Set FB_APP_ID, FB_APP_SECRET and FB_USER_TOKEN (from Graph API Explorer) first.")
+    st, res = http(f"{graph(cfg)}/oauth/access_token?" + urllib.parse.urlencode({
+        "grant_type": "fb_exchange_token", "client_id": app_id,
+        "client_secret": secret, "fb_exchange_token": short}))
+    if st != 200:
+        sys.exit(f"Could not extend token: {res}")
+    long_user = res["access_token"]
+    st, res = http(f"{graph(cfg)}/me/accounts?fields=id,name,access_token&access_token={long_user}")
+    if st != 200 or not res.get("data"):
+        sys.exit(f"No Pages found for this user (did you tick pages_show_list?): {res}")
+    print("\nYour Pages and their NEVER-EXPIRING Page tokens:\n")
+    for p in res["data"]:
+        print(f"Page:  {p['name']}\nFB_PAGE_ID    = {p['id']}\nFB_PAGE_TOKEN = {p['access_token']}\n")
+    print("Copy the ID and token of your news Page into GitHub Secrets. Keep the token private.")
+
+
+# ---------------------------------------------------------------- main
+def run(cfg, page_id, token, dry):
+    state = load_json(STATE_PATH, {"keys": [], "log": []})
+    items = []
+    for f in cfg["feeds"]:
+        try:
+            got = fetch_feed(f)
+            items += got
+            log(f"{f['name']}: {len(got)} items")
+        except Exception as e:  # noqa: BLE001
+            log(f"⚠️  {f['name']} failed: {e}")
+    picks = pick_items(cfg, state, items)
+    if not picks:
+        log("Nothing new to post.")
+        return 0
+    failures = 0
+    for i, it in enumerate(picks):
+        msg = build_message(cfg, it)
+        if dry:
+            log(f"[DRY RUN] would post:\n---\n{msg}\n🔗 {it['link']}\n---")
+            continue
+        try:
+            pid = post_to_facebook(cfg, page_id, token, it, msg)
+            log(f"✅ Posted: {it['title'][:80]}  (post {pid})")
+            state["keys"].append(it["key"])
+            state["log"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                 "title": it["title"], "post_id": pid})
+        except RuntimeError as e:
+            failures += 1
+            log(f"❌ {e}")
+            code = str(e).split(":")[0].split()[-1]
+            if code in ("190", "200", "10", "102"):
+                log("Token/permission problem — stopping. Run --check.")
+                break
+        if i < len(picks) - 1:
+            time.sleep(cfg.get("seconds_between_posts", 20))
+    if not dry:
+        state["keys"] = state["keys"][-3000:]
+        state["log"] = state["log"][-300:]
+        save_json(STATE_PATH, state)
+    return 1 if failures else 0  # a red run in GitHub = you get an email
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Auto-post news to a Facebook Page")
+    ap.add_argument("--check", action="store_true", help="test token, page and feeds")
+    ap.add_argument("--dry-run", action="store_true", help="show posts without posting")
+    ap.add_argument("--get-token", action="store_true", help="get a permanent Page token")
+    a = ap.parse_args()
+    cfg = load_json(CONFIG_PATH, None)
+    if not cfg:
+        sys.exit("config.json not found next to this script.")
+    page_id, token = os.environ.get("FB_PAGE_ID", "").strip(), os.environ.get("FB_PAGE_TOKEN", "").strip()
+    if a.get_token:
+        return get_permanent_token(cfg)
+    if a.check:
+        sys.exit(0 if check(cfg, page_id, token) else 1)
+    if not a.dry_run and (not page_id or not token):
+        sys.exit("FB_PAGE_ID / FB_PAGE_TOKEN not set. Use --dry-run to test without them.")
+    sys.exit(run(cfg, page_id, token, a.dry_run))
+
+
+if __name__ == "__main__":
+    main()
