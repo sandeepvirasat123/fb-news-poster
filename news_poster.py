@@ -229,7 +229,7 @@ def article_description(link):
 LABELS = [
     (("ruled out", "injur", "चोट", "बाहर", "retire", "संन्यास", "banned", "suspend", "breaking"), "🚨", "BREAKING NEWS"),
     (("record", "रिकॉर्ड", "century", "शतक", "hat-trick", "हैट्रिक", "fastest", "sixes", "छक्के"), "🔥", "RECORD ALERT"),
-    (("beat", "won ", "win ", "हराया", "जीत", "thrash", "clinch", "victory", "defeat"), "🏆", "MATCH RESULT"),
+    (("beat", "won ", "win ", "हराया", "जीत", "thrash", "clinch", "victory", "defeat", " title", "खिताब", "trophy", "champion"), "🏆", "MATCH RESULT"),
     (("squad", "announce", "टीम का ऐलान", "named", "captain", "कप्तान", "selected"), "📋", "SQUAD UPDATE"),
     (("ipl", "auction", "नीलामी", "retain"), "🏏", "IPL UPDATE"),
 ]
