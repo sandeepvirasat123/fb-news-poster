@@ -58,6 +58,25 @@ Facebook does not let apps create Pages, so do this by hand: Facebook app → Me
 
 ---
 
+## Posters (new)
+Every post is now a **1080×1350 poster image** with the CricketFeverZone brand bar, a CRICKET NEWS tag,
+the headline (Hindi or English), the date and the source, and the full caption + "Read more" link below it.
+
+Where the picture comes from (`poster.image_source` in `config.json`):
+- `"article_then_ai"` (default): article photo from the feed/article page → if none, a free **AI-generated**
+  cricket scene (Pollinations.ai, marked "AI-generated image" on the poster) → if that fails, a branded design.
+- `"ai_only"`: always an AI image. Safer for copyright, because news photos are often owned by Getty/PTI/BCCI
+  and owners can report your posts to Facebook.
+- `"article_only"`: article photo, or the branded design.
+
+AI images never show real players (on purpose), only generic cricket scenes.
+Optional: get a free key at enter.pollinations.ai and add it as secret `POLLINATIONS_TOKEN` (faster, no limits).
+
+See the posters: Actions → any run → **Artifacts → posters** (kept 7 days). Run mode `dry-run` to preview
+posters without posting anything.
+
+Change the look in `config.json → poster`: `brand`, `tag`, `handle`, `accent` (colour, e.g. `"#00E676"`).
+
 ## Customize (edit `config.json` on GitHub)
 | Setting | What it does |
 |---|---|

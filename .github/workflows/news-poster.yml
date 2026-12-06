@@ -26,15 +26,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install poster tools
+        run: pip install --quiet "pillow>=10.4"
+
       - name: Run poster
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}   # optional
         run: |
           MODE="${{ github.event.inputs.mode || 'post' }}"
           if [ "$MODE" = "check" ]; then python news_poster.py --check
           elif [ "$MODE" = "dry-run" ]; then python news_poster.py --dry-run
           else python news_poster.py; fi
+
+      - name: Keep copies of the posters (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: posters
+          path: posters/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Save posted history
         if: always()

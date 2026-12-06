@@ -145,7 +145,18 @@ def parse_feed(raw, source_name):
                 d["image"] = ch.get("url")
             elif t == "enclosure" and "image" in (ch.get("type") or "") and not d["image"]:
                 d["image"] = ch.get("url", "")
+            elif "image" in t.lower() and not d["image"]:
+                # NDTV <StoryImage>, <fullimage>, ESPN <coverImages>, etc.
+                txt = (ch.text or "").strip() or ch.get("url", "") or ch.get("href", "")
+                if not txt.startswith("http"):
+                    sub = next((c for c in ch.iter() if (c.text or "").strip().startswith("http")), None)
+                    txt = sub.text.strip() if sub is not None else ""
+                if txt.startswith("http"):
+                    d["image"] = txt
         if d["title"] and d["link"]:
+            m = re.search(r"\s+-\s+([^-]{2,60})$", d["title"])
+            if "news.google." in d["link"] and m:
+                d["source"] = m.group(1).strip()  # real publisher, e.g. "Aaj Tak"
             items.append(d)
     return items
 
@@ -171,8 +182,10 @@ def pick_items(cfg, state, items):
         it["key"] = k
         batch_keys.add(k)
         out.append(it)
-    # newest first
+    # newest first; optionally prefer real publisher links (they have article photos)
     out.sort(key=lambda x: x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc), reverse=True)
+    if cfg.get("prefer_direct_sources"):
+        out.sort(key=lambda x: "news.google." in x["link"])
     return out[: cfg.get("max_posts_per_run", 2)]
 
 
@@ -196,14 +209,57 @@ def graph(cfg):
     return f"https://graph.facebook.com/{cfg.get('graph_version', 'v26.0')}"
 
 
-def post_to_facebook(cfg, page_id, token, it, message):
-    if cfg.get("post_style") == "photo" and it.get("image"):
+def upload_photo(cfg, page_id, token, jpeg_bytes, caption):
+    boundary = "----fbposter" + hashlib.sha1(jpeg_bytes[:4096]).hexdigest()
+    parts = []
+    for k, v in (("caption", caption), ("access_token", token)):
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="source"; filename="poster.jpg"\r\n'
+                 f'Content-Type: image/jpeg\r\n\r\n'.encode() + jpeg_bytes + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    req = urllib.request.Request(f"{graph(cfg)}/{page_id}/photos", data=b"".join(parts), headers={
+        "User-Agent": UA, "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            status, raw = r.status, r.read()
+    except urllib.error.HTTPError as e:
+        status, raw = e.code, e.read()
+    try:
+        return status, json.loads(raw)
+    except ValueError:
+        return status, raw.decode("utf-8", "replace")
+
+
+def make_poster_for(cfg, it, save_name=None):
+    """Returns JPEG bytes of the poster, or None if posters are unavailable."""
+    try:
+        import poster  # needs Pillow
+    except ImportError as e:
+        log(f"   Poster disabled (Pillow missing: {e}) — using link post.")
+        return None
+    pcfg = cfg.get("poster", {})
+    bg, kind = poster.get_background(it, pcfg, log=log)
+    jpeg = poster.make_poster(it, pcfg, bg, ai_bg=(kind == "ai"))
+    log(f"   Poster made (background: {kind})")
+    if save_name:
+        os.makedirs(os.path.join(HERE, "posters"), exist_ok=True)
+        with open(os.path.join(HERE, "posters", save_name), "wb") as f:
+            f.write(jpeg)
+    return jpeg
+
+
+def post_to_facebook(cfg, page_id, token, it, message, jpeg=None):
+    if jpeg:
+        caption = message + f"\n\n🔗 पूरी खबर / Read more: {it['link']}"
+        status, res = upload_photo(cfg, page_id, token, jpeg, caption)
+    elif cfg.get("post_style") == "photo" and it.get("image"):
         url, data = f"{graph(cfg)}/{page_id}/photos", {
             "url": it["image"], "caption": message + f"\n\n🔗 {it['link']}", "access_token": token}
     else:
         url, data = f"{graph(cfg)}/{page_id}/feed", {
             "message": message, "link": it["link"], "access_token": token}
-    status, res = http(url, data)
+    if not jpeg:
+        status, res = http(url, data)
     if status == 200 and isinstance(res, dict) and ("id" in res or "post_id" in res):
         return res.get("post_id") or res.get("id")
     err = res.get("error", {}) if isinstance(res, dict) else {}
@@ -292,11 +348,17 @@ def run(cfg, page_id, token, dry):
     failures = 0
     for i, it in enumerate(picks):
         msg = build_message(cfg, it)
+        jpeg = None
+        if cfg.get("post_style") == "poster":
+            try:
+                jpeg = make_poster_for(cfg, it, save_name=f"{datetime.now():%Y%m%d-%H%M}-{it['key']}.jpg")
+            except Exception as e:  # noqa: BLE001
+                log(f"   Poster failed ({e}) — using link post instead.")
         if dry:
-            log(f"[DRY RUN] would post:\n---\n{msg}\n🔗 {it['link']}\n---")
+            log(f"[DRY RUN] would post{' (with poster)' if jpeg else ''}:\n---\n{msg}\n🔗 {it['link']}\n---")
             continue
         try:
-            pid = post_to_facebook(cfg, page_id, token, it, msg)
+            pid = post_to_facebook(cfg, page_id, token, it, msg, jpeg)
             log(f"✅ Posted: {it['title'][:80]}  (post {pid})")
             state["keys"].append(it["key"])
             state["log"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
