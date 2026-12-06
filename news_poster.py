@@ -320,6 +320,17 @@ def check(cfg, page_id, token):
                 log("  ✅ Token never expires")
             elif exp:
                 log(f"  ⚠️  Token expires {datetime.fromtimestamp(exp)} — run --get-token for a permanent one")
+    log("Checking free AI images (Cloudflare)…")
+    if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"):
+        try:
+            import poster
+            scene = poster.news_scene_prompt("India beat Australia by 6 wickets in Perth")
+            log(f"  ✅ Cloudflare AI works. Sample scene: {scene[:90]}…")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ❌ Cloudflare AI: {e}")
+            ok = False
+    else:
+        log("  ⚠️  CF_ACCOUNT_ID / CF_API_TOKEN secrets not set — AI images may fail (see SETUP.md)")
     log("Checking news feeds…")
     for f in cfg["feeds"]:
         try:

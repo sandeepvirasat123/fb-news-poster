@@ -8,7 +8,9 @@ Builds a 1080x1350 (4:5, best size for Facebook feed) news poster:
 Needs Pillow (installed by the GitHub workflow).
 """
 
+import base64
 import io
+import json
 import os
 import random
 import re
@@ -87,25 +89,78 @@ def find_article_image(link):
     return None
 
 
-def ai_image(title, extra_prompt=""):
-    """Free AI image from Pollinations (no key needed; set POLLINATIONS_TOKEN to remove limits)."""
+def _cf_run(model, payload, timeout=90):
+    """Call Cloudflare Workers AI (free 10,000 neurons/day)."""
+    acc, tok = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip()
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={
+        "Authorization": f"Bearer {tok}", "Content-Type": "application/json", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Cloudflare {e.code}: {e.read()[:300]!r}") from None
+    if not data.get("success", True):
+        raise RuntimeError(f"Cloudflare error: {data.get('errors')}")
+    return data.get("result", data)
+
+
+def _scene_for(title):
     t = title.lower()
-    scene = next((p for keys, p in AI_SCENES if any(k in t for k in keys)), AI_DEFAULT)
-    prompt = (f"{scene}, dramatic night atmosphere, glowing floodlights, orange embers and sparks floating in the air, "
-              f"stormy cinematic sky, dark moody colour grade, photorealistic, wide shot, no text, no logos, "
-              f"no watermark, no close-up faces {extra_prompt}").strip()
-    params = {"width": 1080, "height": 1350, "nologo": "true", "seed": random.randint(1, 10**6), "model": "flux"}
-    tok = os.environ.get("POLLINATIONS_TOKEN", "").strip()
-    if tok:
-        params["token"] = tok
-    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) + "?" + urllib.parse.urlencode(params)
-    import time
-    for attempt in range(3):  # free tier allows ~1 image per 15 s
+    return next((p for keys, p in AI_SCENES if any(k in t for k in keys)), AI_DEFAULT)
+
+
+def news_scene_prompt(title, summary=""):
+    """Let a free text AI turn the headline into a picture idea that matches the story."""
+    sys_msg = ("You write prompts for an image generator for a cricket news page. Given a news headline "
+               "(Hindi or English), describe ONE photorealistic scene that illustrates the story, in English, "
+               "max 55 words. Rules: never name or describe real people; players are anonymous, seen from behind "
+               "or far away, in plain unbranded kits; no text, no logos, no flags with text, no scoreboards with numbers. "
+               "Mention setting, action, lighting and mood. Reply with the prompt only.")
+    res = _cf_run("@cf/meta/llama-3.1-8b-instruct-fast", {"messages": [
+        {"role": "system", "content": sys_msg},
+        {"role": "user", "content": f"Headline: {title}\nSummary: {summary[:300]}"}], "max_tokens": 120})
+    text = (res.get("response") or "").strip().strip('"')
+    if len(text) < 20:
+        raise RuntimeError("empty scene prompt")
+    return text
+
+
+def ai_image(title, extra_prompt="", summary="", log=print):
+    style = ("photorealistic sports photography, dramatic stadium lighting, cinematic, high detail, "
+             "no text, no logos, no watermark, no recognisable faces")
+    if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"):
         try:
-            raw, _ = _get(url, timeout=120)
+            scene = news_scene_prompt(title, summary)
+            log(f"   AI scene: {scene[:110]}")
+        except Exception as e:  # noqa: BLE001
+            log(f"   (scene writer failed: {e}; using generic scene)")
+            scene = _scene_for(title)
+        res = _cf_run("@cf/black-forest-labs/flux-1-schnell",
+                      {"prompt": f"{scene}, {style} {extra_prompt}".strip()[:2000], "steps": 6,
+                       "seed": random.randint(1, 10**6)})
+        img = Image.open(io.BytesIO(base64.b64decode(res["image"])))
+        img.load()
+        return img.convert("RGB")
+
+    # fallback: Pollinations (needs a free key from enter.pollinations.ai)
+    prompt = f"{_scene_for(title)}, {style} {extra_prompt}".strip()
+    tok = os.environ.get("POLLINATIONS_TOKEN", "").strip()
+    params = {"width": 1080, "height": 1350, "nologo": "true", "seed": random.randint(1, 10**6), "model": "flux"}
+    if tok:
+        url = "https://gen.pollinations.ai/image/" + urllib.parse.quote(prompt) + "?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}", "User-Agent": UA})
+    else:
+        url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) + "?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+    import time
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                raw = r.read()
             break
         except urllib.error.HTTPError as e:
-            if e.code in (402, 429, 503) and attempt < 2:
+            if e.code in (429, 503) and attempt < 2:
                 time.sleep(18)
                 continue
             raise
@@ -116,8 +171,9 @@ def ai_image(title, extra_prompt=""):
 
 def get_background(item, cfg, log=print):
     """Returns (PIL image, 'article'|'ai'|'design')."""
-    mode = cfg.get("image_source", "article_then_ai")
-    if mode != "ai_only":
+    mode = cfg.get("image_source", "ai_then_article")
+
+    def try_article():
         urls = [item.get("image")]
         try:
             urls.append(find_article_image(item["link"]))
@@ -125,14 +181,24 @@ def get_background(item, cfg, log=print):
             log(f"   (no article page photo: {e})")
         for url in dict.fromkeys(u for u in urls if u):
             try:
-                return _load_image(url, referer=item["link"]), "article"
+                return _load_image(url, referer=item["link"])
             except Exception as e:  # noqa: BLE001
                 log(f"   (article photo unusable: {e})")
-    if mode in ("article_then_ai", "ai_only"):
+        return None
+
+    def try_ai():
         try:
-            return ai_image(item["title"], cfg.get("ai_extra_prompt", "")), "ai"
+            return ai_image(item["title"], cfg.get("ai_extra_prompt", ""), item.get("summary", ""), log)
         except Exception as e:  # noqa: BLE001
             log(f"   (AI image failed: {e})")
+            return None
+
+    order = {"ai_then_article": ("ai", "article"), "article_then_ai": ("article", "ai"),
+             "ai_only": ("ai",), "article_only": ("article",)}.get(mode, ("ai", "article"))
+    for kind in order:
+        img = try_ai() if kind == "ai" else try_article()
+        if img is not None:
+            return img, kind
     return None, "design"
 
 

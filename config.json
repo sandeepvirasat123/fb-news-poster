@@ -61,7 +61,7 @@
   "prefer_direct_sources": true,
   "poster": {
     "accent": "#FFC400",
-    "image_source": "article_then_ai",
+    "image_source": "ai_then_article",
     "ai_extra_prompt": "",
     "brand_name": "CricketFeverZone",
     "tagline": "YOUR DAILY DOSE OF CRICKET",

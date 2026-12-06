@@ -111,3 +111,21 @@ Change how often it runs: edit the `cron:` line in `.github/workflows/news-poste
 - The article link goes in the **first comment**, because Facebook shows link-free posts to more people.
   This needs the permission **pages_manage_engagement**: regenerate the token (Step 2) with it ticked
   and update the `FB_PAGE_TOKEN` secret. Without it, the link is put in the caption instead.
+
+## Free AI images with Cloudflare (recommended, 10 minutes)
+Each poster gets an AI picture made for that news story: a free text AI turns the headline into a scene,
+then the free Flux image model draws it. Free plan: 10,000 "neurons" a day, about 170 images, more than you need.
+No real players are drawn (anonymous players only), to avoid fake-looking news photos.
+
+1. Sign up free at **dash.cloudflare.com** (no card needed).
+2. Your **Account ID**: on the dashboard home, open the ⋮ menu next to your account name and tap **Copy account ID**,
+   or open **AI → Workers AI → Use REST API**, where it's shown.
+3. Create the token: **AI → Workers AI → Use REST API → Create a Workers AI API Token** → Create → copy the token
+   (it's shown only once).
+4. GitHub repo → Settings → Secrets and variables → Actions → add:
+   - `CF_ACCOUNT_ID` = the account ID
+   - `CF_API_TOKEN` = the token
+5. Actions → Run workflow → mode `check` → you should see "✅ Cloudflare AI works".
+
+Picture order (`poster.image_source`): `"ai_then_article"` (default) = AI picture, article photo if AI fails.
+Others: `"article_then_ai"`, `"ai_only"`, `"article_only"`.
