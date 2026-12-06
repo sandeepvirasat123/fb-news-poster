@@ -1,4 +1,4 @@
-name: CricketFeverZone Auto-Poster
+name: CricketFeverZone Auto Poster
 
 on:
   schedule:
