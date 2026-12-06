@@ -334,13 +334,20 @@ def get_permanent_token(cfg):
 def run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
     items = []
-    for f in cfg["feeds"]:
-        try:
-            got = fetch_feed(f)
-            items += got
-            log(f"{f['name']}: {len(got)} items")
-        except Exception as e:  # noqa: BLE001
-            log(f"⚠️  {f['name']} failed: {e}")
+    for n, f in enumerate(cfg["feeds"]):
+        if n:
+            time.sleep(1.5)  # be gentle, Google rate-limits fast requests
+        for attempt in range(2):
+            try:
+                got = fetch_feed(f)
+                items += got
+                log(f"{f['name']}: {len(got)} items")
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == 0 and "429" in str(e):
+                    time.sleep(8)
+                    continue
+                log(f"⚠️  {f['name']} failed: {e}")
     picks = pick_items(cfg, state, items)
     if not picks:
         log("Nothing new to post.")
@@ -355,6 +362,8 @@ def run(cfg, page_id, token, dry):
             except Exception as e:  # noqa: BLE001
                 log(f"   Poster failed ({e}) — using link post instead.")
         if dry:
+            if i < len(picks) - 1:
+                time.sleep(cfg.get("seconds_between_posts", 20))
             log(f"[DRY RUN] would post{' (with poster)' if jpeg else ''}:\n---\n{msg}\n🔗 {it['link']}\n---")
             continue
         try:

@@ -13,6 +13,7 @@ import os
 import random
 import re
 import urllib.parse
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -41,14 +42,28 @@ AI_DEFAULT = "a packed cricket stadium at night with bright floodlights, a crick
 
 
 # ------------------------------------------------------------------ fetching
-def _get(url, timeout=25, max_bytes=12_000_000):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+def _get(url, timeout=25, max_bytes=12_000_000, referer=None):
+    headers = {"User-Agent": UA, "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+               "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8"}
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read(max_bytes), r.geturl()
 
 
-def _load_image(url):
-    raw, _ = _get(url)
+def _load_image(url, referer=None):
+    # many news CDNs block downloads without the article page as Referer
+    tries = [referer, urllib.parse.urljoin(referer, "/") if referer else None, None]
+    last = None
+    for ref in dict.fromkeys(tries):
+        try:
+            raw, _ = _get(url, referer=ref)
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+    else:
+        raise last
     img = Image.open(io.BytesIO(raw))
     img.load()
     if img.width < 400 or img.height < 250:
@@ -82,7 +97,16 @@ def ai_image(title, extra_prompt=""):
     if tok:
         params["token"] = tok
     url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) + "?" + urllib.parse.urlencode(params)
-    raw, _ = _get(url, timeout=120)
+    import time
+    for attempt in range(3):  # free tier allows ~1 image per 15 s
+        try:
+            raw, _ = _get(url, timeout=120)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (402, 429, 503) and attempt < 2:
+                time.sleep(18)
+                continue
+            raise
     img = Image.open(io.BytesIO(raw))
     img.load()
     return img.convert("RGB")
@@ -92,15 +116,14 @@ def get_background(item, cfg, log=print):
     """Returns (PIL image, 'article'|'ai'|'design')."""
     mode = cfg.get("image_source", "article_then_ai")
     if mode != "ai_only":
-        url = item.get("image")
-        if not url:
+        urls = [item.get("image")]
+        try:
+            urls.append(find_article_image(item["link"]))
+        except Exception as e:  # noqa: BLE001
+            log(f"   (no article page photo: {e})")
+        for url in dict.fromkeys(u for u in urls if u):
             try:
-                url = find_article_image(item["link"])
-            except Exception as e:  # noqa: BLE001
-                log(f"   (no article page photo: {e})")
-        if url:
-            try:
-                return _load_image(url), "article"
+                return _load_image(url, referer=item["link"]), "article"
             except Exception as e:  # noqa: BLE001
                 log(f"   (article photo unusable: {e})")
     if mode in ("article_then_ai", "ai_only"):
