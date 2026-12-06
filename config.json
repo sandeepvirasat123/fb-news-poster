@@ -1,22 +1,82 @@
 {
   "graph_version": "v26.0",
-
   "feeds": [
-    { "name": "Cricket News (Hindi)", "url": "https://news.google.com/rss/search?q=%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%87%E0%A4%9F+when:1d&hl=hi&gl=IN&ceid=IN:hi" },
-    { "name": "Cricket News", "url": "https://news.google.com/rss/search?q=cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en" },
-    { "name": "Team India", "url": "https://news.google.com/rss/search?q=%22Team+India%22+cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en" },
-    { "name": "IPL", "url": "https://news.google.com/rss/search?q=IPL+cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en" }
+    {
+      "name": "NDTV Sports",
+      "url": "https://feeds.feedburner.com/ndtvsports-cricket"
+    },
+    {
+      "name": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"
+    },
+    {
+      "name": "Amar Ujala",
+      "url": "https://www.amarujala.com/rss/cricket.xml"
+    },
+    {
+      "name": "Cricket News (Hindi)",
+      "url": "https://news.google.com/rss/search?q=%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%87%E0%A4%9F+when:1d&hl=hi&gl=IN&ceid=IN:hi"
+    },
+    {
+      "name": "Cricket News",
+      "url": "https://news.google.com/rss/search?q=cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "name": "Team India",
+      "url": "https://news.google.com/rss/search?q=%22Team+India%22+cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "name": "IPL",
+      "url": "https://news.google.com/rss/search?q=IPL+cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    }
   ],
-
-  "max_posts_per_run": 2,
+  "max_posts_per_run": 1,
   "seconds_between_posts": 20,
   "max_age_hours": 6,
-
   "include_keywords": [],
-  "exclude_keywords": ["sponsored", "advertisement", "betting", "satta", "सट्टा", "fantasy tips", "dream11 prediction"],
-
+  "exclude_keywords": [
+    "sponsored",
+    "advertisement",
+    "betting",
+    "satta",
+    "सट्टा",
+    "fantasy tips",
+    "dream11 prediction",
+    "match highlights",
+    "highlights |",
+    "| highlights",
+    "live score",
+    "लाइव स्कोर"
+  ],
   "post_style": "link",
-  "summary_max_chars": 220,
-  "post_template": "🏏 {title}\n\n{summary}\n\n👉 Follow CricketFeverZone for every cricket update!\n\n{hashtags}",
-  "hashtags": ["#CricketFeverZone", "#Cricket", "#TeamIndia", "#CricketNews", "#IPL"]
+  "summary_max_chars": 700,
+  "post_template": "{emoji} {label} {emoji}\n\n{headline}\n\n{line}\n\n📰 {summary}\n\n{line}\n\n🗞️ Source: {source}\n📅 {date}\n\n💬 {question}\n\n🔗 पूरी खबर पढ़ें / Read full story 👇\n\n{hashtags}",
+  "hashtags": [
+    "#CricketFeverZone",
+    "#Cricket",
+    "#CricketNews",
+    "#TeamIndia",
+    "#क्रिकेट"
+  ],
+  "prefer_direct_sources": true,
+  "poster": {
+    "accent": "#FFC400",
+    "image_source": "ai_then_article",
+    "ai_extra_prompt": "",
+    "brand_name": "CricketFeverZone",
+    "tagline": "YOUR DAILY DOSE OF CRICKET",
+    "follow_line": "FOLLOW FOR ALL CRICKET UPDATES",
+    "banner_color": "#D3121B",
+    "style": "clean",
+    "follow_short": "Follow for daily cricket updates"
+  },
+  "questions": [
+    "आपकी क्या राय है? What do you think? 👇 कमेंट में बताइए",
+    "आप इससे सहमत हैं? Do you agree? 👍 या 👎 कमेंट करें",
+    "इस पर आपका रिएक्शन? Your reaction? 👇",
+    "आपका पसंदीदा खिलाड़ी कौन? Your favourite player? 👇"
+  ],
+  "link_placement": "comment",
+  "skip_google_links": true,
+  "fetch_article_description": true
 }

@@ -58,6 +58,25 @@ Facebook does not let apps create Pages, so do this by hand: Facebook app → Me
 
 ---
 
+## Posters (new)
+Every post is now a **1080×1350 poster image** with the CricketFeverZone brand bar, a CRICKET NEWS tag,
+the headline (Hindi or English), the date and the source, and the full caption + "Read more" link below it.
+
+Where the picture comes from (`poster.image_source` in `config.json`):
+- `"article_then_ai"` (default): article photo from the feed/article page → if none, a free **AI-generated**
+  cricket scene (Pollinations.ai, marked "AI-generated image" on the poster) → if that fails, a branded design.
+- `"ai_only"`: always an AI image. Safer for copyright, because news photos are often owned by Getty/PTI/BCCI
+  and owners can report your posts to Facebook.
+- `"article_only"`: article photo, or the branded design.
+
+AI images never show real players (on purpose), only generic cricket scenes.
+Optional: get a free key at enter.pollinations.ai and add it as secret `POLLINATIONS_TOKEN` (faster, no limits).
+
+See the posters: Actions → any run → **Artifacts → posters** (kept 7 days). Run mode `dry-run` to preview
+posters without posting anything.
+
+Change the look in `config.json → poster`: `brand`, `tag`, `handle`, `accent` (colour, e.g. `"#00E676"`).
+
 ## Customize (edit `config.json` on GitHub)
 | Setting | What it does |
 |---|---|
@@ -83,3 +102,30 @@ Change how often it runs: edit the `cron:` line in `.github/workflows/news-poste
 ## Good to know
 - Posts contain headline + short summary + link to the original article — never the full article. That keeps you clear of copyright problems and is what Facebook expects from news Pages.
 - `posted.json` is the memory of what's been posted. Don't delete it (or old stories get re-posted).
+
+## Reach settings (Dec 2026 update)
+- `post_style`: `"link"` (current) = long text post with bold headline + the news card from the site. `"poster"` = image posters (see above).
+- **Your own logo:** upload a square PNG named `logo.png` to the repo root and it replaces the bat icon in the footer.
+- 1 post per hour, 6:47 AM – 10:47 PM IST (17/day). Change the `cron:` line to post more or less.
+- Captions end with a question to get comments (edit `questions` in config.json).
+- The article link goes in the **first comment**, because Facebook shows link-free posts to more people.
+  This needs the permission **pages_manage_engagement**: regenerate the token (Step 2) with it ticked
+  and update the `FB_PAGE_TOKEN` secret. Without it, the link is put in the caption instead.
+
+## Free AI images with Cloudflare (recommended, 10 minutes)
+Each poster gets an AI picture made for that news story: a free text AI turns the headline into a scene,
+then the free Flux image model draws it. Free plan: 10,000 "neurons" a day, about 170 images, more than you need.
+No real players are drawn (anonymous players only), to avoid fake-looking news photos.
+
+1. Sign up free at **dash.cloudflare.com** (no card needed).
+2. Your **Account ID**: on the dashboard home, open the ⋮ menu next to your account name and tap **Copy account ID**,
+   or open **AI → Workers AI → Use REST API**, where it's shown.
+3. Create the token: **AI → Workers AI → Use REST API → Create a Workers AI API Token** → Create → copy the token
+   (it's shown only once).
+4. GitHub repo → Settings → Secrets and variables → Actions → add:
+   - `CF_ACCOUNT_ID` = the account ID
+   - `CF_API_TOKEN` = the token
+5. Actions → Run workflow → mode `check` → you should see "✅ Cloudflare AI works".
+
+Picture order (`poster.image_source`): `"ai_then_article"` (default) = AI picture, article photo if AI fails.
+Others: `"article_then_ai"`, `"ai_only"`, `"article_only"`.

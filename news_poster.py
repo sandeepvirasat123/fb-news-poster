@@ -31,7 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "config.json")
@@ -145,7 +145,18 @@ def parse_feed(raw, source_name):
                 d["image"] = ch.get("url")
             elif t == "enclosure" and "image" in (ch.get("type") or "") and not d["image"]:
                 d["image"] = ch.get("url", "")
+            elif "image" in t.lower() and not d["image"]:
+                # NDTV <StoryImage>, <fullimage>, ESPN <coverImages>, etc.
+                txt = (ch.text or "").strip() or ch.get("url", "") or ch.get("href", "")
+                if not txt.startswith("http"):
+                    sub = next((c for c in ch.iter() if (c.text or "").strip().startswith("http")), None)
+                    txt = sub.text.strip() if sub is not None else ""
+                if txt.startswith("http"):
+                    d["image"] = txt
         if d["title"] and d["link"]:
+            m = re.search(r"\s+-\s+([^-]{2,60})$", d["title"])
+            if "news.google." in d["link"] and m:
+                d["source"] = m.group(1).strip()  # real publisher, e.g. "Aaj Tak"
             items.append(d)
     return items
 
@@ -168,25 +179,93 @@ def pick_items(cfg, state, items):
             continue
         if any(w in text for w in exc):
             continue
+        if cfg.get("skip_google_links") and "news.google." in it["link"]:
+            continue  # their link preview on Facebook is blank
         it["key"] = k
         batch_keys.add(k)
         out.append(it)
-    # newest first
+    # newest first; optionally prefer real publisher links (they have article photos)
     out.sort(key=lambda x: x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc), reverse=True)
+    if cfg.get("prefer_direct_sources"):
+        out.sort(key=lambda x: "news.google." in x["link"])
     return out[: cfg.get("max_posts_per_run", 2)]
 
 
+def bold(text):
+    """Unicode bold for English letters/digits (Facebook has no font size; this makes headlines stand out).
+    Hindi letters have no bold version, so they stay as they are."""
+    out = []
+    for ch in text:
+        o = ord(ch)
+        if 65 <= o <= 90:
+            out.append(chr(0x1D5D4 + o - 65))
+        elif 97 <= o <= 122:
+            out.append(chr(0x1D5EE + o - 97))
+        elif 48 <= o <= 57:
+            out.append(chr(0x1D7EC + o - 48))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def article_description(link):
+    """The news site's own short description of the story (meta / og:description)."""
+    if "news.google." in link:
+        return ""
+    req = urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        page = r.read(600_000).decode("utf-8", errors="ignore")
+    best = ""
+    for pat in (r'<meta[^>]+(?:property|name)=["\'](?:og:description|description|twitter:description)["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:description|description)["\']'):
+        for m in re.finditer(pat, page, re.I):
+            d = clean_text(m.group(1))
+            if len(d) > len(best):
+                best = d
+    return best
+
+
+LABELS = [
+    (("ruled out", "injur", "चोट", "बाहर", "retire", "संन्यास", "banned", "suspend", "breaking"), "🚨", "BREAKING NEWS"),
+    (("record", "रिकॉर्ड", "century", "शतक", "hat-trick", "हैट्रिक", "fastest", "sixes", "छक्के"), "🔥", "RECORD ALERT"),
+    (("beat", "won ", "win ", "हराया", "जीत", "thrash", "clinch", "victory", "defeat", " title", "खिताब", "trophy", "champion"), "🏆", "MATCH RESULT"),
+    (("squad", "announce", "टीम का ऐलान", "named", "captain", "कप्तान", "selected"), "📋", "SQUAD UPDATE"),
+    (("ipl", "auction", "नीलामी", "retain"), "🏏", "IPL UPDATE"),
+]
+
+
 def build_message(cfg, it):
+    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"]).strip()
+    title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)
     summary = it["summary"]
-    if norm_title(summary).startswith(norm_title(it["title"])[:30]):
+    if norm_title(summary).startswith(norm_title(title)[:30]):
         summary = ""  # Google News repeats the title as the summary
-    limit = cfg.get("summary_max_chars", 220)
+    if cfg.get("fetch_article_description", True):
+        try:
+            desc = it.get("_desc") if "_desc" in it else article_description(it["link"])
+            it["_desc"] = desc
+            if desc and norm_title(desc)[:40] != norm_title(summary)[:40]:
+                summary = desc if len(desc) > len(summary) * 1.3 or not summary else summary + "\n\n" + desc
+        except Exception as e:  # noqa: BLE001
+            log(f"   (no article description: {e})")
+    limit = cfg.get("summary_max_chars", 700)
     if len(summary) > limit:
         summary = summary[:limit].rsplit(" ", 1)[0] + "…"
-    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"])
-    msg = cfg.get("post_template", "{title}\n\n{summary}\n\n{hashtags}").format(
-        title=title, summary=summary, source=it["source"],
-        link=it["link"], hashtags=" ".join(cfg.get("hashtags", [])),
+    emoji, label = "⚡", "BIG UPDATE"
+    for text in (title.lower(), summary.lower()):  # headline decides first
+        hit = next(((e, lab) for keys, e, lab in LABELS if any(k in text for k in keys)), None)
+        if hit:
+            emoji, label = hit
+            break
+    qs = cfg.get("questions") or [""]
+    question = qs[int(it.get("key", "0")[:4] or "0", 16) % len(qs)]
+    ist = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30)))
+    msg = cfg.get("post_template", "{headline}\n\n{summary}\n\n{hashtags}").format(
+        headline=bold(title.upper()) if not re.search(r"[\u0900-\u097F]", title) else title,
+        title=title, summary=summary or "", source=it["source"], link=it["link"], label=bold(label),
+        emoji=emoji, question=question, date=f"{ist:%d %b %Y}", line="━━━━━━━━━━━━━━━",
+        hashtags=" ".join(cfg.get("hashtags", [])),
     )
     return re.sub(r"\n{3,}", "\n\n", msg).strip()
 
@@ -196,14 +275,68 @@ def graph(cfg):
     return f"https://graph.facebook.com/{cfg.get('graph_version', 'v26.0')}"
 
 
-def post_to_facebook(cfg, page_id, token, it, message):
-    if cfg.get("post_style") == "photo" and it.get("image"):
+def upload_photo(cfg, page_id, token, jpeg_bytes, caption):
+    boundary = "----fbposter" + hashlib.sha1(jpeg_bytes[:4096]).hexdigest()
+    parts = []
+    for k, v in (("caption", caption), ("access_token", token)):
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="source"; filename="poster.jpg"\r\n'
+                 f'Content-Type: image/jpeg\r\n\r\n'.encode() + jpeg_bytes + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    req = urllib.request.Request(f"{graph(cfg)}/{page_id}/photos", data=b"".join(parts), headers={
+        "User-Agent": UA, "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            status, raw = r.status, r.read()
+    except urllib.error.HTTPError as e:
+        status, raw = e.code, e.read()
+    try:
+        return status, json.loads(raw)
+    except ValueError:
+        return status, raw.decode("utf-8", "replace")
+
+
+def make_poster_for(cfg, it, save_name=None):
+    """Returns JPEG bytes of the poster, or None if posters are unavailable."""
+    try:
+        import poster  # needs Pillow
+    except ImportError as e:
+        log(f"   Poster disabled (Pillow missing: {e}) — using link post.")
+        return None
+    pcfg = cfg.get("poster", {})
+    bg, kind = poster.get_background(it, pcfg, log=log)
+    jpeg = poster.make_poster(it, pcfg, bg, ai_bg=(kind == "ai"))
+    log(f"   Poster made (background: {kind})")
+    if save_name:
+        os.makedirs(os.path.join(HERE, "posters"), exist_ok=True)
+        with open(os.path.join(HERE, "posters", save_name), "wb") as f:
+            f.write(jpeg)
+    return jpeg
+
+
+def post_to_facebook(cfg, page_id, token, it, message, jpeg=None):
+    if jpeg:
+        link_line = f"🔗 पूरी खबर / Read more ({it['source']}): {it['link']}"
+        in_comment = cfg.get("link_placement", "comment") == "comment"
+        caption = message if in_comment else message + "\n\n" + link_line
+        status, res = upload_photo(cfg, page_id, token, jpeg, caption)
+        pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
+        if status == 200 and pid and in_comment:
+            st2, r2 = http(f"{graph(cfg)}/{pid}/comments", {"message": link_line, "access_token": token})
+            if st2 == 200:
+                log("   Link added as first comment")
+            else:  # no pages_manage_engagement permission -> put the link in the caption instead
+                st3, _ = http(f"{graph(cfg)}/{pid}", {"message": message + "\n\n" + link_line, "access_token": token})
+                log("   Could not comment (add pages_manage_engagement permission for this). "
+                    + ("Link added to caption instead." if st3 == 200 else "Link not added."))
+    elif cfg.get("post_style") == "photo" and it.get("image"):
         url, data = f"{graph(cfg)}/{page_id}/photos", {
             "url": it["image"], "caption": message + f"\n\n🔗 {it['link']}", "access_token": token}
     else:
         url, data = f"{graph(cfg)}/{page_id}/feed", {
             "message": message, "link": it["link"], "access_token": token}
-    status, res = http(url, data)
+    if not jpeg:
+        status, res = http(url, data)
     if status == 200 and isinstance(res, dict) and ("id" in res or "post_id" in res):
         return res.get("post_id") or res.get("id")
     err = res.get("error", {}) if isinstance(res, dict) else {}
@@ -243,6 +376,17 @@ def check(cfg, page_id, token):
                 log("  ✅ Token never expires")
             elif exp:
                 log(f"  ⚠️  Token expires {datetime.fromtimestamp(exp)} — run --get-token for a permanent one")
+    log("Checking free AI images (Cloudflare)…")
+    if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"):
+        try:
+            import poster
+            scene = poster.news_scene_prompt("India beat Australia by 6 wickets in Perth")
+            log(f"  ✅ Cloudflare AI works. Sample scene: {scene[:90]}…")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ❌ Cloudflare AI: {e}")
+            ok = False
+    else:
+        log("  ⚠️  CF_ACCOUNT_ID / CF_API_TOKEN secrets not set — AI images may fail (see SETUP.md)")
     log("Checking news feeds…")
     for f in cfg["feeds"]:
         try:
@@ -278,13 +422,20 @@ def get_permanent_token(cfg):
 def run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
     items = []
-    for f in cfg["feeds"]:
-        try:
-            got = fetch_feed(f)
-            items += got
-            log(f"{f['name']}: {len(got)} items")
-        except Exception as e:  # noqa: BLE001
-            log(f"⚠️  {f['name']} failed: {e}")
+    for n, f in enumerate(cfg["feeds"]):
+        if n:
+            time.sleep(1.5)  # be gentle, Google rate-limits fast requests
+        for attempt in range(2):
+            try:
+                got = fetch_feed(f)
+                items += got
+                log(f"{f['name']}: {len(got)} items")
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == 0 and "429" in str(e):
+                    time.sleep(8)
+                    continue
+                log(f"⚠️  {f['name']} failed: {e}")
     picks = pick_items(cfg, state, items)
     if not picks:
         log("Nothing new to post.")
@@ -292,11 +443,19 @@ def run(cfg, page_id, token, dry):
     failures = 0
     for i, it in enumerate(picks):
         msg = build_message(cfg, it)
+        jpeg = None
+        if cfg.get("post_style") == "poster":
+            try:
+                jpeg = make_poster_for(cfg, it, save_name=f"{datetime.now():%Y%m%d-%H%M}-{it['key']}.jpg")
+            except Exception as e:  # noqa: BLE001
+                log(f"   Poster failed ({e}) — using link post instead.")
         if dry:
-            log(f"[DRY RUN] would post:\n---\n{msg}\n🔗 {it['link']}\n---")
+            if i < len(picks) - 1:
+                time.sleep(cfg.get("seconds_between_posts", 20))
+            log(f"[DRY RUN] would post{' (with poster)' if jpeg else ''}:\n---\n{msg}\n🔗 {it['link']}\n---")
             continue
         try:
-            pid = post_to_facebook(cfg, page_id, token, it, msg)
+            pid = post_to_facebook(cfg, page_id, token, it, msg, jpeg)
             log(f"✅ Posted: {it['title'][:80]}  (post {pid})")
             state["keys"].append(it["key"])
             state["log"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
