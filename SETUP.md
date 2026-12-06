@@ -104,7 +104,7 @@ Change how often it runs: edit the `cron:` line in `.github/workflows/news-poste
 - `posted.json` is the memory of what's been posted. Don't delete it (or old stories get re-posted).
 
 ## Reach settings (Dec 2026 update)
-- Poster style (`poster.style` in config.json): `"clean"` (default) = 4:5 photo post, photo visible, label + headline at the bottom, slim brand line. `"bold"` = square poster with big yellow text (older style).
+- `post_style`: `"link"` (current) = long text post with bold headline + the news card from the site. `"poster"` = image posters (see above).
 - **Your own logo:** upload a square PNG named `logo.png` to the repo root and it replaces the bat icon in the footer.
 - 1 post per hour, 6:47 AM – 10:47 PM IST (17/day). Change the `cron:` line to post more or less.
 - Captions end with a question to get comments (edit `questions` in config.json).

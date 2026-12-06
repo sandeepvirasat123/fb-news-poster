@@ -48,15 +48,15 @@
     "live score",
     "लाइव स्कोर"
   ],
-  "post_style": "poster",
-  "summary_max_chars": 220,
-  "post_template": "{emoji} {label}: {title}\n\n{summary}\n\n{question}\n\n{hashtags}",
+  "post_style": "link",
+  "summary_max_chars": 700,
+  "post_template": "{emoji} {label} {emoji}\n\n{headline}\n\n{line}\n\n📰 {summary}\n\n{line}\n\n🗞️ Source: {source}\n📅 {date}\n\n💬 {question}\n\n🔗 पूरी खबर पढ़ें / Read full story 👇\n\n{hashtags}",
   "hashtags": [
     "#CricketFeverZone",
     "#Cricket",
-    "#TeamIndia",
     "#CricketNews",
-    "#IPL2026"
+    "#TeamIndia",
+    "#क्रिकेट"
   ],
   "prefer_direct_sources": true,
   "poster": {
@@ -71,10 +71,12 @@
     "follow_short": "Follow for daily cricket updates"
   },
   "questions": [
-    "आपकी क्या राय है? 👇 कमेंट में बताइए",
-    "What do you think? 👇 Comment below",
-    "आप इससे सहमत हैं? 👍 या 👎 कमेंट करें",
-    "Your reaction in one emoji? 👇"
+    "आपकी क्या राय है? What do you think? 👇 कमेंट में बताइए",
+    "आप इससे सहमत हैं? Do you agree? 👍 या 👎 कमेंट करें",
+    "इस पर आपका रिएक्शन? Your reaction? 👇",
+    "कौन जीतेगा? Who will win? 👇 अपनी राय दें"
   ],
-  "link_placement": "comment"
+  "link_placement": "comment",
+  "skip_google_links": true,
+  "fetch_article_description": true
 }

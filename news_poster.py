@@ -31,7 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "config.json")
@@ -179,6 +179,8 @@ def pick_items(cfg, state, items):
             continue
         if any(w in text for w in exc):
             continue
+        if cfg.get("skip_google_links") and "news.google." in it["link"]:
+            continue  # their link preview on Facebook is blank
         it["key"] = k
         batch_keys.add(k)
         out.append(it)
@@ -189,27 +191,81 @@ def pick_items(cfg, state, items):
     return out[: cfg.get("max_posts_per_run", 2)]
 
 
+def bold(text):
+    """Unicode bold for English letters/digits (Facebook has no font size; this makes headlines stand out).
+    Hindi letters have no bold version, so they stay as they are."""
+    out = []
+    for ch in text:
+        o = ord(ch)
+        if 65 <= o <= 90:
+            out.append(chr(0x1D5D4 + o - 65))
+        elif 97 <= o <= 122:
+            out.append(chr(0x1D5EE + o - 97))
+        elif 48 <= o <= 57:
+            out.append(chr(0x1D7EC + o - 48))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def article_description(link):
+    """The news site's own short description of the story (meta / og:description)."""
+    if "news.google." in link:
+        return ""
+    req = urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        page = r.read(600_000).decode("utf-8", errors="ignore")
+    best = ""
+    for pat in (r'<meta[^>]+(?:property|name)=["\'](?:og:description|description|twitter:description)["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:description|description)["\']'):
+        for m in re.finditer(pat, page, re.I):
+            d = clean_text(m.group(1))
+            if len(d) > len(best):
+                best = d
+    return best
+
+
+LABELS = [
+    (("ruled out", "injur", "चोट", "बाहर", "retire", "संन्यास", "banned", "suspend", "breaking"), "🚨", "BREAKING NEWS"),
+    (("record", "रिकॉर्ड", "century", "शतक", "hat-trick", "हैट्रिक", "fastest", "sixes", "छक्के"), "🔥", "RECORD ALERT"),
+    (("beat", "won ", "win ", "हराया", "जीत", "thrash", "clinch", "victory", "defeat"), "🏆", "MATCH RESULT"),
+    (("squad", "announce", "टीम का ऐलान", "named", "captain", "कप्तान", "selected"), "📋", "SQUAD UPDATE"),
+    (("ipl", "auction", "नीलामी", "retain"), "🏏", "IPL UPDATE"),
+]
+
+
 def build_message(cfg, it):
+    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"]).strip()
+    title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)
     summary = it["summary"]
-    if norm_title(summary).startswith(norm_title(it["title"])[:30]):
+    if norm_title(summary).startswith(norm_title(title)[:30]):
         summary = ""  # Google News repeats the title as the summary
-    limit = cfg.get("summary_max_chars", 220)
+    if cfg.get("fetch_article_description", True):
+        try:
+            desc = it.get("_desc") if "_desc" in it else article_description(it["link"])
+            it["_desc"] = desc
+            if desc and norm_title(desc)[:40] != norm_title(summary)[:40]:
+                summary = desc if len(desc) > len(summary) * 1.3 or not summary else summary + "\n\n" + desc
+        except Exception as e:  # noqa: BLE001
+            log(f"   (no article description: {e})")
+    limit = cfg.get("summary_max_chars", 700)
     if len(summary) > limit:
         summary = summary[:limit].rsplit(" ", 1)[0] + "…"
-    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"])
-    label = "BIG UPDATE"
-    try:
-        import poster
-        label = poster.plan_text(it)[0]
-    except Exception:  # noqa: BLE001
-        pass
-    emoji = {"BREAKING NEWS": "🚨", "RECORD ALERT": "🔥", "MATCH RESULT": "🏆",
-             "SQUAD UPDATE": "📋", "IPL UPDATE": "🏏"}.get(label, "⚠️")
+    emoji, label = "⚡", "BIG UPDATE"
+    for text in (title.lower(), summary.lower()):  # headline decides first
+        hit = next(((e, lab) for keys, e, lab in LABELS if any(k in text for k in keys)), None)
+        if hit:
+            emoji, label = hit
+            break
     qs = cfg.get("questions") or [""]
     question = qs[int(it.get("key", "0")[:4] or "0", 16) % len(qs)]
-    msg = cfg.get("post_template", "{title}\n\n{summary}\n\n{hashtags}").format(
-        title=title, summary=summary, source=it["source"], link=it["link"], label=label.title(),
-        emoji=emoji, question=question, hashtags=" ".join(cfg.get("hashtags", [])),
+    ist = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30)))
+    msg = cfg.get("post_template", "{headline}\n\n{summary}\n\n{hashtags}").format(
+        headline=bold(title.upper()) if not re.search(r"[\u0900-\u097F]", title) else title,
+        title=title, summary=summary or "", source=it["source"], link=it["link"], label=bold(label),
+        emoji=emoji, question=question, date=f"{ist:%d %b %Y}", line="━━━━━━━━━━━━━━━",
+        hashtags=" ".join(cfg.get("hashtags", [])),
     )
     return re.sub(r"\n{3,}", "\n\n", msg).strip()
 
