@@ -2,7 +2,7 @@ name: CricketFeverZone Auto Poster
 
 on:
   schedule:
-    - cron: "17 1-17 * * *"     # every hour from 6:47 AM to 10:47 PM IST (UTC times). 1 post each = 17 posts/day
+    - cron: "7,27,47 1-17 * * *"     # every hour from 6:47 AM to 10:47 PM IST (UTC times). 1 post each = 17 posts/day
   workflow_dispatch:            # lets you press "Run workflow" by hand
     inputs:
       mode:
