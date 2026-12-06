@@ -30,7 +30,7 @@
       "url": "https://news.google.com/rss/search?q=IPL+cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
     }
   ],
-  "max_posts_per_run": 2,
+  "max_posts_per_run": 1,
   "seconds_between_posts": 20,
   "max_age_hours": 6,
   "include_keywords": [],
@@ -50,21 +50,29 @@
   ],
   "post_style": "poster",
   "summary_max_chars": 220,
-  "post_template": "🏏 {title}\n\n{summary}\n\n👉 Follow CricketFeverZone for every cricket update!\n\n{hashtags}",
+  "post_template": "{emoji} {label}: {title}\n\n{summary}\n\n{question}\n\n{hashtags}",
   "hashtags": [
     "#CricketFeverZone",
     "#Cricket",
     "#TeamIndia",
     "#CricketNews",
-    "#IPL"
+    "#IPL2026"
   ],
   "prefer_direct_sources": true,
   "poster": {
-    "brand": "CRICKET FEVER ZONE",
-    "tag": "CRICKET NEWS",
-    "handle": "fb.com/cricketfeverzone",
     "accent": "#FFC400",
     "image_source": "article_then_ai",
-    "ai_extra_prompt": ""
-  }
+    "ai_extra_prompt": "",
+    "brand_name": "CricketFeverZone",
+    "tagline": "YOUR DAILY DOSE OF CRICKET",
+    "follow_line": "FOLLOW FOR ALL CRICKET UPDATES",
+    "banner_color": "#D3121B"
+  },
+  "questions": [
+    "आपकी क्या राय है? 👇 कमेंट में बताइए",
+    "What do you think? 👇 Comment below",
+    "आप इससे सहमत हैं? 👍 या 👎 कमेंट करें",
+    "Your reaction in one emoji? 👇"
+  ],
+  "link_placement": "comment"
 }

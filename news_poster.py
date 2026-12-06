@@ -197,9 +197,19 @@ def build_message(cfg, it):
     if len(summary) > limit:
         summary = summary[:limit].rsplit(" ", 1)[0] + "…"
     title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"])
+    label = "BIG UPDATE"
+    try:
+        import poster
+        label = poster.plan_text(it)[0]
+    except Exception:  # noqa: BLE001
+        pass
+    emoji = {"BREAKING NEWS": "🚨", "RECORD ALERT": "🔥", "MATCH RESULT": "🏆",
+             "SQUAD UPDATE": "📋", "IPL UPDATE": "🏏"}.get(label, "⚠️")
+    qs = cfg.get("questions") or [""]
+    question = qs[int(it.get("key", "0")[:4] or "0", 16) % len(qs)]
     msg = cfg.get("post_template", "{title}\n\n{summary}\n\n{hashtags}").format(
-        title=title, summary=summary, source=it["source"],
-        link=it["link"], hashtags=" ".join(cfg.get("hashtags", [])),
+        title=title, summary=summary, source=it["source"], link=it["link"], label=label.title(),
+        emoji=emoji, question=question, hashtags=" ".join(cfg.get("hashtags", [])),
     )
     return re.sub(r"\n{3,}", "\n\n", msg).strip()
 
@@ -250,8 +260,19 @@ def make_poster_for(cfg, it, save_name=None):
 
 def post_to_facebook(cfg, page_id, token, it, message, jpeg=None):
     if jpeg:
-        caption = message + f"\n\n🔗 पूरी खबर / Read more: {it['link']}"
+        link_line = f"🔗 पूरी खबर / Read more ({it['source']}): {it['link']}"
+        in_comment = cfg.get("link_placement", "comment") == "comment"
+        caption = message if in_comment else message + "\n\n" + link_line
         status, res = upload_photo(cfg, page_id, token, jpeg, caption)
+        pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
+        if status == 200 and pid and in_comment:
+            st2, r2 = http(f"{graph(cfg)}/{pid}/comments", {"message": link_line, "access_token": token})
+            if st2 == 200:
+                log("   Link added as first comment")
+            else:  # no pages_manage_engagement permission -> put the link in the caption instead
+                st3, _ = http(f"{graph(cfg)}/{pid}", {"message": message + "\n\n" + link_line, "access_token": token})
+                log("   Could not comment (add pages_manage_engagement permission for this). "
+                    + ("Link added to caption instead." if st3 == 200 else "Link not added."))
     elif cfg.get("post_style") == "photo" and it.get("image"):
         url, data = f"{graph(cfg)}/{page_id}/photos", {
             "url": it["image"], "caption": message + f"\n\n🔗 {it['link']}", "access_token": token}

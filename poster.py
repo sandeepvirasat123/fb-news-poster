@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.path.join(HERE, "fonts")
-W, H = 1080, 1350
+W, H = 1080, 1080  # square, like the CricketFeverZone example
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 
 # Generic scenes for AI images. No player names on purpose: we never want
@@ -91,8 +91,10 @@ def ai_image(title, extra_prompt=""):
     """Free AI image from Pollinations (no key needed; set POLLINATIONS_TOKEN to remove limits)."""
     t = title.lower()
     scene = next((p for keys, p in AI_SCENES if any(k in t for k in keys)), AI_DEFAULT)
-    prompt = f"{scene}, photorealistic, sports photography, high detail, no text, no logos, no watermark {extra_prompt}".strip()
-    params = {"width": 1080, "height": 1350, "nologo": "true", "seed": random.randint(1, 10**6), "model": "flux"}
+    prompt = (f"{scene}, dramatic night atmosphere, glowing floodlights, orange embers and sparks floating in the air, "
+              f"stormy cinematic sky, dark moody colour grade, photorealistic, wide shot, no text, no logos, "
+              f"no watermark, no close-up faces {extra_prompt}").strip()
+    params = {"width": 1080, "height": 1080, "nologo": "true", "seed": random.randint(1, 10**6), "model": "flux"}
     tok = os.environ.get("POLLINATIONS_TOKEN", "").strip()
     if tok:
         params["token"] = tok
@@ -134,6 +136,53 @@ def get_background(item, cfg, log=print):
     return None, "design"
 
 
+# ------------------------------------------------------------------ text plan
+LABELS = [  # (words in headline/summary, banner text)
+    (("ruled out", "injur", "चोट", "बाहर", "retire", "संन्यास", "banned", "suspend", "breaking"), "BREAKING NEWS"),
+    (("record", "रिकॉर्ड", "century", "शतक", "hat-trick", "हैट्रिक", "fastest", "sixes", "छक्के"), "RECORD ALERT"),
+    (("beat", "won ", "win ", "हराया", "जीत", "thrash", "clinch", "victory", "defeat"), "MATCH RESULT"),
+    (("squad", "announce", "टीम का ऐलान", "named", "captain", "कप्तान", "selected"), "SQUAD UPDATE"),
+    (("ipl", "auction", "नीलामी", "retain"), "IPL UPDATE"),
+]
+
+
+def has_hindi(t):
+    return bool(re.search(r"[\u0900-\u097F]", t))
+
+
+def plan_text(item):
+    """Split a news headline into: banner label, big main line, sub line, details."""
+    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]).strip()
+    title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)  # Jagran-style english slug tails
+    summary = (item.get("summary") or "").strip()
+    low = (title + " " + summary).lower()
+    label = next((lab for keys, lab in LABELS if any(k in low for k in keys)), "BIG UPDATE")
+
+    main, sub = title, ""
+    for sep in (": ", " | ", " – ", " — ", "; ", ", "):
+        if sep in title:
+            a, b = title.split(sep, 1)
+            if len(a.split()) >= 2 and len(b.split()) >= 2:
+                main, sub = a.strip(" '‘’\"“”"), b.strip()
+                break
+    if not sub and len(title.split()) > 9:  # long headline without a natural split
+        words = title.split()
+        cut = len(words) // 2
+        for j in range(cut - 2, cut + 3):  # prefer to split before a small joining word
+            if 0 < j < len(words) and words[j].lower() in (
+                    "as", "after", "with", "for", "to", "in", "on", "against", "while", "amid",
+                    "ने", "के", "में", "से", "पर", "को", "का", "की"):
+                cut = j
+                break
+        main, sub = " ".join(words[:cut]), " ".join(words[cut:])
+    details = ""
+    if summary and summary[:40].lower() not in title.lower():
+        details = re.split(r"(?<=[.!?।])\s", summary)[0]
+        if len(details) > 120:
+            details = details[:120].rsplit(" ", 1)[0] + "…"
+    return label, main, sub, details
+
+
 # ------------------------------------------------------------------ drawing
 def _font(name, size):
     return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
@@ -147,7 +196,7 @@ def _hex(c):
 def _cover(img, w, h):
     s = max(w / img.width, h / img.height)
     img = img.resize((int(img.width * s + 1), int(img.height * s + 1)), Image.LANCZOS)
-    x, y = (img.width - w) // 2, max(0, int((img.height - h) * 0.35))
+    x, y = (img.width - w) // 2, max(0, int((img.height - h) * 0.4))
     return img.crop((x, y, x + w, y + h))
 
 
@@ -155,123 +204,198 @@ def _wrap(draw, text, font, max_w):
     words, lines, cur = text.split(), [], ""
     for w in words:
         test = (cur + " " + w).strip()
-        if draw.textlength(test, font=font) <= max_w:
+        if draw.textlength(test, font=font) <= max_w or not cur:
             cur = test
         else:
-            if cur:
-                lines.append(cur)
+            lines.append(cur)
             cur = w
     if cur:
         lines.append(cur)
     return lines
 
 
-def _design_background(accent):
-    """Plain branded background when no photo is available."""
-    bg = Image.new("RGB", (W, H), (10, 25, 60))
+def _fit(draw, text, font_name, max_w, max_lines, start, smallest):
+    size = start
+    while True:
+        f = _font(font_name, size)
+        lines = _wrap(draw, text, f, max_w)
+        widest = max(draw.textlength(l, font=f) for l in lines)
+        if (len(lines) <= max_lines and widest <= max_w) or size <= smallest:
+            return f, lines[:max_lines], size
+        size -= 4
+
+
+def _design_background():
+    bg = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(bg)
     for y in range(H):
         k = y / H
-        d.line([(0, y), (W, y)], fill=(int(10 + 20 * k), int(25 + 60 * k), int(60 + 40 * k)))
-    a = _hex(accent)
-    for i in range(14):  # pitch-stripe accents
-        x = -400 + i * 140
-        d.polygon([(x, H), (x + 60, H), (x + 760, 0), (x + 700, 0)], fill=tuple(int(c * 0.10) + 15 for c in a))
-    d.ellipse([W - 520, 120, W + 180, 820], outline=a, width=6)
-    return bg
+        d.line([(0, y), (W, y)], fill=(int(12 + 18 * k), int(16 + 50 * k), int(40 + 10 * k)))
+    for x, y in ((90, 120), (W - 90, 120)):  # floodlights
+        for r in range(160, 0, -8):
+            a = int(255 * (1 - r / 160) ** 2)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(min(255, 12 + a), min(255, 16 + a), min(255, 40 + a)))
+    return bg.filter(ImageFilter.GaussianBlur(6))
+
+
+def _shadow_text(canvas, xy, text, font, fill, shadow=(0, 0, 0), blur=6, offset=(4, 5), anchor="ma", stroke=0):
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text((xy[0] + offset[0], xy[1] + offset[1]), text, font=font,
+                               fill=shadow + (230,), anchor=anchor, stroke_width=stroke)
+    layer = layer.filter(ImageFilter.GaussianBlur(blur))
+    canvas.paste(layer, (0, 0), layer)
+    ImageDraw.Draw(canvas).text(xy, text, font=font, fill=fill, anchor=anchor,
+                                stroke_width=stroke, stroke_fill=(60, 30, 0))
+
+
+def _gold(canvas, xy, text, font, anchor="ma"):
+    """Yellow-gold gradient text with shadow, like the example."""
+    d = ImageDraw.Draw(canvas)
+    l, t, r, b = d.textbbox(xy, text, font=font, anchor=anchor)
+    pad = 12
+    _shadow_text(canvas, xy, text, font, (0, 0, 0), blur=8, offset=(5, 7), anchor=anchor)
+    mask = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(mask).text(xy, text, font=font, fill=255, anchor=anchor)
+    grad = Image.new("RGB", canvas.size)
+    gd = ImageDraw.Draw(grad)
+    for y in range(max(0, t - pad), min(H, b + pad)):
+        k = (y - t) / max(1, b - t)
+        gd.line([(l - pad, y), (r + pad, y)], fill=(255, int(232 - 50 * k), int(80 - 70 * max(0, k))))
+    canvas.paste(grad, (0, 0), mask)
+
+
+def _warning(d, cx, cy, s, fill):
+    d.polygon([(cx, cy - s), (cx - s * 1.1, cy + s * 0.8), (cx + s * 1.1, cy + s * 0.8)], fill=fill)
+    d.rounded_rectangle([cx - 5, cy - s * 0.45, cx + 5, cy + s * 0.3], radius=4, fill=(255, 255, 255))
+    d.ellipse([cx - 6, cy + s * 0.42, cx + 6, cy + s * 0.62], fill=(255, 255, 255))
+
+
+def _logo_icon(canvas, x, y, size, accent):
+    custom = os.path.join(HERE, "logo.png")
+    if os.path.exists(custom):
+        lg = Image.open(custom).convert("RGBA")
+        lg.thumbnail((size, size))
+        canvas.paste(lg, (x, y + (size - lg.height) // 2), lg)
+        return lg.width
+    d = ImageDraw.Draw(canvas)
+    d.polygon([(x + 8, y + size - 10), (x + size - 22, y + 8), (x + size - 8, y + 20), (x + 22, y + size)],
+              fill=accent)  # bat
+    d.ellipse([x, y + size - 30, x + 30, y + size], fill=(220, 30, 40))  # ball
+    return size
 
 
 def make_poster(item, cfg, bg=None, ai_bg=False):
     accent = _hex(cfg.get("accent", "#FFC400"))
-    brand = cfg.get("brand", "CRICKET FEVER ZONE")
-    tag = cfg.get("tag", "CRICKET NEWS")
-    handle = cfg.get("handle", "")
+    red = _hex(cfg.get("banner_color", "#D3121B"))
+    label, main, sub, details = plan_text(item)
+    hindi = has_hindi(main + sub)
 
-    if bg is None:
-        canvas = _design_background(cfg.get("accent", "#FFC400"))
+    # ---- background: darkened photo + vignette
+    canvas = _design_background() if bg is None else _cover(bg, W, H)
+    canvas = ImageEnhance.Brightness(canvas).enhance(0.62)
+    canvas = ImageEnhance.Contrast(canvas).enhance(1.15)
+    canvas = ImageEnhance.Color(canvas).enhance(1.15)
+    vig = Image.new("L", (W, H), 0)
+    vd = ImageDraw.Draw(vig)
+    for i in range(60):
+        vd.rectangle([i * 6, i * 6, W - i * 6, H - i * 6], outline=int(200 * (1 - i / 60) ** 2.2))
+    canvas = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), canvas, vig.filter(ImageFilter.GaussianBlur(30)))
+    canvas = canvas.convert("RGB")
+    d = ImageDraw.Draw(canvas)
+
+    footer_top = H - 150
+
+    # ---- red banner with warning icons
+    bf = _font("FiraSans-BlackItalic.ttf", 66)
+    tw = d.textlength(label, font=bf)
+    bw, bh, by = tw + 150, 96, 48
+    bx = (W - bw) / 2
+    d.polygon([(bx + 20, by), (bx + bw, by), (bx + bw - 20, by + bh), (bx, by + bh)], fill=red)
+    d.line([(bx + 24, by + 4), (bx + bw - 6, by + 4)], fill=tuple(min(255, c + 60) for c in red), width=3)
+    _shadow_text(canvas, (W / 2, by + bh / 2), label, bf, (255, 255, 255), blur=3, offset=(2, 3), anchor="mm")
+    d = ImageDraw.Draw(canvas)
+    tri = tuple(min(255, int(c * 1.1)) for c in red)
+    _warning(d, bx - 22, by + bh / 2 + 2, 50, tri)
+    _warning(d, bx + bw + 22, by + bh / 2 + 2, 50, tri)
+
+    # ---- text blocks (sized to fit, then centred vertically)
+    maxw = W - 110
+    if hindi:
+        mf, mlines, msize = _fit(d, main, "Poppins-Bold.ttf", maxw, 3, 118, 62)
+        sf, slines, ssize = _fit(d, sub, "Poppins-Bold.ttf", maxw, 3, 64, 40) if sub else (None, [], 0)
+        mlh, slh = int(msize * 1.38), int(ssize * 1.38)
     else:
-        canvas = _cover(bg, W, H)
-        canvas = ImageEnhance.Contrast(canvas).enhance(1.08)
-        canvas = ImageEnhance.Color(canvas).enhance(1.12)
+        main, sub = main.upper(), sub.upper()
+        mf, mlines, msize = _fit(d, main, "FiraSans-BlackItalic.ttf", maxw, 3, 150, 64)
+        sf, slines, ssize = _fit(d, sub, "FiraSans-ExtraBoldItalic.ttf", maxw, 3, 74, 42) if sub else (None, [], 0)
+        mlh, slh = int(msize * 1.06), int(ssize * 1.12)
+    df = _font("FiraSans-SemiBold.ttf" if not has_hindi(details) else "Poppins-Medium.ttf", 34)
+    dl_font = _font("FiraSans-BlackItalic.ttf", 38)
+    dlabel = "खास बात:" if has_hindi(details) else "DETAILS:"
+    if has_hindi(details):
+        dl_font = _font("Poppins-Bold.ttf", 34)
+    dlw = d.textlength(dlabel + " ", font=dl_font)
+    dlines = _wrap(d, details, df, maxw - dlw - 40)[:3] if details else []
+    dlh = 46
 
-    # bottom dark gradient for readable text
-    grad = Image.new("L", (1, H))
-    for y in range(H):
-        k = max(0.0, (y - H * 0.30) / (H * 0.70))
-        grad.putpixel((0, y), int(255 * min(1.0, k ** 1.1 * 1.15)))
-    shade = Image.new("RGB", (W, H), (5, 8, 20))
-    canvas = Image.composite(shade, canvas, grad.resize((W, H)))
-    # top shade for the brand bar
-    top = Image.new("L", (1, H))
-    for y in range(H):
-        top.putpixel((0, y), int(170 * max(0.0, 1 - y / 260)))
-    canvas = Image.composite(shade, canvas, top.resize((W, H)))
+    gap1, gap2 = 26, 40
+    total = mlh * len(mlines) + (gap1 + slh * len(slines) if slines else 0) + (gap2 + dlh * len(dlines) if dlines else 0)
+    top_area, bottom_area = by + bh + 40, footer_top - 30
+    y = top_area + max(0, (bottom_area - top_area - total) // 2)
 
-    d = ImageDraw.Draw(canvas)
-
-    # ---- brand bar (top)
-    bf = _font("Anton-Regular.ttf", 54)
-    d.ellipse([48, 46, 112, 110], fill=accent)                     # ball
-    d.arc([58, 52, 102, 104], 290, 70, fill=(5, 8, 20), width=4)    # seam
-    d.arc([58, 52, 102, 104], 110, 250, fill=(5, 8, 20), width=4)
-    d.text((130, 38), brand, font=bf, fill=(255, 255, 255))
-    # date (IST) on the right
-    ist = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
-    df = _font("Poppins-Medium.ttf", 30)
-    ds = ist.strftime("%d %b %Y")
-    d.text((W - 48 - d.textlength(ds, font=df), 58), ds, font=df, fill=(230, 230, 230))
-
-    # ---- headline
-    title = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]).strip()
-    size = 78
-    while True:
-        hf = _font("Poppins-Bold.ttf", size)
-        lines = _wrap(d, title, hf, W - 120)
-        if len(lines) <= 5 or size <= 46:
-            break
-        size -= 4
-    if len(lines) > 5:
-        lines = lines[:5]
-        lines[-1] = lines[-1].rstrip(".,;:") + "…"
-    lh = int(size * 1.42)
-    block_h = lh * len(lines)
-    bottom_band = 150
-    y0 = H - bottom_band - block_h - 30
-
-    # tag pill above headline
-    tf = _font("Anton-Regular.ttf", 38)
-    tw = d.textlength(tag, font=tf)
-    py = y0 - 92
-    d.rounded_rectangle([60, py, 60 + tw + 48, py + 64], radius=12, fill=accent)
-    d.text((84, py + 5), tag, font=tf, fill=(5, 8, 20))
-
-    # accent bar + headline text with soft shadow
-    d.rectangle([60, y0 + 10, 70, y0 + block_h - 10], fill=accent)
-    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(shadow)
-    for i, line in enumerate(lines):
-        sd.text((96 + 3, y0 + i * lh + 4), line, font=hf, fill=(0, 0, 0, 200))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(4))
-    canvas.paste(shadow, (0, 0), shadow)
-    d = ImageDraw.Draw(canvas)
-    for i, line in enumerate(lines):
-        d.text((96, y0 + i * lh), line, font=hf, fill=(255, 255, 255))
+    for line in mlines:
+        _gold(canvas, (W / 2, y), line, mf)
+        y += mlh
+    if slines:
+        y += gap1
+        for line in slines:
+            _shadow_text(canvas, (W / 2, y), line, sf, (255, 255, 255), blur=6)
+            y += slh
+    if dlines:
+        y += gap2
+        x0 = 70
+        d = ImageDraw.Draw(canvas)
+        _shadow_text(canvas, (x0, y), dlabel, dl_font, accent, blur=4, offset=(2, 3), anchor="la")
+        for line in dlines:
+            _shadow_text(canvas, (x0 + dlw, y + 4), line, df, (255, 255, 255), blur=4, offset=(2, 3), anchor="la")
+            y += dlh
 
     # ---- footer
-    d.rectangle([0, H - bottom_band + 30, W, H], fill=(5, 8, 20))
-    d.rectangle([0, H - bottom_band + 30, W, H - bottom_band + 36], fill=accent)
-    ff = _font("Poppins-Medium.ttf", 30)
-    left = f"Source: {item.get('source', '')}"[:48]
-    d.text((60, H - 82), left, font=ff, fill=(200, 200, 200))
-    if handle:
-        hw = d.textlength(handle, font=ff)
-        d.text((W - 60 - hw, H - 82), handle, font=ff, fill=accent)
+    d = ImageDraw.Draw(canvas)
+    d.rectangle([0, footer_top, W, H], fill=(8, 8, 10))
+    d.line([(0, footer_top), (W, footer_top)], fill=(70, 70, 70), width=2)
+    brand = cfg.get("brand_name", "CricketFeverZone")
+    tagline = cfg.get("tagline", "YOUR DAILY DOSE OF CRICKET")
+    bfnt = _font("FiraSans-BlackItalic.ttf", 50)
+    tfnt = _font("FiraSans-SemiBold.ttf", 34)
+    bw_ = d.textlength(brand, font=bfnt)
+    tw_ = d.textlength(tagline, font=tfnt)
+    iw = 66
+    total_w = iw + 14 + bw_ + 34 + tw_
+    x = (W - total_w) / 2
+    fy = footer_top + 22
+    iw = _logo_icon(canvas, int(x), fy, 66, accent)
+    d = ImageDraw.Draw(canvas)
+    x += iw + 14
+    d.text((x, fy + 33), brand, font=bfnt, fill=(255, 255, 255), anchor="lm")
+    x += bw_ + 17
+    d.line([(x, fy + 8), (x, fy + 58)], fill=(200, 200, 200), width=3)
+    x += 17
+    d.text((x, fy + 35), tagline, font=tfnt, fill=(235, 235, 235), anchor="lm")
+    follow = cfg.get("follow_line", "FOLLOW FOR ALL CRICKET UPDATES")
+    ff = _font("FiraSans-SemiBold.ttf", 28)
+    fw = d.textlength(follow, font=ff)
+    yy = H - 32
+    d.text((W / 2, yy), follow, font=ff, fill=(220, 220, 220), anchor="mm")
+    d.line([(W / 2 - fw / 2 - 150, yy), (W / 2 - fw / 2 - 20, yy)], fill=(150, 150, 150), width=2)
+    d.line([(W / 2 + fw / 2 + 20, yy), (W / 2 + fw / 2 + 150, yy)], fill=(150, 150, 150), width=2)
 
-    if ai_bg:  # be honest with readers: mark AI-made pictures
-        nf = _font("Poppins-Medium.ttf", 22)
-        d.text((W - 60 - d.textlength("AI-generated image", font=nf), 130), "AI-generated image",
-               font=nf, fill=(220, 220, 220))
+    # small print: source + date (+ AI note) just above the footer
+    ist = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    note = f"Source: {item.get('source', '')}  •  {ist:%d %b %Y}" + ("  •  AI-generated image" if ai_bg else "")
+    nf = _font("Poppins-Medium.ttf", 22)
+    d.text((W - 30, footer_top - 14), note, font=nf, fill=(205, 205, 205), anchor="rd")
 
     out = io.BytesIO()
-    canvas.save(out, "JPEG", quality=92, optimize=True)
+    canvas.save(out, "JPEG", quality=93, optimize=True)
     return out.getvalue()

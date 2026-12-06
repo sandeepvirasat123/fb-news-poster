@@ -102,3 +102,13 @@ Change how often it runs: edit the `cron:` line in `.github/workflows/news-poste
 ## Good to know
 - Posts contain headline + short summary + link to the original article — never the full article. That keeps you clear of copyright problems and is what Facebook expects from news Pages.
 - `posted.json` is the memory of what's been posted. Don't delete it (or old stories get re-posted).
+
+## Reach settings (Dec 2026 update)
+- Square 1080×1080 posters in the CricketFeverZone style: red banner (BIG UPDATE / BREAKING NEWS / RECORD ALERT /
+  MATCH RESULT / SQUAD UPDATE / IPL UPDATE, picked automatically), big yellow headline, white sub-line, details line.
+- **Your own logo:** upload a square PNG named `logo.png` to the repo root and it replaces the bat icon in the footer.
+- 1 post per hour, 6:47 AM – 10:47 PM IST (17/day). Change the `cron:` line to post more or less.
+- Captions end with a question to get comments (edit `questions` in config.json).
+- The article link goes in the **first comment**, because Facebook shows link-free posts to more people.
+  This needs the permission **pages_manage_engagement**: regenerate the token (Step 2) with it ticked
+  and update the `FB_PAGE_TOKEN` secret. Without it, the link is put in the caption instead.
