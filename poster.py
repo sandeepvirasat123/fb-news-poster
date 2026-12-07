@@ -550,7 +550,7 @@ def make_poster_clean(item, cfg, bg=None, ai_bg=False):
     W, H = 1080, 1350
     accent = _hex(cfg.get("accent", "#FFC400"))
     red = _hex(cfg.get("banner_color", "#D3121B"))
-    label = plan_text(item)[0]
+    label = item.get("_label") or plan_text(item)[0]
     title = re.sub(r"\s+-\s+[^-]{2,60}$", "", item["title"]).strip()
     title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)
     hindi = has_hindi(title)

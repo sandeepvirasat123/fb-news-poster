@@ -129,3 +129,12 @@ No real players are drawn (anonymous players only), to avoid fake-looking news p
 
 Picture order (`poster.image_source`): `"ai_then_article"` (default) = AI picture, article photo if AI fails.
 Others: `"article_then_ai"`, `"ai_only"`, `"article_only"`.
+
+## Fan engagement + auto-replies (Dec 2026)
+- **No fresh news for 90 min (8 AM–10 PM IST)?** The bot posts a fan question, "your pick" or a
+  "Did you know?" cricket record (max 6/day). Edit/add them in `engagement.py`.
+- **Auto-reply:** new comments on posts from the last 48 h get a short friendly reply (AI-written in the
+  commenter's language, or a template). Links, Telegram/WhatsApp, betting spam are ignored.
+  Needs 2 more token permissions: **pages_read_user_content** and **pages_manage_engagement**
+  (redo Step 2 with them ticked, update the `FB_PAGE_TOKEN` secret).
+- Settings in `config.json`: `engagement` and `auto_reply`.

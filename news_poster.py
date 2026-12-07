@@ -365,6 +365,9 @@ def check(cfg, page_id, token):
             data = res.get("data", {}) if isinstance(res, dict) else {}
             scopes = data.get("scopes", [])
             if scopes:
+                for extra in ("pages_read_user_content", "pages_manage_engagement"):
+                    if extra not in scopes:
+                        log(f"  ⚠️  For auto-replies also add permission: {extra}")
                 need = ["pages_manage_posts", "pages_read_engagement"]
                 missing = [p for p in need if p not in scopes]
                 log(f"  {'✅' if not missing else '❌'} Permissions: {', '.join(scopes)}")
@@ -419,6 +422,115 @@ def get_permanent_token(cfg):
 
 
 # ---------------------------------------------------------------- main
+def _ist(dt=None):
+    return (dt or datetime.now(timezone.utc)) + timedelta(hours=5, minutes=30)
+
+
+def post_filler(cfg, page_id, token, state, dry):
+    """No fresh news: post a fan question or a 'Did you know?' record to keep the Page active."""
+    ecfg = cfg.get("engagement", {})
+    if not ecfg.get("enabled", True):
+        return False
+    import engagement
+    now = datetime.now(timezone.utc)
+    h0, h1 = ecfg.get("hours_ist", [8, 22])
+    if not (h0 <= _ist(now).hour < h1):
+        return False
+    last = max((datetime.fromisoformat(e["t"]) for e in state.get("log", [])), default=None)
+    gap = ecfg.get("after_minutes_without_post", 90)
+    if last and (now - last).total_seconds() < gap * 60:
+        return False
+    today = _ist(now).strftime("%Y-%m-%d")
+    n_today = sum(1 for e in state.get("log", []) if e.get("filler")
+                  and _ist(datetime.fromisoformat(e["t"])).strftime("%Y-%m-%d") == today)
+    if n_today >= ecfg.get("max_per_day", 6):
+        return False
+    f = engagement.pick_filler(state)
+    caption = engagement.filler_caption(f, cfg)
+    item = {"title": f["en"], "summary": "", "link": "", "source": "CricketFeverZone Fan Corner",
+            "key": f["id"], "_label": f["label"]}
+    jpeg = None
+    if cfg.get("post_style") == "poster":
+        try:
+            fcfg = dict(cfg)
+            fcfg["poster"] = dict(cfg.get("poster", {}), image_source="ai_only")
+            jpeg = make_poster_for(fcfg, item, save_name=f"{datetime.now():%Y%m%d-%H%M}-{f['id']}.jpg")
+        except Exception as e:  # noqa: BLE001
+            log(f"   Poster failed ({e}) — text post instead.")
+    if dry:
+        log(f"[DRY RUN] would post engagement ({f['id']}):\n---\n{caption}\n---")
+        return True
+    if jpeg:
+        st, res = upload_photo(cfg, page_id, token, jpeg, caption)
+    else:
+        st, res = http(f"{graph(cfg)}/{page_id}/feed", {"message": caption, "access_token": token})
+    pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
+    if st == 200 and pid:
+        log(f"✅ Engagement post ({f['label']}): {f['en'][:70]}")
+        state.setdefault("filler_used", []).append(f["id"])
+        state["filler_used"] = state["filler_used"][-60:]
+        state["log"].append({"t": now.isoformat(timespec="seconds"), "title": f["en"],
+                             "post_id": pid, "filler": True})
+        return True
+    log(f"❌ Engagement post failed: {res}")
+    return False
+
+
+def auto_reply(cfg, page_id, token, state, dry):
+    """Reply to new comments on recent posts (needs pages_read_user_content + pages_manage_engagement)."""
+    rcfg = cfg.get("auto_reply", {})
+    if not rcfg.get("enabled", True) or not token:
+        return
+    import engagement
+    try:
+        import poster
+        cf = poster._cf_run
+    except Exception:  # noqa: BLE001
+        cf = None
+    replied = set(state.setdefault("replied", []))
+    now = datetime.now(timezone.utc)
+    hours = rcfg.get("hours", 48)
+    posts = [e for e in state.get("log", [])[-rcfg.get("posts_to_watch", 25):]
+             if e.get("post_id") and (now - datetime.fromisoformat(e["t"])).total_seconds() < hours * 3600]
+    budget, done = rcfg.get("max_per_run", 15), 0
+    for e in reversed(posts):
+        if done >= budget:
+            break
+        st, res = http(f"{graph(cfg)}/{e['post_id']}/comments?" + urllib.parse.urlencode({
+            "fields": "id,message,from,created_time", "limit": 50, "access_token": token}))
+        if st != 200:
+            err = res.get("error", {}) if isinstance(res, dict) else {}
+            log(f"   Auto-reply: can't read comments ({err.get('code')}: {str(err.get('message'))[:90]}). "
+                "Add pages_read_user_content + pages_manage_engagement to the token.")
+            return
+        for c in res.get("data", []):
+            if done >= budget:
+                break
+            if c["id"] in replied or (c.get("from") or {}).get("id") == str(page_id):
+                continue
+            if not engagement.should_reply(c):
+                replied.add(c["id"])
+                continue
+            reply = engagement.write_reply(c.get("message", ""), e.get("title", ""), cf)
+            if dry:
+                log(f"   [DRY RUN] reply to “{c.get('message', '')[:50]}” → {reply}")
+                done += 1
+                continue
+            st2, r2 = http(f"{graph(cfg)}/{c['id']}/comments", {"message": reply, "access_token": token})
+            if st2 == 200:
+                done += 1
+                replied.add(c["id"])
+                log(f"   💬 Replied to “{c.get('message', '')[:40]}”: {reply[:60]}")
+                time.sleep(3)
+            else:
+                err = r2.get("error", {}) if isinstance(r2, dict) else {}
+                log(f"   Auto-reply failed ({err.get('code')}: {str(err.get('message'))[:90]})")
+                return
+    if done:
+        log(f"Auto-replied to {done} comment(s)")
+    state["replied"] = list(replied)[-3000:]
+
+
 def run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
     items = []
@@ -448,6 +560,11 @@ def run(cfg, page_id, token, dry):
         picks = picks[: max(0, cap - done_today)]
     if not picks:
         log("Nothing new to post.")
+        if not post_filler(cfg, page_id, token, state, dry):
+            pass
+        auto_reply(cfg, page_id, token, state, dry)
+        if not dry:
+            save_json(STATE_PATH, state)
         return 0
     failures = 0
     for i, it in enumerate(picks):
@@ -478,6 +595,7 @@ def run(cfg, page_id, token, dry):
                 break
         if i < len(picks) - 1:
             time.sleep(cfg.get("seconds_between_posts", 20))
+    auto_reply(cfg, page_id, token, state, dry)
     if not dry:
         state["keys"] = state["keys"][-3000:]
         state["log"] = state["log"][-300:]

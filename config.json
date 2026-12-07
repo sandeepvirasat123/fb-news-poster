@@ -63,5 +63,20 @@
   "link_placement": "caption",
   "skip_google_links": true,
   "fetch_article_description": true,
-  "max_posts_per_day": 45
+  "max_posts_per_day": 45,
+  "engagement": {
+    "enabled": true,
+    "after_minutes_without_post": 90,
+    "max_per_day": 6,
+    "hours_ist": [
+      8,
+      22
+    ]
+  },
+  "auto_reply": {
+    "enabled": true,
+    "max_per_run": 15,
+    "posts_to_watch": 25,
+    "hours": 48
+  }
 }
