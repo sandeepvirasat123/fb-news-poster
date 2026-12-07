@@ -32,7 +32,7 @@
     "live score",
     "लाइव स्कोर"
   ],
-  "post_style": "link",
+  "post_style": "poster",
   "summary_max_chars": 700,
   "post_template": "{emoji} {label} {emoji}\n\n{headline}\n\n{line}\n\n📰 {summary}\n\n{line}\n\n🗞️ Source: {source}\n📅 {date}\n\n💬 {question}\n\n🔗 पूरी खबर पढ़ें / Read full story 👇\n\n{hashtags}",
   "hashtags": [
@@ -60,7 +60,7 @@
     "इस पर आपका रिएक्शन? Your reaction? 👇",
     "आपका पसंदीदा खिलाड़ी कौन? Your favourite player? 👇"
   ],
-  "link_placement": "comment",
+  "link_placement": "caption",
   "skip_google_links": true,
   "fetch_article_description": true,
   "max_posts_per_day": 45
