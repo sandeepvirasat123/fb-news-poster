@@ -137,8 +137,7 @@ def ai_image(title, extra_prompt="", summary="", log=print):
             log(f"   (scene writer failed: {e}; using generic scene)")
             scene = _scene_for(title)
         res = _cf_run("@cf/black-forest-labs/flux-1-schnell",
-                      {"prompt": f"{scene}, {style} {extra_prompt}".strip()[:2000], "steps": 6,
-                       "seed": random.randint(1, 10**6)})
+                      {"prompt": f"{scene}, {style} {extra_prompt}".strip()[:2000], "steps": 6})
         img = Image.open(io.BytesIO(base64.b64decode(res["image"])))
         img.load()
         return img.convert("RGB")
