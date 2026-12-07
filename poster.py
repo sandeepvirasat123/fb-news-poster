@@ -467,6 +467,21 @@ def make_poster_bold(item, cfg, bg=None, ai_bg=False):
     return out.getvalue()
 
 
+def _fit_whole_photo(img, W, H, top=118):
+    """Show the WHOLE photo (never cut): sharp photo at the top, blurred copy of it fills the rest."""
+    back = _cover(img, W, H).filter(ImageFilter.GaussianBlur(28))
+    back = ImageEnhance.Brightness(back).enhance(0.55)
+    scale = min(W / img.width, (H * 0.62) / img.height)
+    fg = img.resize((int(img.width * scale), int(img.height * scale)), Image.LANCZOS)
+    x = (W - fg.width) // 2
+    # soft shadow under the photo
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rectangle([x + 6, top + 12, x + fg.width + 6, top + fg.height + 14], fill=170)
+    back = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), back, sh.filter(ImageFilter.GaussianBlur(14)))
+    back.paste(fg, (x, top))
+    return back, top + fg.height
+
+
 def make_poster_clean(item, cfg, bg=None, ai_bg=False):
     """Clean photo post, 1080x1350 (4:5 = biggest size in the Facebook feed)."""
     W, H = 1080, 1350
@@ -477,14 +492,21 @@ def make_poster_clean(item, cfg, bg=None, ai_bg=False):
     title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)
     hindi = has_hindi(title)
 
-    canvas = _design_background(W, H) if bg is None else _cover(bg, W, H)
+    photo_bottom = None
+    if bg is None:
+        canvas = _design_background(W, H)
+    elif bg.width / bg.height < 1.2:
+        canvas = _cover(bg, W, H)           # square/tall pictures fill the poster
+    else:
+        canvas, photo_bottom = _fit_whole_photo(bg, W, H)
     canvas = ImageEnhance.Contrast(canvas).enhance(1.06)
     canvas = ImageEnhance.Color(canvas).enhance(1.08)
     # gradients: light at top (for logo), strong at bottom (for headline)
     m = Image.new("L", (1, H))
     for y in range(H):
         top = max(0.0, 1 - y / 220) * 150
-        bot = max(0.0, (y - H * 0.42) / (H * 0.58)) ** 1.3 * 250
+        start = (photo_bottom - 60) if photo_bottom else H * 0.42
+        bot = max(0.0, (y - start) / max(1, H - start)) ** 1.3 * 250
         m.putpixel((0, y), int(min(250, top + bot)))
     canvas = Image.composite(Image.new("RGB", (W, H), (6, 8, 14)), canvas, m.resize((W, H)))
     d = ImageDraw.Draw(canvas)
