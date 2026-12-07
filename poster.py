@@ -168,6 +168,45 @@ def ai_image(title, extra_prompt="", summary="", log=print):
     return img.convert("RGB")
 
 
+WIKI_UA = "CricketFeverZoneBot/1.0 (https://github.com/sandeepvirasat123/fb-news-poster)"
+
+
+def _wiki_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": WIKI_UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read())
+
+
+def main_player_name(title, summary=""):
+    """Free text AI picks the main cricketer named in the headline (English name), or ''."""
+    res = _cf_run("@cf/meta/llama-3.1-8b-instruct-fast", {"messages": [
+        {"role": "system", "content": "From a cricket news headline (Hindi or English), return ONLY the full name, "
+         "in English, of the ONE cricketer the story is mainly about. If no individual player is the main "
+         "subject (team news, schedule, venue), return NONE. No other words."},
+        {"role": "user", "content": f"{title}\n{summary[:200]}"}], "max_tokens": 20})
+    name = (res.get("response") or "").strip().strip('".')
+    if not name or "none" in name.lower() or len(name) > 40 or len(name.split()) > 4:
+        return ""
+    return name
+
+
+def wiki_player_photo(name):
+    """Free-licensed photo of the player from Wikipedia/Wikimedia Commons. Returns (url, page title)."""
+    q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": f"{name} cricketer",
+                                "srlimit": 3, "format": "json"})
+    hits = _wiki_json(f"https://en.wikipedia.org/w/api.php?{q}")["query"]["search"]
+    last = name.split()[-1].lower()
+    for h in hits:
+        if last not in h["title"].lower():
+            continue
+        info = _wiki_json("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(h["title"].replace(" ", "_")))
+        desc = (info.get("description") or "") + " " + (info.get("extract") or "")[:300]
+        img = (info.get("originalimage") or info.get("thumbnail") or {}).get("source")
+        if img and "cricket" in desc.lower():
+            return img, h["title"]
+    return None, None
+
+
 def get_background(item, cfg, log=print):
     """Returns (PIL image, 'article'|'ai'|'design')."""
     mode = cfg.get("image_source", "ai_then_article")
@@ -185,6 +224,28 @@ def get_background(item, cfg, log=print):
                 log(f"   (article photo unusable: {e})")
         return None
 
+    def try_wiki():
+        if not (os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN")):
+            return None
+        try:
+            name = main_player_name(item["title"], item.get("summary", ""))
+            if not name:
+                return None
+            url, page = wiki_player_photo(name)
+            if not url:
+                log(f"   (no free photo found for {name})")
+                return None
+            req = urllib.request.Request(url, headers={"User-Agent": WIKI_UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                img = Image.open(io.BytesIO(r.read(15_000_000)))
+                img.load()
+            log(f"   Player photo: {page} (Wikimedia Commons)")
+            item["_photo_credit"] = "Photo: Wikimedia Commons"
+            return img.convert("RGB")
+        except Exception as e:  # noqa: BLE001
+            log(f"   (player photo failed: {e})")
+            return None
+
     def try_ai():
         try:
             return ai_image(item["title"], cfg.get("ai_extra_prompt", ""), item.get("summary", ""), log)
@@ -192,10 +253,12 @@ def get_background(item, cfg, log=print):
             log(f"   (AI image failed: {e})")
             return None
 
-    order = {"ai_then_article": ("ai", "article"), "article_then_ai": ("article", "ai"),
-             "ai_only": ("ai",), "article_only": ("article",)}.get(mode, ("ai", "article"))
+    order = {"real_first": ("article", "wiki", "ai"), "ai_then_article": ("ai", "article"),
+             "article_then_ai": ("article", "ai"), "ai_only": ("ai",),
+             "article_only": ("article",)}.get(mode, ("article", "wiki", "ai"))
+    fns = {"ai": try_ai, "article": try_article, "wiki": try_wiki}
     for kind in order:
-        img = try_ai() if kind == "ai" else try_article()
+        img = fns[kind]()
         if img is not None:
             return img, kind
     return None, "design"
@@ -554,7 +617,12 @@ def make_poster_clean(item, cfg, bg=None, ai_bg=False):
     # slim footer
     d.line([(64, footer_y), (W - 64, footer_y)], fill=accent, width=3)
     ff = _font("FiraSans-SemiBold.ttf", 28)
-    src = f"Source: {item.get('source', '')}" + ("  •  AI image" if ai_bg else "")
+    src = f"Source: {item.get('source', '')}"
+    credit = "AI image" if ai_bg else item.get("_photo_credit", "")
+    if credit:
+        cf = _font("FiraSans-SemiBold.ttf", 22)
+        _shadow_text(canvas, (W - 48, 112), credit, cf, (230, 230, 230), blur=3, offset=(1, 2), anchor="ra")
+        d = ImageDraw.Draw(canvas)
     d.text((64, footer_y + 44), src, font=ff, fill=(200, 200, 200), anchor="lm")
     fl = cfg.get("follow_short", "Follow for daily cricket updates")
     d.text((W - 64, footer_y + 44), fl, font=ff, fill=accent, anchor="rm")
