@@ -190,6 +190,20 @@ def main_player_name(title, summary=""):
     return name
 
 
+def wiki_credit(img_url):
+    """Author + licence of a Wikimedia Commons file (required by CC licences)."""
+    fname = urllib.parse.unquote(img_url.split("/")[-1])
+    if "/thumb/" in img_url:
+        fname = urllib.parse.unquote(img_url.split("/thumb/")[1].split("/")[2])
+    q = urllib.parse.urlencode({"action": "query", "titles": f"File:{fname}", "prop": "imageinfo",
+                                "iiprop": "extmetadata", "format": "json"})
+    pages = _wiki_json(f"https://commons.wikimedia.org/w/api.php?{q}")["query"]["pages"]
+    meta = next(iter(pages.values()))["imageinfo"][0]["extmetadata"]
+    artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip() or "Unknown author"
+    lic = meta.get("LicenseShortName", {}).get("value", "").strip() or "see Wikimedia Commons"
+    return f"Photo: {artist[:60]}, {lic}, via Wikimedia Commons"
+
+
 def wiki_player_photo(name):
     """Free-licensed photo of the player from Wikipedia/Wikimedia Commons. Returns (url, page title)."""
     q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": f"{name} cricketer",
@@ -241,6 +255,10 @@ def get_background(item, cfg, log=print):
                 img.load()
             log(f"   Player photo: {page} (Wikimedia Commons)")
             item["_photo_credit"] = "Photo: Wikimedia Commons"
+            try:
+                item["_photo_credit_full"] = wiki_credit(url)
+            except Exception:  # noqa: BLE001
+                item["_photo_credit_full"] = f"Photo: {page}, via Wikimedia Commons"
             return img.convert("RGB")
         except Exception as e:  # noqa: BLE001
             log(f"   (player photo failed: {e})")
@@ -253,7 +271,7 @@ def get_background(item, cfg, log=print):
             log(f"   (AI image failed: {e})")
             return None
 
-    order = {"real_first": ("article", "wiki", "ai"), "ai_then_article": ("ai", "article"),
+    order = {"wiki_then_ai": ("wiki", "ai"), "real_first": ("article", "wiki", "ai"), "ai_then_article": ("ai", "article"),
              "article_then_ai": ("article", "ai"), "ai_only": ("ai",),
              "article_only": ("article",)}.get(mode, ("article", "wiki", "ai"))
     fns = {"ai": try_ai, "article": try_article, "wiki": try_wiki}
@@ -417,6 +435,7 @@ def make_poster_bold(item, cfg, bg=None, ai_bg=False):
     accent = _hex(cfg.get("accent", "#FFC400"))
     red = _hex(cfg.get("banner_color", "#D3121B"))
     label, main, sub, details = plan_text(item)
+    label = item.get("_label") or label
     hindi = has_hindi(main + sub)
 
     # ---- background: darkened photo + vignette

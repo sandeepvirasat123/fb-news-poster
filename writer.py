@@ -1,0 +1,94 @@
+"""
+Own-words news write-ups for CricketFeverZone (needed for Facebook monetization: no copied text).
+
+The free Cloudflare text AI rewrites each story from the facts in the news feed.
+Safety checks:
+  * every number in the write-up must appear in the source facts (no made-up scores/dates)
+  * no 8-word run copied from the source text
+If a write-up fails the checks, the story is skipped (never posted with copied text).
+"""
+
+import json
+import re
+
+MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"]
+DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+
+
+def _numbers(text):
+    return set(re.findall(r"\d+(?:\.\d+)?", text or ""))
+
+
+def _words(text):
+    return re.findall(r"[\wऀ-ॿ]+", (text or "").lower())
+
+
+def _copied(out, src, n=8):
+    s = _words(src)
+    grams = {" ".join(s[i:i + n]) for i in range(len(s) - n + 1)}
+    o = _words(out)
+    return any(" ".join(o[i:i + n]) in grams for i in range(len(o) - n + 1))
+
+
+def _parse(text):
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        return None
+    try:
+        d = json.loads(m.group(0))
+    except ValueError:
+        return None
+    if not all(isinstance(d.get(k), str) and d.get(k).strip() for k in ("headline", "summary", "why")):
+        return None
+    return {k: re.sub(r"\s+", " ", d[k]).strip() for k in ("headline", "summary", "why")}
+
+
+def write_story(title, summary, desc, source, cf_run, log=print):
+    """Returns {"headline", "summary", "why"} in the story's language, or None."""
+    facts = "\n".join(x for x in (title, summary, desc) if x)
+    hindi = bool(DEVANAGARI.search(title))
+    lang = "Hindi (Devanagari script)" if hindi else "simple English"
+    system = (
+        "You are the editor of CricketFeverZone, a cricket news Facebook page. Rewrite the story below "
+        f"COMPLETELY IN YOUR OWN WORDS, in {lang}. Rules: use ONLY facts given in the input; do not add any "
+        "name, number, score, date or claim that is not in the input; do not copy sentences; no opinions about "
+        "people; no clickbait; no emojis. Return ONLY JSON: "
+        '{"headline": "new headline, max 12 words", '
+        '"summary": "2-3 short sentences, max 60 words, explaining what happened", '
+        '"why": "1 sentence on why this matters for cricket fans, no new facts"}'
+    )
+    user = f"Source: {source}\nFacts:\n{facts[:1500]}"
+    for model in MODELS:
+        try:
+            res = cf_run(model, {"messages": [{"role": "system", "content": system},
+                                              {"role": "user", "content": user}], "max_tokens": 300})
+        except Exception as e:  # noqa: BLE001
+            log(f"   (writer {model.split('/')[-1]} failed: {e})")
+            continue
+        raw = res.get("response")
+        if isinstance(raw, dict):
+            raw = json.dumps(raw, ensure_ascii=False)
+        d = _parse(raw)
+        if not d:
+            log("   (writer: bad format, retrying)")
+            continue
+        out = " ".join(d.values())
+        extra = _numbers(out) - _numbers(facts)
+        if extra:
+            log(f"   (writer: rejected, numbers not in source: {sorted(extra)[:5]})")
+            continue
+        if _copied(out, facts):
+            log("   (writer: rejected, too close to source wording)")
+            continue
+        if hindi and not DEVANAGARI.search(d["summary"]):
+            log("   (writer: rejected, wrong language)")
+            continue
+        if len(d["summary"]) < 40:
+            continue
+        return d
+    return None
+
+
+def sentences(text):
+    parts = re.split(r"(?<=[.!?।])\s+", text.strip())
+    return [p for p in parts if p]

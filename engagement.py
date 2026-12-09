@@ -103,13 +103,12 @@ def pick_filler(state):
 
 
 def filler_caption(f, cfg):
-    tags = " ".join(cfg.get("hashtags", []))
+    tags = " ".join(cfg.get("hashtags", [])[:3])
     if f["label"] == "DID YOU KNOW?":
-        ask = "क्या आप ये जानते थे? Did you know this? 👇 कमेंट में बताइए"
-        return f"💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪? 💡\n\n{f['en']}\n\n{f['hi']}\n\n{ask}\n\n{tags}"
+        return f"💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?\n\n{f['en']}\n\n{f['hi']}\n\n{tags}"
     icon = "⚔️" if f["label"] == "YOUR PICK" else "🤔"
-    return (f"{icon} 𝗙𝗔𝗡𝗦, {('𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞' if f['label'] == 'YOUR PICK' else '𝗪𝗘 𝗪𝗔𝗡𝗧 𝗧𝗢 𝗞𝗡𝗢𝗪')} {icon}\n\n"
-            f"{f['en']}\n\n{f['hi']}\n\n👇 अपना जवाब कमेंट करें / Comment your answer!\n\n{tags}")
+    head = "𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞" if f["label"] == "YOUR PICK" else "𝗙𝗔𝗡 𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡"
+    return f"{icon} {head}\n\n{f['en']}\n\n{f['hi']}\n\n{tags}"
 
 
 # ------------------------------------------------------------------ auto replies

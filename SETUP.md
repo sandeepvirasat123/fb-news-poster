@@ -138,3 +138,13 @@ Others: `"article_then_ai"`, `"ai_only"`, `"article_only"`.
   Needs 2 more token permissions: **pages_read_user_content** and **pages_manage_engagement**
   (redo Step 2 with them ticked, update the `FB_PAGE_TOKEN` secret).
 - Settings in `config.json`: `engagement` and `auto_reply`.
+
+## Monetization-ready mode (Dec 2026)
+- Every news post is **written in our own words** by the free AI (headline, 2–3 line summary,
+  "why it matters"). Safety checks: no numbers that aren't in the source, no copied 8-word runs.
+  If a story can't be written safely it is skipped (never posted with copied text).
+- **No photos from news sites.** Pictures: free Wikimedia photo of the player (with author + licence
+  credit in the caption) → labelled AI image → branded design.
+- 3 caption formats and 2 poster styles rotate, so posts don't all look the same.
+- A fan post (question / your pick / did you know) after every 3 news posts, plus when there's no news.
+- Max 20 posts a day, 3 hashtags, no "comment below" lines on news posts.

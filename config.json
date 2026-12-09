@@ -33,45 +33,40 @@
     "लाइव स्कोर"
   ],
   "post_style": "poster",
-  "summary_max_chars": 700,
-  "post_template": "{emoji} {label} {emoji}\n\n{headline}\n\n{line}\n\n📰 {summary}\n\n{line}\n\n🗞️ Source: {source}\n📅 {date}\n\n💬 {question}\n\n🔗 पूरी खबर पढ़ें / Read full story 👇\n\n{hashtags}",
   "hashtags": [
     "#CricketFeverZone",
     "#Cricket",
-    "#CricketNews",
-    "#TeamIndia",
-    "#क्रिकेट"
+    "#CricketNews"
   ],
   "prefer_direct_sources": true,
   "poster": {
     "accent": "#FFC400",
-    "image_source": "real_first",
+    "image_source": "wiki_then_ai",
     "ai_extra_prompt": "",
     "brand_name": "CricketFeverZone",
     "tagline": "YOUR DAILY DOSE OF CRICKET",
     "follow_line": "FOLLOW FOR ALL CRICKET UPDATES",
     "banner_color": "#D3121B",
     "style": "clean",
-    "follow_short": "Follow for daily cricket updates"
+    "follow_short": "Follow for daily cricket updates",
+    "styles": [
+      "clean",
+      "bold"
+    ]
   },
-  "questions": [
-    "आपकी क्या राय है? What do you think? 👇 कमेंट में बताइए",
-    "आप इससे सहमत हैं? Do you agree? 👍 या 👎 कमेंट करें",
-    "इस पर आपका रिएक्शन? Your reaction? 👇",
-    "आपका पसंदीदा खिलाड़ी कौन? Your favourite player? 👇"
-  ],
   "link_placement": "caption",
   "skip_google_links": true,
   "fetch_article_description": true,
-  "max_posts_per_day": 45,
+  "max_posts_per_day": 20,
   "engagement": {
     "enabled": true,
     "after_minutes_without_post": 90,
-    "max_per_day": 6,
+    "max_per_day": 7,
     "hours_ist": [
       8,
       22
-    ]
+    ],
+    "every_n_news": 3
   },
   "auto_reply": {
     "enabled": true,

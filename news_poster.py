@@ -235,37 +235,63 @@ LABELS = [
 ]
 
 
+CAPTION_FORMATS = [
+    # 0: classic
+    "{emoji} {label}\n\n{headline_b}\n\n{summary}\n\n📌 {why}\n\n🗞️ Source: {source}  |  📅 {date}\n🔗 {link}{credit}\n\n{hashtags}",
+    # 1: bullet points
+    "{headline_b}\n━━━━━━━━━━━━━━━\n{bullets}\n\n💡 {why_label}: {why}\n\n📰 {source} 🔗 {link}{credit}\n\n{hashtags}",
+    # 2: short story
+    "{emoji} {headline}\n\n{summary}\n\n👉 {why}\n\n({credit_word}: {source}) {link}{credit}\n\n{hashtags}",
+]
+
+
+def label_for(text_list):
+    for text in text_list:
+        hit = next(((e, lab) for keys, e, lab in LABELS if any(k in text.lower() for k in keys)), None)
+        if hit:
+            return hit
+    return "⚡", "BIG UPDATE"
+
+
 def build_message(cfg, it):
+    """Own-words caption. Returns the caption, or None if no safe write-up could be made."""
+    import writer
     title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"]).strip()
     title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)
-    summary = it["summary"]
-    if norm_title(summary).startswith(norm_title(title)[:30]):
-        summary = ""  # Google News repeats the title as the summary
+    summary = it["summary"] if not norm_title(it["summary"]).startswith(norm_title(title)[:30]) else ""
+    desc = ""
     if cfg.get("fetch_article_description", True):
         try:
             desc = it.get("_desc") if "_desc" in it else article_description(it["link"])
             it["_desc"] = desc
-            if desc and norm_title(desc)[:40] != norm_title(summary)[:40]:
-                summary = desc if len(desc) > len(summary) * 1.3 or not summary else summary + "\n\n" + desc
         except Exception as e:  # noqa: BLE001
             log(f"   (no article description: {e})")
-    limit = cfg.get("summary_max_chars", 700)
-    if len(summary) > limit:
-        summary = summary[:limit].rsplit(" ", 1)[0] + "…"
-    emoji, label = "⚡", "BIG UPDATE"
-    for text in (title.lower(), summary.lower()):  # headline decides first
-        hit = next(((e, lab) for keys, e, lab in LABELS if any(k in text for k in keys)), None)
-        if hit:
-            emoji, label = hit
-            break
-    qs = cfg.get("questions") or [""]
-    question = qs[int(it.get("key", "0")[:4] or "0", 16) % len(qs)]
+    try:
+        import poster
+        cf = poster._cf_run
+    except Exception:  # noqa: BLE001
+        log("   (no AI writer available)")
+        return None
+    story = writer.write_story(title, summary, desc, it["source"], cf, log=log)
+    if not story:
+        log("   Skipped: could not write this story safely in own words.")
+        return None
+    it["_story"] = story
+    it["_headline"] = story["headline"]
+    emoji, label = label_for([title, summary])
+    hindi = bool(re.search(r"[\u0900-\u097F]", story["headline"]))
+    fmt_i = int(it.get("key", "0")[:4] or "0", 16) % len(CAPTION_FORMATS)
+    it["_format"] = fmt_i
     ist = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30)))
-    msg = cfg.get("post_template", "{headline}\n\n{summary}\n\n{hashtags}").format(
-        headline=bold(title.upper()) if not re.search(r"[\u0900-\u097F]", title) else title,
-        title=title, summary=summary or "", source=it["source"], link=it["link"], label=bold(label),
-        emoji=emoji, question=question, date=f"{ist:%d %b %Y}", line="━━━━━━━━━━━━━━━",
-        hashtags=" ".join(cfg.get("hashtags", [])),
+    credit = f"\n📷 {it['_photo_credit_full']}" if it.get("_photo_credit_full") else ""
+    msg = CAPTION_FORMATS[fmt_i].format(
+        emoji=emoji, label=bold(label), headline=story["headline"],
+        headline_b=story["headline"] if hindi else bold(story["headline"]),
+        summary=story["summary"], why=story["why"],
+        why_label="यह क्यों अहम है" if hindi else "Why it matters",
+        bullets="\n".join("🔹 " + x for x in writer.sentences(story["summary"])),
+        source=it["source"], link=it["link"], date=f"{ist:%d %b %Y}", credit=credit,
+        credit_word="स्रोत" if hindi else "Credit", hashtags=" ".join(cfg.get("hashtags", [])[:3]),
     )
     return re.sub(r"\n{3,}", "\n\n", msg).strip()
 
@@ -303,9 +329,13 @@ def make_poster_for(cfg, it, save_name=None):
     except ImportError as e:
         log(f"   Poster disabled (Pillow missing: {e}) — using link post.")
         return None
-    pcfg = cfg.get("poster", {})
+    pcfg = dict(cfg.get("poster", {}))
+    styles = pcfg.get("styles") or [pcfg.get("style", "clean")]
+    pcfg["style"] = styles[(it.get("_format", 0) + len(it.get("key", ""))) % len(styles)]
     bg, kind = poster.get_background(it, pcfg, log=log)
-    jpeg = poster.make_poster(it, pcfg, bg, ai_bg=(kind == "ai"))
+    story = it.get("_story") or {}
+    shown = dict(it, title=it.get("_headline") or it["title"], summary=story.get("summary", ""))
+    jpeg = poster.make_poster(shown, pcfg, bg, ai_bg=(kind == "ai"))
     log(f"   Poster made (background: {kind})")
     if save_name:
         os.makedirs(os.path.join(HERE, "posters"), exist_ok=True)
@@ -316,9 +346,9 @@ def make_poster_for(cfg, it, save_name=None):
 
 def post_to_facebook(cfg, page_id, token, it, message, jpeg=None):
     if jpeg:
-        link_line = f"🔗 पूरी खबर / Read more ({it['source']}): {it['link']}"
-        in_comment = cfg.get("link_placement", "comment") == "comment"
-        caption = message if in_comment else message + "\n\n" + link_line
+        link_line = f"🔗 {it['link']}"
+        in_comment = cfg.get("link_placement", "caption") == "comment" and it["link"] not in message
+        caption = message if (in_comment or it["link"] in message) else message + "\n\n" + link_line
         status, res = upload_photo(cfg, page_id, token, jpeg, caption)
         pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
         if status == 200 and pid and in_comment:
@@ -426,7 +456,7 @@ def _ist(dt=None):
     return (dt or datetime.now(timezone.utc)) + timedelta(hours=5, minutes=30)
 
 
-def post_filler(cfg, page_id, token, state, dry):
+def post_filler(cfg, page_id, token, state, dry, force=False):
     """No fresh news: post a fan question or a 'Did you know?' record to keep the Page active."""
     ecfg = cfg.get("engagement", {})
     if not ecfg.get("enabled", True):
@@ -438,7 +468,7 @@ def post_filler(cfg, page_id, token, state, dry):
         return False
     last = max((datetime.fromisoformat(e["t"]) for e in state.get("log", [])), default=None)
     gap = ecfg.get("after_minutes_without_post", 90)
-    if last and (now - last).total_seconds() < gap * 60:
+    if not force and last and (now - last).total_seconds() < gap * 60:
         return False
     today = _ist(now).strftime("%Y-%m-%d")
     n_today = sum(1 for e in state.get("log", []) if e.get("filler")
@@ -555,9 +585,22 @@ def run(cfg, page_id, token, dry):
     if cap and done_today >= cap:
         log(f"Daily limit reached ({done_today}/{cap}) — not posting more today.")
         return 0
-    picks = pick_items(cfg, state, items)
+    # every N news posts, put a fan-engagement post in between
+    every = cfg.get("engagement", {}).get("every_n_news", 3)
+    news_since = 0
+    for e in reversed(state.get("log", [])):
+        if e.get("filler"):
+            break
+        news_since += 1
+    if every and news_since >= every and post_filler(cfg, page_id, token, state, dry, force=True):
+        auto_reply(cfg, page_id, token, state, dry)
+        if not dry:
+            save_json(STATE_PATH, state)
+        return 0
+    want = cfg.get("max_posts_per_run", 1)
     if cap:
-        picks = picks[: max(0, cap - done_today)]
+        want = min(want, cap - done_today)
+    picks = pick_items(dict(cfg, max_posts_per_run=want + 4), state, items)
     if not picks:
         log("Nothing new to post.")
         if not post_filler(cfg, page_id, token, state, dry):
@@ -566,18 +609,24 @@ def run(cfg, page_id, token, dry):
         if not dry:
             save_json(STATE_PATH, state)
         return 0
-    failures = 0
+    failures, posted = 0, 0
     for i, it in enumerate(picks):
+        if posted >= want:
+            break
         msg = build_message(cfg, it)
+        if not msg:
+            continue
+        posted += 1
         jpeg = None
         if cfg.get("post_style") == "poster":
             try:
                 jpeg = make_poster_for(cfg, it, save_name=f"{datetime.now():%Y%m%d-%H%M}-{it['key']}.jpg")
             except Exception as e:  # noqa: BLE001
                 log(f"   Poster failed ({e}) — using link post instead.")
+            if jpeg and it.get("_photo_credit_full"):
+                body, tags = msg.rsplit("\n\n", 1) if "\n\n" in msg else (msg, "")
+                msg = f"{body}\n📷 {it['_photo_credit_full']}\n\n{tags}".strip()
         if dry:
-            if i < len(picks) - 1:
-                time.sleep(cfg.get("seconds_between_posts", 20))
             log(f"[DRY RUN] would post{' (with poster)' if jpeg else ''}:\n---\n{msg}\n🔗 {it['link']}\n---")
             continue
         try:
@@ -593,8 +642,11 @@ def run(cfg, page_id, token, dry):
             if code in ("190", "200", "10", "102"):
                 log("Token/permission problem — stopping. Run --check.")
                 break
-        if i < len(picks) - 1:
+        if posted < want:
             time.sleep(cfg.get("seconds_between_posts", 20))
+    if not posted:
+        log("No story could be written safely — trying a fan post instead.")
+        post_filler(cfg, page_id, token, state, dry)
     auto_reply(cfg, page_id, token, state, dry)
     if not dry:
         state["keys"] = state["keys"][-3000:]
