@@ -52,12 +52,15 @@ def write_story(title, summary, desc, source, cf_run, log=print):
         "You are the editor of CricketFeverZone, a cricket news Facebook page. Rewrite the story below "
         f"COMPLETELY IN YOUR OWN WORDS, in {lang}. Rules: use ONLY facts given in the input; do not add any "
         "name, number, score, date or claim that is not in the input; do not copy sentences; no opinions about "
-        "people; no clickbait; no emojis. Return ONLY JSON: "
+        "people; no clickbait; no emojis. The headline and the FIRST sentence of the summary must report the "
+        "same main news as the ORIGINAL HEADLINE (who did what). The 'why' line must be specific to this story "
+        "(series, team selection, records, rivalry, upcoming match) and must NOT start with 'This matters' or "
+        "'यह घटना'. Return ONLY JSON: "
         '{"headline": "new headline, max 12 words", '
         '"summary": "2-3 short sentences, max 60 words, explaining what happened", '
         '"why": "1 sentence on why this matters for cricket fans, no new facts"}'
     )
-    user = f"Source: {source}\nFacts:\n{facts[:1500]}"
+    user = f"Source: {source}\nORIGINAL HEADLINE: {title}\nOther facts:\n{(summary + chr(10) + desc).strip()[:1400]}"
     for model in MODELS:
         try:
             res = cf_run(model, {"messages": [{"role": "system", "content": system},
@@ -85,6 +88,13 @@ def write_story(title, summary, desc, source, cf_run, log=print):
             continue
         if len(d["summary"]) < 40:
             continue
+        key = [w for w in _words(title) if len(w) > 4 and not w.isdigit()]
+        if key and not any(w in _words(d["headline"] + " " + d["summary"]) for w in key):
+            log("   (writer: rejected, drifted from the main story)")
+            continue
+        if re.match(r"\s*(this matters|यह घटना)", d["why"], re.I):
+            d["why"] = re.sub(r"^\s*(this matters for cricket fans because|this matters because)\s*", "", d["why"], flags=re.I)
+            d["why"] = d["why"][:1].upper() + d["why"][1:]
         return d
     return None
 
