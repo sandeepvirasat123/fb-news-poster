@@ -428,6 +428,18 @@ def check(cfg, page_id, token):
                 else f"  ⚠️  {f['name']}: reachable but 0 items")
         except Exception as e:  # noqa: BLE001
             log(f"  ❌ {f['name']}: {e}")
+    if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"):
+        log("Sample own-words write-ups (not posted):")
+        sample = []
+        for f in cfg["feeds"]:
+            try:
+                sample += fetch_feed(f)[:1]
+            except Exception:  # noqa: BLE001
+                pass
+        for it in sample[:3]:
+            it["key"] = item_key(it["title"], it["link"])
+            msg = build_message(cfg, it)
+            log(f"--- from: {it['title'][:80]}\n{msg}\n---" if msg else f"--- skipped: {it['title'][:80]}")
     log("All good — ready to post." if ok else "Fix the ❌ items above, then run --check again.")
     return ok
 
