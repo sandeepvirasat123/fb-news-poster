@@ -88,8 +88,14 @@ def write_story(title, summary, desc, source, cf_run, log=print):
             continue
         if len(d["summary"]) < 40:
             continue
-        key = [w for w in _words(title) if len(w) > 4 and not w.isdigit()]
-        if key and not any(w in _words(d["headline"] + " " + d["summary"]) for w in key):
+        outw = set(_words(d["headline"] + " " + d["summary"]))
+        names = {w.lower() for w in re.findall(r"\b[A-Z][a-z]{3,}", title)}
+        if names:
+            on_topic = sum(n in outw for n in names) >= (len(names) + 1) // 2
+        else:  # Hindi / no capitals: share at least 30% of the longer words
+            key = {w for w in _words(title) if len(w) > 3 and not w.isdigit()}
+            on_topic = not key or sum(w in outw for w in key) >= max(1, int(len(key) * 0.3))
+        if not on_topic:
             log("   (writer: rejected, drifted from the main story)")
             continue
         if re.match(r"\s*(this matters|यह घटना)", d["why"], re.I):
