@@ -11,7 +11,8 @@ If a write-up fails the checks, the story is skipped (never posted with copied t
 import json
 import re
 
-MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"]
+MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+          "@cf/meta/llama-3.1-8b-instruct-fast"]  # 2 tries on the big model, then the small one
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 
 
@@ -53,7 +54,7 @@ def write_story(title, summary, desc, source, cf_run, log=print):
         f"COMPLETELY IN YOUR OWN WORDS, in {lang}. Rules: use ONLY facts given in the input; do not add any "
         "name, number, score, date or claim that is not in the input; do not copy sentences; no opinions about "
         "people; no clickbait; no emojis. The headline and the FIRST sentence of the summary must report the "
-        "same main news as the ORIGINAL HEADLINE (who did what). The 'why' line must be specific to this story "
+        "same main news as the ORIGINAL HEADLINE (who did what), using the same names. Never reuse more than 5 words in a row from the input. The 'why' line must be specific to this story "
         "(series, team selection, records, rivalry, upcoming match) and must NOT start with 'This matters' or "
         "'यह घटना'. Return ONLY JSON: "
         '{"headline": "new headline, max 12 words", '
