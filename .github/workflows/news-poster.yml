@@ -6,7 +6,7 @@ on:
   workflow_dispatch:            # lets you press "Run workflow" by hand
     inputs:
       mode:
-        description: "post / check / dry-run"
+        description: "post / check / dry-run / score-test"
         default: "post"
 
 permissions:
@@ -41,6 +41,7 @@ jobs:
           MODE="${{ github.event.inputs.mode || 'post' }}"
           if [ "$MODE" = "check" ]; then python news_poster.py --check
           elif [ "$MODE" = "dry-run" ]; then python news_poster.py --dry-run
+          elif [ "$MODE" = "score-test" ]; then python news_poster.py --score-test
           else python news_poster.py; fi
 
       - name: Keep copies of the posters (7 days)

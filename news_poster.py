@@ -635,6 +635,33 @@ def post_score(cfg, page_id, token, state, dry):
     return False
 
 
+def score_test(cfg, page_id, token):
+    """Post ONE real scorecard right now (to preview the design on the Page)."""
+    import scores
+    import poster
+    ms = [m for m in (scores.fetch_matches(log=log) or []) if m.get("matchStarted") and m.get("score")]
+    if not ms:
+        log("No started matches with scores right now.")
+        return 1
+    scfg = cfg.get("scores", {})
+    live = [m for m in ms if not m.get("matchEnded")]
+    pool = [m for m in live if scores.interesting(m, scfg)] or live or ms
+    m = max(pool, key=lambda x: x.get("dateTimeGMT") or "")
+    event = "RESULT" if m.get("matchEnded") else ("INNINGS BREAK" if len(m["score"]) >= 2 and
+                                                  (m.get("matchType") or "") in ("t20", "odi") else "LIVE")
+    cap = scores.caption(m, event, cfg.get("hashtags", [])[:3])
+    jpeg = poster.make_scorecard(m, event, cfg.get("poster", {}))
+    os.makedirs(os.path.join(HERE, "posters"), exist_ok=True)
+    with open(os.path.join(HERE, "posters", "score-test.jpg"), "wb") as f:
+        f.write(jpeg)
+    st, res = upload_photo(cfg, page_id, token, jpeg, cap)
+    if st == 200:
+        log(f"✅ Test scorecard posted ({event}): {m.get('name')}\n{cap}")
+        return 0
+    log(f"❌ Test scorecard failed: {res}")
+    return 1
+
+
 def run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
     items = []
@@ -740,6 +767,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="test token, page and feeds")
     ap.add_argument("--dry-run", action="store_true", help="show posts without posting")
     ap.add_argument("--get-token", action="store_true", help="get a permanent Page token")
+    ap.add_argument("--score-test", action="store_true", help="post one real scorecard now")
     a = ap.parse_args()
     cfg = load_json(CONFIG_PATH, None)
     if not cfg:
@@ -749,6 +777,8 @@ def main():
         return get_permanent_token(cfg)
     if a.check:
         sys.exit(0 if check(cfg, page_id, token) else 1)
+    if a.score_test:
+        sys.exit(score_test(cfg, page_id, token))
     if not a.dry_run and (not page_id or not token):
         sys.exit("FB_PAGE_ID / FB_PAGE_TOKEN not set. Use --dry-run to test without them.")
     sys.exit(run(cfg, page_id, token, a.dry_run))
