@@ -58,7 +58,7 @@ def write_story(title, summary, desc, source, cf_run, log=print):
         "name, number, score, date or claim that is not in the input; do not copy sentences; no opinions about "
         "people; no clickbait; no emojis. The headline and the FIRST sentence of the summary must report the "
         "same main news as the ORIGINAL HEADLINE (who did what), using the same names. Never reuse more than 5 words in a row from the input. The 'why' line must be specific to this story "
-        "(series, team selection, records, rivalry, upcoming match) and must NOT start with 'This matters' or "
+        "(series, team selection, records, rivalry, upcoming match), must NOT contain the word 'matters' and must NOT start with "
         "'यह घटना'. Return ONLY JSON: "
         '{"headline": "new headline, max 12 words", '
         '"summary": "2-3 short sentences, max 60 words, explaining what happened", '
@@ -95,6 +95,15 @@ def write_story(title, summary, desc, source, cf_run, log=print):
             continue
         if len(d["summary"]) < 40:
             continue
+        d["why"] = re.sub(r"^\s*(why\s+)?(this|it)\s+matters(\s+for\s+(cricket\s+)?fans)?(\s+is)?(\s+(due\s+to|because(\s+of)?))?\s*[:,-]?\s*",
+                          "", d["why"], flags=re.I)
+        d["why"] = re.sub(r"\s+matters for (cricket )?fans (due to|because( of)?)\s+", " is key because of ", d["why"], flags=re.I)
+        d["why"] = (d["why"][:1].upper() + d["why"][1:]).rstrip(" ,;")
+        if d["why"] and d["why"][-1] not in ".!।":
+            d["why"] += "।" if hindi else "."
+        d["summary"] = d["summary"].rstrip(" ,;")
+        if d["summary"][-1] not in ".!।":
+            d["summary"] += "।" if hindi else "."
         if not d["hook"] or len(d["hook"]) > 120 or re.search(r"shocking|you won.t believe|गजब|हैरान", d["hook"], re.I):
             d["hook"] = d["headline"]
         outw = set(_words(d["headline"] + " " + d["summary"]))
