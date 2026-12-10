@@ -38,7 +38,21 @@
     "लाइव स्ट्रीमिंग",
     "dream11",
     "fantasy",
-    "prediction"
+    "prediction",
+    "county championship",
+    "county cricket",
+    "sussex",
+    "surrey",
+    "yorkshire",
+    "lancashire",
+    "essex",
+    "somerset",
+    "hampshire",
+    "middlesex",
+    "warwickshire",
+    "nottinghamshire",
+    "neymar",
+    "instagram story"
   ],
   "post_style": "poster",
   "hashtags": [
@@ -65,7 +79,7 @@
   "link_placement": "caption",
   "skip_google_links": true,
   "fetch_article_description": true,
-  "max_posts_per_day": 30,
+  "max_posts_per_day": 26,
   "engagement": {
     "enabled": true,
     "after_minutes_without_post": 90,
@@ -129,5 +143,10 @@
     "always_follow": [
       "India"
     ]
-  }
+  },
+  "quiet_hours_ist": [
+    0,
+    7
+  ],
+  "pacing_buffer": 3
 }

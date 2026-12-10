@@ -687,19 +687,35 @@ def run(cfg, page_id, token, dry):
                     time.sleep(8)
                     continue
                 log(f"⚠️  {f['name']} failed: {e}")
-    ist_today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
-    done_today = sum(1 for e in state.get("log", [])
-                     if (datetime.fromisoformat(e["t"]) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d") == ist_today)
-    cap = cfg.get("max_posts_per_day", 0)
-    if cap and done_today >= cap:
-        log(f"Daily limit reached ({done_today}/{cap}) — not posting more today.")
-        return 0
-    # live scores first: they are the most time-sensitive
+    # live scores first: most time-sensitive, own daily limit, allowed at any hour
     if post_score(cfg, page_id, token, state, dry):
         auto_reply(cfg, page_id, token, state, dry)
         if not dry:
             save_json(STATE_PATH, state)
         return 0
+    now_ist = _ist()
+    ist_today = now_ist.strftime("%Y-%m-%d")
+    done_today = sum(1 for e in state.get("log", []) if not e.get("score")
+                     and _ist(datetime.fromisoformat(e["t"])).strftime("%Y-%m-%d") == ist_today)
+    q0, q1 = cfg.get("quiet_hours_ist", [0, 7])
+    if q0 <= now_ist.hour < q1:
+        log(f"Quiet hours ({q0}:00-{q1}:00 IST): only scorecards are posted now.")
+        auto_reply(cfg, page_id, token, state, dry)
+        if not dry:
+            save_json(STATE_PATH, state)
+        return 0
+    cap = cfg.get("max_posts_per_day", 0)
+    if cap:
+        # spread the day's posts so the evening prime time (7-11 PM) still has room
+        day_start, day_end = q1, 23
+        frac = min(1.0, max(0.0, (now_ist.hour + now_ist.minute / 60 - day_start) / (day_end - day_start)))
+        allowed_now = min(cap, int(cap * frac) + cfg.get("pacing_buffer", 3))
+        if done_today >= allowed_now:
+            log(f"Pacing: {done_today} posts so far today, {allowed_now} allowed by now (of {cap}) — saving room for later.")
+            auto_reply(cfg, page_id, token, state, dry)
+            if not dry:
+                save_json(STATE_PATH, state)
+            return 0
     # every N news posts, put a fan-engagement post in between
     every = cfg.get("engagement", {}).get("every_n_news", 3)
     news_since = 0
