@@ -1,0 +1,174 @@
+"""
+Live score posts for CricketFeverZone (data: CricketData.org free API, 100 hits/day).
+
+Posts a scorecard poster when something worth posting happens:
+  LIVE          - update during an important match (max every 90 min, max 3 per match)
+  INNINGS BREAK - first innings of a limited-overs match is done (target set)
+  STUMPS        - end of a day's play in a Test
+  RESULT        - match finished
+Set the GitHub secret CRICKETDATA_API_KEY (free key from cricketdata.org).
+"""
+
+import json
+import os
+import re
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+API = "https://api.cricapi.com/v1/currentMatches"
+UA = "CricketFeverZoneBot/1.0"
+
+
+def fetch_matches(log=print):
+    key = os.environ.get("CRICKETDATA_API_KEY", "").strip()
+    if not key:
+        return None
+    url = API + "?" + urllib.parse.urlencode({"apikey": key, "offset": 0})
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read())
+    if data.get("status") != "success":
+        raise RuntimeError(f"CricketData: {data.get('status')} {data.get('reason', '')}")
+    info = data.get("info") or {}
+    if info:
+        log(f"Live scores: {len(data.get('data') or [])} matches (API hits today {info.get('hitsToday')}/{info.get('hitsLimit')})")
+    return data.get("data") or []
+
+
+def _fmt_overs(o):
+    if o in (None, ""):
+        return ""
+    return f"{o} ov"
+
+
+def team_scores(m):
+    """{team name: [(runs, wkts, overs), ...]} in innings order."""
+    teams = m.get("teams") or [t.get("name") for t in (m.get("teamInfo") or [])]
+    out = {t: [] for t in teams if t}
+    for s in m.get("score") or []:
+        inning = (s.get("inning") or "").lower()
+        owner = next((t for t in out if inning.startswith(t.lower())), None)
+        if owner is None:
+            owner = next((t for t in out if t.lower() in inning), None)
+        if owner is None:
+            continue
+        out[owner].append((s.get("r"), s.get("w"), s.get("o")))
+    return out
+
+
+def score_text(innings):
+    parts = []
+    for r, w, o in innings:
+        if r is None:
+            continue
+        sc = f"{r}" if w in (None, 10) else f"{r}/{w}"
+        parts.append(sc)
+    return " & ".join(parts)
+
+
+def last_overs(innings):
+    return _fmt_overs(innings[-1][2]) if innings else ""
+
+
+def short_name(m, team):
+    for t in m.get("teamInfo") or []:
+        if t.get("name") == team and t.get("shortname"):
+            return t["shortname"].upper()[:4]
+    words = re.findall(r"[A-Za-z]+", team)
+    return ("".join(w[0] for w in words[:3]) if len(words) > 1 else team[:3]).upper()
+
+
+def interesting(m, cfg):
+    text = " ".join([m.get("name") or ""] + list(m.get("teams") or [])).lower()
+    follow = [k.lower() for k in cfg.get("follow", [])]
+    skip = [k.lower() for k in cfg.get("skip", [])]
+    return any(k in text for k in follow) and not any(k in text for k in skip)
+
+
+def priority(m, cfg):
+    text = " ".join([m.get("name") or ""] + list(m.get("teams") or [])).lower()
+    return any(k.lower() in text for k in cfg.get("live_updates_for", []))
+
+
+def find_event(matches, state, cfg, now=None):
+    """Most important new event across matches, or None. Returns (match, event)."""
+    now = now or datetime.now(timezone.utc)
+    st = state.setdefault("scores", {})
+    events = []
+    for m in matches:
+        mid = m.get("id")
+        if not mid or not m.get("matchStarted") or not interesting(m, cfg):
+            continue
+        status = (m.get("status") or "").lower()
+        if "not started" in status or "starts at" in status or not (m.get("score") or []):
+            continue
+        s = st.get(mid, {})
+        mtype = (m.get("matchType") or "").lower()
+        if m.get("matchEnded"):
+            if not s.get("result") and re.search(r"won|draw|tied|no result|abandon", status):
+                events.append((0, m, "RESULT"))
+            continue
+        n_inn = len(m.get("score") or [])
+        if mtype in ("t20", "odi", "t10") and n_inn >= 2 and not s.get("break"):
+            events.append((1, m, "INNINGS BREAK"))
+            continue
+        day = (now + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+        if mtype == "test" and "stumps" in status and s.get("stumps") != day:
+            events.append((2, m, "STUMPS"))
+            continue
+        if priority(m, cfg) and s.get("live_n", 0) < cfg.get("max_live_per_match", 3):
+            last = s.get("live_t")
+            gap = cfg.get("live_every_minutes", 90) * 60
+            if not last or (now - datetime.fromisoformat(last)).total_seconds() >= gap:
+                events.append((3, m, "LIVE"))
+    if not events:
+        return None
+    events.sort(key=lambda e: e[0])
+    return events[0][1], events[0][2]
+
+
+def mark_posted(m, event, state, now=None):
+    now = now or datetime.now(timezone.utc)
+    s = state.setdefault("scores", {}).setdefault(m["id"], {})
+    if event == "RESULT":
+        s["result"] = True
+    elif event == "INNINGS BREAK":
+        s["break"] = True
+    elif event == "STUMPS":
+        s["stumps"] = (now + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+    elif event == "LIVE":
+        s["live_n"] = s.get("live_n", 0) + 1
+        s["live_t"] = now.isoformat(timespec="seconds")
+    # keep state small: forget matches older than ~10 days
+    sc = state["scores"]
+    if len(sc) > 80:
+        for k in list(sc)[:-80]:
+            sc.pop(k, None)
+
+
+EVENT_STYLE = {
+    "LIVE": ("🔴", "𝗟𝗜𝗩𝗘"),
+    "INNINGS BREAK": ("⏸️", "𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞"),
+    "STUMPS": ("🌙", "𝗦𝗧𝗨𝗠𝗣𝗦"),
+    "RESULT": ("🏆", "𝗥𝗘𝗦𝗨𝗟𝗧"),
+}
+
+
+def caption(m, event, hashtags):
+    icon, label = EVENT_STYLE[event]
+    lines = [f"{icon} {label} | {m.get('name', '')}", ""]
+    for team, inns in team_scores(m).items():
+        sc = score_text(inns)
+        if sc:
+            ov = last_overs(inns)
+            lines.append(f"🏏 {team}: {sc}" + (f" ({ov})" if ov else ""))
+        else:
+            lines.append(f"🏏 {team}: yet to bat")
+    status = (m.get("status") or "").strip()
+    if status:
+        lines += ["", ("✅ " if event == "RESULT" else "📢 ") + status]
+    if m.get("venue"):
+        lines.append(f"📍 {m['venue']}")
+    lines += ["", " ".join(hashtags)]
+    return "\n".join(lines).strip()

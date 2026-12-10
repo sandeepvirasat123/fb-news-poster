@@ -428,6 +428,22 @@ def check(cfg, page_id, token):
                 else f"  ⚠️  {f['name']}: reachable but 0 items")
         except Exception as e:  # noqa: BLE001
             log(f"  ❌ {f['name']}: {e}")
+    log("Checking live scores (CricketData.org)…")
+    if os.environ.get("CRICKETDATA_API_KEY"):
+        try:
+            import scores
+            ms = scores.fetch_matches(log=log)
+            scfg = cfg.get("scores", {})
+            for mm in (ms or [])[:15]:
+                tag = "followed" if scores.interesting(mm, scfg) else "ignored"
+                log(f"  • [{tag}] {mm.get('name', '')[:60]} | {mm.get('status', '')[:50]}")
+            ev = scores.find_event(ms or [], {}, scfg)
+            log(f"  ✅ Next scorecard would be: {ev[1]} – {ev[0].get('name')}" if ev else "  ✅ Works (no scorecard event right now)")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ❌ Live scores: {e}")
+            ok = False
+    else:
+        log("  ⚠️  CRICKETDATA_API_KEY secret not set — live scorecards are off")
     if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"):
         log("Sample own-words write-ups (not posted):")
         sample = []
@@ -573,6 +589,52 @@ def auto_reply(cfg, page_id, token, state, dry):
     state["replied"] = list(replied)[-3000:]
 
 
+def post_score(cfg, page_id, token, state, dry):
+    """Live score / result scorecard. Returns True if something was posted."""
+    scfg = cfg.get("scores", {})
+    if not scfg.get("enabled", True) or not os.environ.get("CRICKETDATA_API_KEY"):
+        return False
+    import scores
+    try:
+        matches = scores.fetch_matches(log=log)
+    except Exception as e:  # noqa: BLE001
+        log(f"   (live scores unavailable: {e})")
+        return False
+    now = datetime.now(timezone.utc)
+    today = _ist(now).strftime("%Y-%m-%d")
+    n_today = sum(1 for e in state.get("log", []) if e.get("score")
+                  and _ist(datetime.fromisoformat(e["t"])).strftime("%Y-%m-%d") == today)
+    if n_today >= scfg.get("max_per_day", 12):
+        return False
+    found = scores.find_event(matches or [], state, scfg, now)
+    if not found:
+        return False
+    m, event = found
+    cap = scores.caption(m, event, cfg.get("hashtags", [])[:3])
+    try:
+        import poster
+        jpeg = poster.make_scorecard(m, event, cfg.get("poster", {}))
+    except Exception as e:  # noqa: BLE001
+        log(f"   Scorecard failed ({e})")
+        return False
+    if dry:
+        os.makedirs(os.path.join(HERE, "posters"), exist_ok=True)
+        with open(os.path.join(HERE, "posters", f"score-{m['id'][:8]}-{event.replace(' ', '_')}.jpg"), "wb") as f:
+            f.write(jpeg)
+        log(f"[DRY RUN] would post scorecard ({event}):\n---\n{cap}\n---")
+        return True
+    st, res = upload_photo(cfg, page_id, token, jpeg, cap)
+    pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
+    if st == 200 and pid:
+        scores.mark_posted(m, event, state, now)
+        state["log"].append({"t": now.isoformat(timespec="seconds"), "title": f"{event}: {m.get('name', '')}",
+                             "post_id": pid, "score": True})
+        log(f"✅ Scorecard posted ({event}): {m.get('name', '')}")
+        return True
+    log(f"❌ Scorecard post failed: {res}")
+    return False
+
+
 def run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
     items = []
@@ -596,6 +658,12 @@ def run(cfg, page_id, token, dry):
     cap = cfg.get("max_posts_per_day", 0)
     if cap and done_today >= cap:
         log(f"Daily limit reached ({done_today}/{cap}) — not posting more today.")
+        return 0
+    # live scores first: they are the most time-sensitive
+    if post_score(cfg, page_id, token, state, dry):
+        auto_reply(cfg, page_id, token, state, dry)
+        if not dry:
+            save_json(STATE_PATH, state)
         return 0
     # every N news posts, put a fan-engagement post in between
     every = cfg.get("engagement", {}).get("every_n_news", 3)

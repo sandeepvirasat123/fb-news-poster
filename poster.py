@@ -655,3 +655,142 @@ def make_poster(item, cfg, bg=None, ai_bg=False):
     if cfg.get("style", "clean") == "bold":
         return make_poster_bold(item, cfg, bg, ai_bg)
     return make_poster_clean(item, cfg, bg, ai_bg)
+
+
+# ------------------------------------------------------------------ live scorecard
+TEAM_COLORS = {
+    "india": (19, 76, 186), "australia": (232, 178, 0), "england": (12, 35, 102), "pakistan": (1, 102, 51),
+    "south africa": (0, 122, 77), "new zealand": (30, 30, 30), "sri lanka": (20, 45, 140),
+    "bangladesh": (0, 106, 78), "afghanistan": (0, 82, 160), "west indies": (122, 0, 38),
+    "zimbabwe": (205, 32, 44), "ireland": (22, 155, 98), "netherlands": (255, 102, 0),
+    "chennai": (249, 205, 5), "mumbai": (0, 75, 160), "bengaluru": (200, 16, 46), "kolkata": (58, 34, 93),
+    "delhi": (0, 92, 175), "rajasthan": (234, 26, 133), "punjab": (221, 31, 45), "hyderabad": (255, 130, 42),
+    "gujarat": (27, 33, 51), "lucknow": (0, 87, 226),
+}
+EVENT_COLORS = {"LIVE": (226, 29, 45), "INNINGS BREAK": (255, 179, 0), "STUMPS": (61, 123, 255), "RESULT": (29, 185, 84)}
+
+
+def _team_color(name):
+    low = name.lower()
+    for k, c in TEAM_COLORS.items():
+        if k in low:
+            return c
+    h = sum(map(ord, name))
+    return (60 + h * 37 % 150, 60 + h * 53 % 150, 90 + h * 71 % 140)
+
+
+def make_scorecard(m, event, cfg):
+    import scores
+    W, H = 1080, 1350
+    accent = _hex(cfg.get("accent", "#FFC400"))
+    canvas = _design_background(W, H).convert("RGBA")
+    stripes = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(stripes)
+    for i in range(9):  # faint pitch stripes
+        x = -300 + i * 190
+        sd.polygon([(x, H), (x + 70, H), (x + 470, 0), (x + 400, 0)], fill=(255, 255, 255, 9))
+    canvas = Image.alpha_composite(canvas, stripes)
+    d = ImageDraw.Draw(canvas)
+
+    # brand bar
+    iw = _logo_icon(canvas, 44, 40, 64, accent)
+    d = ImageDraw.Draw(canvas)
+    d.text((44 + iw + 14, 72), cfg.get("brand_name", "CricketFeverZone"),
+           font=_font("FiraSans-BlackItalic.ttf", 46), fill=(255, 255, 255), anchor="lm")
+    ist = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    df = _font("FiraSans-SemiBold.ttf", 30)
+    ds = f"{ist:%d %b %Y}"
+    dw = d.textlength(ds, font=df)
+    d.rounded_rectangle([W - 44 - dw - 36, 50, W - 44, 96], radius=23, outline=(255, 255, 255), width=2)
+    d.text((W - 44 - dw / 2 - 18, 73), ds, font=df, fill=(255, 255, 255), anchor="mm")
+
+    # event pill
+    ec = EVENT_COLORS[event]
+    pf = _font("FiraSans-BlackItalic.ttf", 44)
+    label = event
+    lw = d.textlength(label, font=pf)
+    dot = 34 if event == "LIVE" else 0
+    pw = lw + 70 + dot
+    px, py = (W - pw) / 2, 150
+    d.rounded_rectangle([px, py, px + pw, py + 76], radius=38, fill=ec)
+    txt_col = (20, 20, 20) if event == "INNINGS BREAK" else (255, 255, 255)
+    if dot:
+        d.ellipse([px + 30, py + 27, px + 52, py + 49], fill=(255, 255, 255))
+    d.text((px + 35 + dot + lw / 2, py + 38), label, font=pf, fill=txt_col, anchor="mm")
+
+    # match name
+    nf, nlines, _ = _fit(d, m.get("name", ""), "FiraSans-SemiBold.ttf", W - 160, 2, 42, 30)
+    y = 262
+    for line in nlines:
+        d.text((W / 2, y), line, font=nf, fill=(225, 230, 240), anchor="ma")
+        y += 52
+
+    # team panels
+    ts = scores.team_scores(m)
+    teams = list(ts.keys())[:2]
+    panel_top = max(y + 40, 400)
+    ph = 230
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    for i, team in enumerate(teams):
+        top = panel_top + i * (ph + 50)
+        ld.rounded_rectangle([70, top, W - 70, top + ph], radius=30, fill=(255, 255, 255, 26),
+                             outline=(255, 255, 255, 60), width=2)
+    canvas = Image.alpha_composite(canvas, layer)
+    d = ImageDraw.Draw(canvas)
+    for i, team in enumerate(teams):
+        top = panel_top + i * (ph + 50)
+        cx, cy, r = 70 + 40 + 72, top + ph / 2, 72
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=_team_color(team), outline=(255, 255, 255), width=4)
+        sn = scores.short_name(m, team)
+        d.text((cx, cy), sn, font=_font("FiraSans-BlackItalic.ttf", 46 if len(sn) <= 3 else 38),
+               fill=(255, 255, 255), anchor="mm")
+        inns = ts[team]
+        sc = scores.score_text(inns) or "Yet to bat"
+        ov = scores.last_overs(inns)
+        sf, _, _ = _fit(d, sc, "FiraSans-BlackItalic.ttf", 430, 1, 104, 54)
+        if sc == "Yet to bat":
+            sf = _font("FiraSans-SemiBold.ttf", 44)
+        d.text((W - 110, cy - (18 if ov else 0)), sc, font=sf, fill=accent if sc != "Yet to bat" else (200, 200, 200),
+               anchor="rm")
+        if ov:
+            d.text((W - 110, cy + 52), f"({ov})", font=_font("FiraSans-SemiBold.ttf", 32),
+                   fill=(210, 210, 210), anchor="rm")
+        tf, tl, _ = _fit(d, team, "FiraSans-SemiBold.ttf", 330, 2, 40, 28)
+        ty = cy - (len(tl) * 46) / 2
+        for line in tl:
+            d.text((cx + r + 28, ty), line, font=tf, fill=(255, 255, 255), anchor="la")
+            ty += 46
+    if len(teams) == 2:
+        vy = panel_top + ph + 25
+        d.ellipse([W / 2 - 34, vy - 34, W / 2 + 34, vy + 34], fill=(12, 16, 30), outline=accent, width=3)
+        d.text((W / 2, vy), "VS", font=_font("FiraSans-BlackItalic.ttf", 30), fill=accent, anchor="mm")
+
+    # status box
+    status = (m.get("status") or "").strip()
+    sy = panel_top + 2 * ph + 50 + 50
+    if status:
+        sf, sl, ss = _fit(d, status, "FiraSans-ExtraBoldItalic.ttf", W - 220, 3, 56, 34)
+        bh = len(sl) * int(ss * 1.25) + 60
+        res = event == "RESULT"
+        d.rounded_rectangle([70, sy, W - 70, sy + bh], radius=26,
+                            fill=accent if res else (255, 255, 255), outline=None)
+        yy = sy + 30
+        for line in sl:
+            d.text((W / 2, yy), line, font=sf, fill=(15, 15, 20), anchor="ma")
+            yy += int(ss * 1.25)
+        sy += bh
+
+    # venue + footer
+    if m.get("venue"):
+        vf, vl, _ = _fit(d, m["venue"], "FiraSans-SemiBold.ttf", W - 160, 1, 30, 22)
+        d.text((W / 2, min(sy + 40, H - 160)), vl[0], font=vf, fill=(190, 195, 210), anchor="ma")
+    fy = H - 92
+    d.line([(64, fy), (W - 64, fy)], fill=accent, width=3)
+    ff = _font("FiraSans-SemiBold.ttf", 28)
+    d.text((64, fy + 44), (m.get("matchType") or "").upper() + " • LIVE SCORES", font=ff, fill=(200, 200, 200), anchor="lm")
+    d.text((W - 64, fy + 44), "Follow for live cricket updates", font=ff, fill=accent, anchor="rm")
+
+    out = io.BytesIO()
+    canvas.convert("RGB").save(out, "JPEG", quality=93, optimize=True)
+    return out.getvalue()

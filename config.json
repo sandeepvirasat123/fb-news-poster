@@ -65,7 +65,7 @@
   "link_placement": "caption",
   "skip_google_links": true,
   "fetch_article_description": true,
-  "max_posts_per_day": 20,
+  "max_posts_per_day": 30,
   "engagement": {
     "enabled": true,
     "after_minutes_without_post": 90,
@@ -81,5 +81,48 @@
     "max_per_run": 15,
     "posts_to_watch": 25,
     "hours": 48
+  },
+  "scores": {
+    "enabled": true,
+    "follow": [
+      "India",
+      "Australia",
+      "England",
+      "Pakistan",
+      "South Africa",
+      "New Zealand",
+      "Sri Lanka",
+      "Bangladesh",
+      "Afghanistan",
+      "West Indies",
+      "IPL",
+      "Indian Premier League",
+      "World Cup",
+      "Champions Trophy",
+      "Big Bash",
+      "SA20",
+      "WPL",
+      "Ranji",
+      "Syed Mushtaq Ali",
+      "Vijay Hazare",
+      "Asia Cup"
+    ],
+    "skip": [
+      "Under-19",
+      "U19",
+      "Women's Under",
+      "Emerging",
+      "Legends",
+      "Masters"
+    ],
+    "live_updates_for": [
+      "India",
+      "IPL",
+      "Indian Premier League",
+      "World Cup"
+    ],
+    "live_every_minutes": 90,
+    "max_live_per_match": 3,
+    "max_per_day": 12
   }
 }

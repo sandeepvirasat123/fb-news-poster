@@ -148,3 +148,11 @@ Others: `"article_then_ai"`, `"ai_only"`, `"article_only"`.
 - 3 caption formats and 2 poster styles rotate, so posts don't all look the same.
 - A fan post (question / your pick / did you know) after every 3 news posts, plus when there's no news.
 - Max 20 posts a day, 3 hashtags, no "comment below" lines on news posts.
+
+## Live scorecards (Dec 2026)
+Scorecard posters for followed matches: 🔴 LIVE (big matches, every 90 min, max 3 per match),
+⏸️ INNINGS BREAK, 🌙 STUMPS (Tests), 🏆 RESULT. Max 12 a day. Data: CricketData.org free plan (100 hits/day;
+the bot uses 1 per run).
+Setup: sign up free at **cricketdata.org** → copy your API key from the dashboard → GitHub repo →
+Settings → Secrets → Actions → add **`CRICKETDATA_API_KEY`**.
+Which matches: `config.json → scores.follow` (teams/leagues), `skip`, and `live_updates_for`.

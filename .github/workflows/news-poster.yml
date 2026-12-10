@@ -33,6 +33,7 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          CRICKETDATA_API_KEY: ${{ secrets.CRICKETDATA_API_KEY }}   # free live scores (cricketdata.org)
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}             # free AI images (Cloudflare)
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}   # optional backup
