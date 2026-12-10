@@ -767,7 +767,7 @@ def make_scorecard(m, event, cfg):
         d.text((W / 2, vy), "VS", font=_font("FiraSans-BlackItalic.ttf", 30), fill=accent, anchor="mm")
 
     # status box
-    status = (m.get("status") or "").strip()
+    status = scores.display_status(m, event)
     sy = panel_top + 2 * ph + 50 + 50
     if status:
         sf, sl, ss = _fit(d, status, "FiraSans-ExtraBoldItalic.ttf", W - 220, 3, 56, 34)

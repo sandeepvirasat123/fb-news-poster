@@ -163,6 +163,23 @@ def mark_posted(m, event, state, now=None):
             sc.pop(k, None)
 
 
+def display_status(m, event):
+    """Status line for the scorecard; replaces stale toss lines with the current run rate."""
+    status = (m.get("status") or "").strip()
+    if event in ("LIVE", "INNINGS BREAK") and re.search(r"opt to|elected to|won the toss|chose to", status, re.I):
+        inns = m.get("score") or []
+        if inns:
+            cur = inns[-1]
+            o = cur.get("o") or 0
+            whole, part = int(o), round((o - int(o)) * 10)
+            balls = whole * 6 + part
+            if balls and cur.get("r") is not None:
+                team = next((t for t in (m.get("teams") or []) if (cur.get("inning") or "").lower().startswith(t.lower())), "")
+                rr = cur["r"] * 6 / balls
+                return f"{team} batting • Run rate {rr:.2f}".strip(" •")
+    return status
+
+
 EVENT_STYLE = {
     "LIVE": ("🔴", "𝗟𝗜𝗩𝗘"),
     "INNINGS BREAK": ("⏸️", "𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞"),
@@ -181,7 +198,7 @@ def caption(m, event, hashtags):
             lines.append(f"🏏 {team}: {sc}" + (f" ({ov})" if ov else ""))
         else:
             lines.append(f"🏏 {team}: yet to bat")
-    status = (m.get("status") or "").strip()
+    status = display_status(m, event)
     if status:
         lines += ["", ("✅ " if event == "RESULT" else "📢 ") + status]
     if m.get("venue"):
