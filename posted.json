@@ -691,6 +691,12 @@
       "title": "RESULT: Chhattisgarh Cheetahs vs Kadhamba Kings Goa, 59th Match, Group A, Indian Softball Cricket League 2026",
       "post_id": "255297287672610_122265072422254288",
       "score": true
+    },
+    {
+      "t": "2026-12-10T19:00:50+00:00",
+      "title": "RESULT: Delhi Dare Strikers vs WB Maa Dugga Warriors, 61st Match, Super 16 (C2 V C4), Indian Softball Cricket League 2026",
+      "post_id": "255297287672610_122265072734254288",
+      "score": true
     }
   ],
   "replied": [],
@@ -726,6 +732,9 @@
       "break": true
     },
     "935520f3-99be-42ba-b533-df5e339b1367": {
+      "result": true
+    },
+    "8d6589dc-489a-4696-b078-9c970f06d0a2": {
       "result": true
     }
   }
