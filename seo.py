@@ -156,6 +156,8 @@ def _find(text, table):
 
 def match_tag(text):
     """#INDvAUS when two national teams appear (India first if present)."""
+    if re.search(r"(?<![a-z])(india a|england lions|under-19|under 19|u19)(?![a-z])|अंडर-19|इंडिया ए", text.lower()):
+        return None  # #INDvENG etc. are for the senior teams
     codes = _find(text, TEAMS)
     codes = list(dict.fromkeys(codes))
     if len(codes) >= 2:
