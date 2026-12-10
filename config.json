@@ -113,13 +113,15 @@
       "Women's Under",
       "Emerging",
       "Legends",
-      "Masters"
+      "Masters",
+      "Qualifier",
+      "Play-off",
+      "Playoff"
     ],
     "live_updates_for": [
       "India",
       "IPL",
-      "Indian Premier League",
-      "World Cup"
+      "Indian Premier League"
     ],
     "live_every_minutes": 90,
     "max_live_per_match": 3,

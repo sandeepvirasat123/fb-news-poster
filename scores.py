@@ -91,6 +91,16 @@ def priority(m, cfg):
     return any(k.lower() in text for k in cfg.get("live_updates_for", []))
 
 
+def _too_old(m, mtype, now):
+    """A result is only news shortly after the match ends."""
+    try:
+        start = datetime.fromisoformat((m.get("dateTimeGMT") or "").replace("Z", "")).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    hours = {"t20": 8, "t10": 6, "odi": 14}.get(mtype, 24 * 6)
+    return (now - start).total_seconds() > hours * 3600
+
+
 def find_event(matches, state, cfg, now=None):
     """Most important new event across matches, or None. Returns (match, event)."""
     now = now or datetime.now(timezone.utc)
@@ -105,6 +115,9 @@ def find_event(matches, state, cfg, now=None):
             continue
         s = st.get(mid, {})
         mtype = (m.get("matchType") or "").lower()
+        if m.get("matchEnded") and not s.get("result") and _too_old(m, mtype, now):
+            st.setdefault(mid, {})["result"] = True  # finished long ago: never post it
+            continue
         if m.get("matchEnded"):
             if not s.get("result") and re.search(r"won|draw|tied|no result|abandon", status):
                 events.append((0, m, "RESULT"))
