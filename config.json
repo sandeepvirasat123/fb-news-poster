@@ -125,6 +125,9 @@
     ],
     "live_every_minutes": 90,
     "max_live_per_match": 3,
-    "max_per_day": 12
+    "max_per_day": 12,
+    "always_follow": [
+      "India"
+    ]
   }
 }

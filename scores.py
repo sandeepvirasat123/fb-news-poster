@@ -80,6 +80,9 @@ def short_name(m, team):
 
 
 def interesting(m, cfg):
+    teams = " | ".join(m.get("teams") or []).lower()
+    if any(k.lower() in teams for k in cfg.get("always_follow", [])):
+        return True  # e.g. every India match: seniors, U19, A, Women - all formats
     text = " ".join([m.get("name") or ""] + list(m.get("teams") or [])).lower()
     follow = [k.lower() for k in cfg.get("follow", [])]
     skip = [k.lower() for k in cfg.get("skip", [])]
