@@ -103,7 +103,8 @@ def pick_filler(state):
 
 
 def filler_caption(f, cfg):
-    tags = " ".join(cfg.get("hashtags", [])[:3])
+    import seo
+    tags = " ".join(seo.hashtags(f["en"] + " " + f["hi"]))
     if f["label"] == "DID YOU KNOW?":
         return f"💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?\n\n{f['en']}\n\n{f['hi']}\n\n{tags}"
     icon = "⚔️" if f["label"] == "YOUR PICK" else "🤔"

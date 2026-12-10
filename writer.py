@@ -41,7 +41,10 @@ def _parse(text):
         return None
     if not all(isinstance(d.get(k), str) and d.get(k).strip() for k in ("headline", "summary", "why")):
         return None
-    return {k: re.sub(r"\s+", " ", d[k]).strip() for k in ("headline", "summary", "why")}
+    out = {k: re.sub(r"\s+", " ", d[k]).strip() for k in ("headline", "summary", "why")}
+    out["hook"] = re.sub(r"\s+", " ", str(d.get("hook") or "")).strip()
+    out["tags"] = d.get("tags") if isinstance(d.get("tags"), list) else []
+    return out
 
 
 def write_story(title, summary, desc, source, cf_run, log=print):
@@ -59,7 +62,10 @@ def write_story(title, summary, desc, source, cf_run, log=print):
         "'यह घटना'. Return ONLY JSON: "
         '{"headline": "new headline, max 12 words", '
         '"summary": "2-3 short sentences, max 60 words, explaining what happened", '
-        '"why": "1 sentence on why this matters for cricket fans, no new facts"}'
+        '"why": "1 sentence on why this matters for cricket fans, no new facts", '
+        '"hook": "a punchy first line, max 14 words, that starts with the main player or team name and makes '
+        'fans want to read on - factual, no question marks, no clickbait words like SHOCKING", '
+        '"tags": ["2 hashtags of the main player/team/series names in the input, e.g. #ShubmanGill"]}'
     )
     user = f"Source: {source}\nORIGINAL HEADLINE: {title}\nOther facts:\n{(summary + chr(10) + desc).strip()[:1400]}"
     for model in MODELS:
@@ -76,7 +82,7 @@ def write_story(title, summary, desc, source, cf_run, log=print):
         if not d:
             log("   (writer: bad format, retrying)")
             continue
-        out = " ".join(d.values())
+        out = " ".join([d["headline"], d["summary"], d["why"], d["hook"]])
         extra = _numbers(out) - _numbers(facts)
         if extra:
             log(f"   (writer: rejected, numbers not in source: {sorted(extra)[:5]})")
@@ -89,6 +95,8 @@ def write_story(title, summary, desc, source, cf_run, log=print):
             continue
         if len(d["summary"]) < 40:
             continue
+        if not d["hook"] or len(d["hook"]) > 120 or re.search(r"shocking|you won.t believe|गजब|हैरान", d["hook"], re.I):
+            d["hook"] = d["headline"]
         outw = set(_words(d["headline"] + " " + d["summary"]))
         names = {w.lower() for w in re.findall(r"\b[A-Z][a-z]{3,}", title)}
         if names:

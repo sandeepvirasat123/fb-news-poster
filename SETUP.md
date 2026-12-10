@@ -156,3 +156,10 @@ the bot uses 1 per run).
 Setup: sign up free at **cricketdata.org** → copy your API key from the dashboard → GitHub repo →
 Settings → Secrets → Actions → add **`CRICKETDATA_API_KEY`**.
 Which matches: `config.json → scores.follow` (teams/leagues), `skip`, and `live_updates_for`.
+
+## SEO + viral settings (Dec 2026)
+- `seo.py`: every post gets up to 5 hashtags built from the real names in the story (players, #INDvAUS-style
+  match tags, series like #IPL #BGT #WorldCup) + #CricketFeverZone. Unrelated "trending" tags are never added
+  (Facebook demotes that). Add players/topics to the STARS / TOPICS lists.
+- The AI writes a factual hook as the first line (the part people see before "See more").
+- Stories about star players / India / big events are posted first (`viral_first` in config.json).

@@ -205,3 +205,18 @@ def caption(m, event, hashtags):
         lines.append(f"📍 {m['venue']}")
     lines += ["", " ".join(hashtags)]
     return "\n".join(lines).strip()
+
+
+def score_hashtags(m):
+    """#CricketFeverZone #INDvAUS #IPL ... from the teams and series of this match."""
+    import seo
+    names = [short_name(m, t) for t in (m.get("teams") or [])[:2]]
+    vs = f"#{names[0]}v{names[1]}" if len(names) == 2 and all(n.isalpha() for n in names) else None
+    if names and "IND" in names and vs:
+        other = next(n for n in names if n != "IND")
+        vs = f"#INDv{other}"
+    text = " ".join([m.get("name") or ""] + list(m.get("teams") or []))
+    tags = seo.hashtags(text, extra=[vs] if vs else [], limit=5)
+    if "#LiveScore" not in tags and len(tags) < 5:
+        tags.append("#LiveScore")
+    return tags

@@ -1,0 +1,137 @@
+"""
+Search keywords + dynamic hashtags for CricketFeverZone posts.
+
+Facebook search and the feed use the words in a post. Good practice (and Meta's rules):
+  * use the REAL names in the story (players, teams, series) - in the first line too
+  * 3-5 relevant hashtags, never unrelated "trending" tags (that gets posts demoted)
+Every hashtag here is only added if that name/topic is actually in the story.
+"""
+
+import re
+
+BRAND = "#CricketFeverZone"
+
+# (words to look for in the story, hashtag). Hindi spellings included.
+STARS = [
+    (("virat", "kohli", "कोहली"), "#ViratKohli"),
+    (("rohit sharma", "रोहित शर्मा", "hitman"), "#RohitSharma"),
+    (("bumrah", "बुमराह"), "#JaspritBumrah"),
+    (("shubman", "gill", "गिल"), "#ShubmanGill"),
+    (("dhoni", "धोनी"), "#MSDhoni"),
+    (("hardik", "हार्दिक"), "#HardikPandya"),
+    (("rishabh pant", "pant", "पंत"), "#RishabhPant"),
+    (("kl rahul", "केएल राहुल"), "#KLRahul"),
+    (("suryakumar", "surya", "सूर्यकुमार"), "#SuryakumarYadav"),
+    (("jadeja", "जडेजा"), "#RavindraJadeja"),
+    (("jaiswal", "जायसवाल"), "#YashasviJaiswal"),
+    (("shami", "शमी"), "#MohammedShami"),
+    (("siraj", "सिराज"), "#MohammedSiraj"),
+    (("sanju samson", "samson", "संजू"), "#SanjuSamson"),
+    (("abhishek sharma", "अभिषेक शर्मा"), "#AbhishekSharma"),
+    (("tilak varma", "तिलक"), "#TilakVarma"),
+    (("rinku", "रिंकू"), "#RinkuSingh"),
+    (("kuldeep", "कुलदीप"), "#KuldeepYadav"),
+    (("axar", "अक्षर"), "#AxarPatel"),
+    (("shreyas iyer", "श्रेयस"), "#ShreyasIyer"),
+    (("arshdeep", "अर्शदीप"), "#ArshdeepSingh"),
+    (("varun chakravarthy", "वरुण चक्रवर्ती"), "#VarunChakravarthy"),
+    (("ashwin", "अश्विन"), "#Ashwin"),
+    (("sachin", "tendulkar", "सचिन"), "#SachinTendulkar"),
+    (("smriti", "mandhana", "स्मृति"), "#SmritiMandhana"),
+    (("harmanpreet", "हरमनप्रीत"), "#HarmanpreetKaur"),
+    (("gambhir", "गंभीर"), "#GautamGambhir"),
+    (("vaibhav suryavanshi", "suryavanshi", "सूर्यवंशी"), "#VaibhavSuryavanshi"),
+    (("babar", "बाबर"), "#BabarAzam"),
+    (("cummins", "कमिंस"), "#PatCummins"),
+    (("travis head", "ट्रेविस हेड"), "#TravisHead"),
+    (("steve smith", "स्टीव स्मिथ"), "#SteveSmith"),
+    (("joe root", "जो रूट"), "#JoeRoot"),
+    (("stokes", "स्टोक्स"), "#BenStokes"),
+    (("starc", "स्टार्क"), "#MitchellStarc"),
+    (("rashid khan", "राशिद खान"), "#RashidKhan"),
+]
+TOPICS = [
+    (("ipl", "indian premier league", "आईपीएल"), "#IPL"),
+    (("wpl", "women's premier league"), "#WPL"),
+    (("world cup", "वर्ल्ड कप", "विश्व कप"), "#WorldCup"),
+    (("champions trophy", "चैंपियंस ट्रॉफी"), "#ChampionsTrophy"),
+    (("border-gavaskar", "border gavaskar", "बॉर्डर-गावस्कर", "bgt"), "#BGT"),
+    (("asia cup", "एशिया कप"), "#AsiaCup"),
+    (("ranji", "रणजी"), "#RanjiTrophy"),
+    (("bcci", "बीसीसीआई"), "#BCCI"),
+    (("ashes", "एशेज"), "#Ashes"),
+    (("auction", "नीलामी"), "#IPLAuction"),
+]
+TEAMS = [  # country -> code (for #INDvAUS style tags)
+    (("india", "भारत", "टीम इंडिया", "team india"), "IND"), (("australia", "ऑस्ट्रेलिया"), "AUS"),
+    (("england", "इंग्लैंड"), "ENG"), (("pakistan", "पाकिस्तान"), "PAK"), (("south africa", "दक्षिण अफ्रीका"), "SA"),
+    (("new zealand", "न्यूजीलैंड", "न्यूज़ीलैंड"), "NZ"), (("sri lanka", "श्रीलंका"), "SL"),
+    (("bangladesh", "बांग्लादेश"), "BAN"), (("afghanistan", "अफगानिस्तान"), "AFG"),
+    (("west indies", "वेस्टइंडीज"), "WI"),
+]
+
+
+def _pos(low, w):
+    if w.isascii():  # whole words only ("pant" must not match "participant")
+        m = re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", low)
+        return m.start() if m else -1
+    return low.find(w)
+
+
+def _find(text, table):
+    low = text.lower()
+    hits = []
+    for words, tag in table:
+        pos = [p for p in (_pos(low, w) for w in words) if p >= 0]
+        if pos:
+            hits.append((min(pos), tag))
+    return [t for _, t in sorted(hits)]
+
+
+def match_tag(text):
+    """#INDvAUS when two national teams appear (India first if present)."""
+    codes = _find(text, TEAMS)
+    codes = list(dict.fromkeys(codes))
+    if len(codes) >= 2:
+        if "IND" in codes:
+            other = next(c for c in codes if c != "IND")
+            return f"#IND{'v'}{other}"
+        return f"#{codes[0]}v{codes[1]}"
+    if codes == ["IND"]:
+        return "#TeamIndia"
+    return None
+
+
+def hashtags(text, extra=(), hindi=False, limit=5):
+    """Brand + the most relevant tags actually found in the story. Max `limit`."""
+    tags = [BRAND]
+    mt = match_tag(text)
+    for t in _find(text, STARS)[:2] + ([mt] if mt else []) + _find(text, TOPICS)[:1] + list(extra):
+        if t and t not in tags:
+            tags.append(t)
+    for filler in (("#क्रिकेट" if hindi else "#Cricket"), "#CricketNews"):
+        if len(tags) < 4 and filler not in tags:
+            tags.append(filler)
+    return tags[:limit]
+
+
+def valid_ai_tags(tags, facts):
+    """Keep AI-suggested hashtags only if the name is really in the story."""
+    norm = re.sub(r"[\s\-'’.]", "", facts.lower())
+    out = []
+    for t in tags or []:
+        t = "#" + re.sub(r"[^\w]", "", str(t).lstrip("#"))
+        if 3 < len(t) < 30 and t[1:].lower() in norm:
+            out.append(t)
+    return out[:2]
+
+
+def viral_score(text):
+    """Higher = more likely to be searched/shared (stars, India, big events)."""
+    low = text.lower()
+    s = 3 * len(_find(low, STARS)) + 2 * len(_find(low, TOPICS))
+    if _pos(low, "india") >= 0 or any(w in low for w in ("भारत", "टीम इंडिया")):
+        s += 2
+    if re.search(r"record|century|शतक|रिकॉर्ड|retire|संन्यास|ruled out|captain|कप्तान|final|फाइनल", low):
+        s += 1
+    return s

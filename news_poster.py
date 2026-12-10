@@ -188,6 +188,9 @@ def pick_items(cfg, state, items):
     out.sort(key=lambda x: x["date"] or datetime(1970, 1, 1, tzinfo=timezone.utc), reverse=True)
     if cfg.get("prefer_direct_sources"):
         out.sort(key=lambda x: "news.google." in x["link"])
+    if cfg.get("viral_first", True):
+        import seo
+        out.sort(key=lambda x: -seo.viral_score(x["title"] + " " + x["summary"]))  # stable: keeps newest first within a score
     return out[: cfg.get("max_posts_per_run", 2)]
 
 
@@ -237,11 +240,11 @@ LABELS = [
 
 CAPTION_FORMATS = [
     # 0: classic
-    "{emoji} {label}\n\n{headline_b}\n\n{summary}\n\n📌 {why}\n\n🗞️ Source: {source}  |  📅 {date}\n🔗 {link}{credit}\n\n{hashtags}",
+    "{emoji} {hook}\n\n{label}\n{headline_b}\n\n{summary}\n\n📌 {why}\n\n🗞️ Source: {source}  |  📅 {date}\n🔗 {link}{credit}\n\n{hashtags}",
     # 1: bullet points
-    "{headline_b}\n━━━━━━━━━━━━━━━\n{bullets}\n\n💡 {why_label}: {why}\n\n📰 {source} 🔗 {link}{credit}\n\n{hashtags}",
+    "{emoji} {hook}\n\n{headline_b}\n━━━━━━━━━━━━━━━\n{bullets}\n\n💡 {why_label}: {why}\n\n📰 {source} 🔗 {link}{credit}\n\n{hashtags}",
     # 2: short story
-    "{emoji} {headline}\n\n{summary}\n\n👉 {why}\n\n({credit_word}: {source}) {link}{credit}\n\n{hashtags}",
+    "{emoji} {hook}\n\n{summary}\n\n👉 {why}\n\n({credit_word}: {source}) {link}{credit}\n\n{hashtags}",
 ]
 
 
@@ -255,6 +258,7 @@ def label_for(text_list):
 
 def build_message(cfg, it):
     """Own-words caption. Returns the caption, or None if no safe write-up could be made."""
+    import seo
     import writer
     title = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"]).strip()
     title = re.sub(r"\s+-\s+[a-z0-9 ,'-]{20,}$", "", title)
@@ -291,7 +295,10 @@ def build_message(cfg, it):
         why_label="यह क्यों अहम है" if hindi else "Why it matters",
         bullets="\n".join("🔹 " + x for x in writer.sentences(story["summary"])),
         source=it["source"], link=it["link"], date=f"{ist:%d %b %Y}", credit=credit,
-        credit_word="स्रोत" if hindi else "Credit", hashtags=" ".join(cfg.get("hashtags", [])[:3]),
+        credit_word="स्रोत" if hindi else "Credit", hook=story.get("hook") or story["headline"],
+        hashtags=" ".join(seo.hashtags(" ".join([title, summary, desc, story["headline"], story["summary"]]),
+                                       extra=seo.valid_ai_tags(story.get("tags"), title + " " + summary + " " + desc),
+                                       hindi=hindi)),
     )
     return re.sub(r"\n{3,}", "\n\n", msg).strip()
 
@@ -610,7 +617,8 @@ def post_score(cfg, page_id, token, state, dry):
     if not found:
         return False
     m, event = found
-    cap = scores.caption(m, event, cfg.get("hashtags", [])[:3])
+    import seo
+    cap = scores.caption(m, event, scores.score_hashtags(m))
     try:
         import poster
         jpeg = poster.make_scorecard(m, event, cfg.get("poster", {}))
@@ -649,7 +657,7 @@ def score_test(cfg, page_id, token):
     m = max(pool, key=lambda x: x.get("dateTimeGMT") or "")
     event = "RESULT" if m.get("matchEnded") else ("INNINGS BREAK" if len(m["score"]) >= 2 and
                                                   (m.get("matchType") or "") in ("t20", "odi") else "LIVE")
-    cap = scores.caption(m, event, cfg.get("hashtags", [])[:3])
+    cap = scores.caption(m, event, scores.score_hashtags(m))
     jpeg = poster.make_scorecard(m, event, cfg.get("poster", {}))
     os.makedirs(os.path.join(HERE, "posters"), exist_ok=True)
     with open(os.path.join(HERE, "posters", "score-test.jpg"), "wb") as f:
