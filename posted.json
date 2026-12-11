@@ -841,6 +841,12 @@
       "t": "2026-12-11T14:01:11+00:00",
       "title": "IPL 2027 Auction, CSK Preview: 5 Players Chennai Super Kings Must Sign",
       "post_id": "255297287672610_122265170612254288"
+    },
+    {
+      "t": "2026-12-11T14:30:55+00:00",
+      "title": "Kumble or Ashwin: India's greatest spinner?",
+      "post_id": "255297287672610_122265173222254288",
+      "filler": true
     }
   ],
   "replied": [],
@@ -860,7 +866,8 @@
     "q01",
     "f20",
     "q15",
-    "f19"
+    "f19",
+    "q23"
   ],
   "scores": {
     "032c2fd6-3526-4ada-add3-ec06d1f76427": {
