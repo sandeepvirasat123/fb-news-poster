@@ -1057,6 +1057,12 @@
       "t": "2026-12-12T16:00:58+00:00",
       "title": "India and Sri Lanka meet after two years with eye on World Cup",
       "post_id": "255297287672610_122265307814254288"
+    },
+    {
+      "t": "2026-12-12T19:00:45+00:00",
+      "title": "RESULT: Chhattisgarh Cheetahs vs Karunada Gaja Pade, 69th Match, Group A, Indian Softball Cricket League 2026",
+      "post_id": "255297287672610_122265326198254288",
+      "score": true
     }
   ],
   "replied": [],
@@ -1137,6 +1143,9 @@
       "result": true
     },
     "6f67a370-7430-4d28-85c9-4c3c373e460e": {
+      "result": true
+    },
+    "3c0ba551-0412-457c-9560-2aba4228337d": {
       "result": true
     }
   }
