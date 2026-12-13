@@ -1081,6 +1081,12 @@
       "title": "INNINGS BREAK: West Indies Women vs Pakistan Women, 3rd T20I, Pakistan Women tour of West Indies, 2026",
       "post_id": "255297287672610_122265360476254288",
       "score": true
+    },
+    {
+      "t": "2026-12-13T03:00:47+00:00",
+      "title": "RESULT: West Indies Women vs Pakistan Women, 3rd T20I, Pakistan Women tour of West Indies, 2026",
+      "post_id": "255297287672610_122265363050254288",
+      "score": true
     }
   ],
   "replied": [],
@@ -1167,7 +1173,8 @@
       "result": true
     },
     "453fdbb7-c39f-4ea7-b6fd-bff8dbd57f2c": {
-      "break": true
+      "break": true,
+      "result": true
     }
   }
 }
