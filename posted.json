@@ -1363,6 +1363,12 @@
       "title": "RESULT: Haryana vs Hyderabad, Group B, Vijay Hazare Trophy Elite 2026-27",
       "post_id": "255297287672610_122265552878254288",
       "score": true
+    },
+    {
+      "t": "2026-12-14T13:00:57+00:00",
+      "title": "RESULT: Madhya Pradesh vs Andhra, Group A, Vijay Hazare Trophy Elite 2026-27",
+      "post_id": "255297287672610_122265555584254288",
+      "score": true
     }
   ],
   "replied": [],
@@ -1483,7 +1489,8 @@
       "result": true
     },
     "3c284155-d42a-4387-a46f-cf29fb24ee24": {
-      "break": true
+      "break": true,
+      "result": true
     },
     "f247d9bf-5c8a-4912-af37-1416827fe797": {
       "result": true
