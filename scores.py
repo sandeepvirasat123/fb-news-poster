@@ -119,6 +119,44 @@ def _too_old(m, mtype, now):
     return (now - start).total_seconds() > hours * 3600
 
 
+def find_upcoming(matches, state, cfg, now=None, hours_ahead=5):
+    """A main-event match starting within the next few hours that has no Match Day post yet."""
+    now = now or datetime.now(timezone.utc)
+    st = state.setdefault("scores", {})
+    best = None
+    for m in matches:
+        mid = m.get("id")
+        if not mid or m.get("matchStarted") or not interesting(m, cfg) or st.get(mid, {}).get("preview"):
+            continue
+        try:
+            start = datetime.fromisoformat((m.get("dateTimeGMT") or "").replace("Z", "")).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        ahead = (start - now).total_seconds() / 3600
+        if 0.25 <= ahead <= hours_ahead and (best is None or priority(m, cfg) > priority(best[0], cfg)):
+            best = (m, start)
+    return best
+
+
+FLAGS = {"india": "🇮🇳", "australia": "🇦🇺", "england": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "pakistan": "🇵🇰", "south africa": "🇿🇦",
+         "new zealand": "🇳🇿", "sri lanka": "🇱🇰", "bangladesh": "🇧🇩", "afghanistan": "🇦🇫", "zimbabwe": "🇿🇼",
+         "ireland": "🇮🇪", "west indies": "🌴"}
+
+
+def _flag(team):
+    return FLAGS.get(re.sub(r"\s+women$", "", team.lower()), "🏏")
+
+
+def preview_caption(m, start, hashtags):
+    teams = (m.get("teams") or ["Team 1", "Team 2"])[:2]
+    ist = start + timedelta(hours=5, minutes=30)
+    lines = [f"🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | {m.get('name', '')}", "",
+             f"🕐 Starts {ist:%I:%M %p} IST" + (f"\n📍 {m['venue']}" if m.get("venue") else ""), "",
+             f"Who will win today? {_flag(teams[0])} {teams[0]} or {_flag(teams[1])} {teams[1]}",
+             f"आज कौन जीतेगा? {teams[0]} या {teams[1]}", "", " ".join(hashtags)]
+    return "\n".join(lines)
+
+
 def find_event(matches, state, cfg, now=None):
     """Most important new event across matches, or None. Returns (match, event)."""
     now = now or datetime.now(timezone.utc)

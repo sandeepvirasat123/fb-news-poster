@@ -687,6 +687,62 @@ def score_extras(cfg, page_id, token, state, dry, m, event, cap, card=None):
         maybe_reel(cfg, page_id, token, state, dry, beats, voice, None, cap, why=f"{event} {m.get('name', '')[:40]}")
 
 
+def post_match_day(cfg, page_id, token, state, dry, matches):
+    """'Who will win today?' poster a few hours before a main-event match."""
+    import scores
+    import poster
+    found = scores.find_upcoming(matches or [], state, cfg.get("scores", {}))
+    if not found:
+        return False
+    m, start = found
+    ist = start + timedelta(hours=5, minutes=30)
+    card_m = dict(m, status=f"Starts {ist:%I:%M %p} IST • Who will win?", score=[])
+    jpeg = poster.make_scorecard(card_m, "MATCH DAY", cfg.get("poster", {}))
+    cap = scores.preview_caption(m, start, scores.score_hashtags(m))
+    if dry:
+        log(f"[DRY RUN] would post Match Day:\n---\n{cap}\n---")
+        return True
+    st, res = upload_photo(cfg, page_id, token, jpeg, cap)
+    pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
+    if st == 200 and pid:
+        state.setdefault("scores", {}).setdefault(m["id"], {})["preview"] = True
+        state["log"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                             "title": f"MATCH DAY: {m.get('name', '')}", "post_id": pid, "score": True})
+        log(f"✅ Match Day post: {m.get('name', '')}")
+        maybe_story(cfg, page_id, token, state, dry, ("MATCH DAY", " vs ".join((m.get("teams") or [])[:2]),
+                                                      f"Starts {ist:%I:%M %p} IST • Who will win?", (124, 58, 237)),
+                    None, why="match day")
+        return True
+    log(f"❌ Match Day post failed: {res}")
+    return False
+
+
+def roundup_reel(cfg, page_id, token, state, dry):
+    """Evening Reel: today's top 3 stories (one guaranteed Reel a day)."""
+    rcfg = cfg.get("reels", {})
+    now_ist = _ist()
+    today = now_ist.strftime("%Y-%m-%d")
+    if not rcfg.get("roundup", True) or now_ist.hour < rcfg.get("roundup_hour_ist", 20) or \
+            state.get("roundup_day") == today:
+        return False
+    import seo
+    news = [e for e in state.get("log", []) if not e.get("score") and not e.get("filler") and e.get("hook")
+            and _ist(datetime.fromisoformat(e["t"])).strftime("%Y-%m-%d") == today]
+    if len(news) < 3:
+        return False
+    top = sorted(news, key=lambda e: -seo.viral_score(e["title"]))[:3]
+    import reels
+    beats = [("TODAY'S TOP 3", "Cricket news of the day", now_ist.strftime("%d %B %Y"), reels.GOLD)]
+    for i, e in enumerate(top, 1):
+        beats.append((f"#{i}", e["hook"], "", reels.RED if i == 1 else reels.GOLD))
+    beats.append(reels._cta(False))
+    voice = "Today's top cricket stories. " + " ".join(f"Number {i}. {e['hook']}." for i, e in enumerate(top, 1))
+    tags = " ".join(seo.hashtags(" ".join(e["title"] for e in top)))
+    desc = "🏏 Today's top 3 cricket stories\n\n" + "\n".join(f"{i}. {e['hook']}" for i, e in enumerate(top, 1)) + f"\n\n{tags}"
+    state["roundup_day"] = today
+    return maybe_reel(cfg, page_id, token, state, dry, beats, voice, None, desc, why="evening top-3 roundup")
+
+
 def post_score(cfg, page_id, token, state, dry):
     """Live score / result scorecard. Returns True if something was posted."""
     scfg = cfg.get("scores", {})
@@ -706,7 +762,7 @@ def post_score(cfg, page_id, token, state, dry):
         return False
     found = scores.find_event(matches or [], state, scfg, now)
     if not found:
-        return False
+        return post_match_day(cfg, page_id, token, state, dry, matches)
     m, event = found
     import seo
     cap = scores.caption(m, event, scores.score_hashtags(m))
@@ -806,12 +862,31 @@ def run(cfg, page_id, token, dry):
                     time.sleep(8)
                     continue
                 log(f"⚠️  {f['name']} failed: {e}")
+    # weekly performance snapshot (Sunday night) -> analytics.json in the repo
+    wk = _ist().strftime("%G-W%V")
+    if _ist().weekday() == 6 and _ist().hour >= 21 and state.get("analytics_week") != wk and not dry:
+        try:
+            import analytics
+            page, rows = analytics.collect(graph(cfg), page_id, token, state, log=log)
+            rep = analytics.summarise(page, rows)
+            hist = load_json(os.path.join(HERE, "analytics.json"), {}).get("history", [])
+            hist.append({"week": wk, "followers": page.get("followers_count"), "totals": rep["totals"],
+                         "zero_engagement_share": rep["zero_engagement_share"]})
+            rep["history"] = hist[-26:]
+            save_json(os.path.join(HERE, "analytics.json"), rep)
+            state["analytics_week"] = wk
+            log(f"📊 Weekly analytics saved: {page.get('followers_count')} followers")
+        except Exception as e:  # noqa: BLE001
+            log(f"   (weekly analytics failed: {e})")
     # live scores first: most time-sensitive, own daily limit, allowed at any hour
     if post_score(cfg, page_id, token, state, dry):
         auto_reply(cfg, page_id, token, state, dry)
         if not dry:
             save_json(STATE_PATH, state)
         return 0
+    if roundup_reel(cfg, page_id, token, state, dry):  # own budget, not limited by the post cap
+        if not dry:
+            save_json(STATE_PATH, state)
     now_ist = _ist()
     ist_today = now_ist.strftime("%Y-%m-%d")
     done_today = sum(1 for e in state.get("log", []) if not e.get("score")
@@ -885,7 +960,8 @@ def run(cfg, page_id, token, dry):
             log(f"✅ Posted: {it['title'][:80]}  (post {pid})")
             state["keys"].append(it["key"])
             state["log"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                 "title": it["title"], "post_id": pid})
+                                 "title": it["title"], "post_id": pid,
+                                 "hook": (it.get("_story") or {}).get("hook") or (it.get("_story") or {}).get("headline", "")})
             extras_for_news(cfg, page_id, token, state, dry, it, msg)
         except RuntimeError as e:
             failures += 1

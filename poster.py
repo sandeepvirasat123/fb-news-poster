@@ -365,6 +365,8 @@ def _fit(draw, text, font_name, max_w, max_lines, start, smallest):
     while True:
         f = _font(font_name, size)
         lines = _wrap(draw, text, f, max_w)
+        if not lines:
+            return f, [], size
         widest = max(draw.textlength(l, font=f) for l in lines)
         if (len(lines) <= max_lines and widest <= max_w) or size <= smallest:
             return f, lines[:max_lines], size
@@ -667,7 +669,7 @@ TEAM_COLORS = {
     "delhi": (0, 92, 175), "rajasthan": (234, 26, 133), "punjab": (221, 31, 45), "hyderabad": (255, 130, 42),
     "gujarat": (27, 33, 51), "lucknow": (0, 87, 226),
 }
-EVENT_COLORS = {"LIVE": (226, 29, 45), "INNINGS BREAK": (255, 179, 0), "STUMPS": (61, 123, 255), "RESULT": (29, 185, 84)}
+EVENT_COLORS = {"MATCH DAY": (124, 58, 237), "LIVE": (226, 29, 45), "INNINGS BREAK": (255, 179, 0), "STUMPS": (61, 123, 255), "RESULT": (29, 185, 84)}
 
 
 def _team_color(name):
@@ -746,10 +748,10 @@ def make_scorecard(m, event, cfg):
         d.text((cx, cy), sn, font=_font("FiraSans-BlackItalic.ttf", 46 if len(sn) <= 3 else 38),
                fill=(255, 255, 255), anchor="mm")
         inns = ts[team]
-        sc = scores.score_text(inns) or "Yet to bat"
+        sc = scores.score_text(inns) or ("" if event == "MATCH DAY" else "Yet to bat")
         ov = scores.last_overs(inns)
         sf, _, _ = _fit(d, sc, "FiraSans-BlackItalic.ttf", 430, 1, 104, 54)
-        if sc == "Yet to bat":
+        if sc in ("Yet to bat", ""):
             sf = _font("FiraSans-SemiBold.ttf", 44)
         d.text((W - 110, cy - (18 if ov else 0)), sc, font=sf, fill=accent if sc != "Yet to bat" else (200, 200, 200),
                anchor="rm")

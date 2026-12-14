@@ -1977,5 +1977,17 @@
       "score": 1,
       "text": "🏏 𝗜𝗣𝗟 𝗨𝗣𝗗𝗔𝗧𝗘"
     }
+  ],
+  "history": [
+    {
+      "week": "2026-W51-baseline",
+      "followers": 787,
+      "totals": {
+        "reactions": 34,
+        "comments": 5,
+        "shares": 0
+      },
+      "zero_engagement_share": 0.75
+    }
   ]
 }

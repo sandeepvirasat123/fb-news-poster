@@ -79,16 +79,16 @@
   "link_placement": "comment",
   "skip_google_links": true,
   "fetch_article_description": true,
-  "max_posts_per_day": 26,
+  "max_posts_per_day": 12,
   "engagement": {
     "enabled": true,
     "after_minutes_without_post": 90,
-    "max_per_day": 7,
+    "max_per_day": 4,
     "hours_ist": [
       8,
       22
     ],
-    "every_n_news": 3
+    "every_n_news": 2
   },
   "auto_reply": {
     "enabled": true,
@@ -125,7 +125,7 @@
     ],
     "live_every_minutes": 90,
     "max_live_per_match": 3,
-    "max_per_day": 12,
+    "max_per_day": 8,
     "leagues": [
       "Indian Premier League",
       "IPL",
@@ -148,14 +148,16 @@
   "pacing_buffer": 3,
   "reels": {
     "enabled": true,
-    "max_per_day": 3,
+    "max_per_day": 4,
     "min_gap_minutes": 150,
     "hours_ist": [
       9,
       23
     ],
     "min_viral": 4,
-    "voiceover": true
+    "voiceover": true,
+    "roundup": true,
+    "roundup_hour_ist": 20
   },
   "stories": {
     "enabled": true,
