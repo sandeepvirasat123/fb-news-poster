@@ -1375,6 +1375,12 @@
       "title": "RESULT: Tamil Nadu vs Bihar, Group A, Vijay Hazare Trophy Elite 2026-27",
       "post_id": "255297287672610_122265559580254288",
       "score": true
+    },
+    {
+      "t": "2026-12-14T14:00:54+00:00",
+      "title": "RESULT: Railways vs Uttarakhand, Group A, Vijay Hazare Trophy Elite 2026-27",
+      "post_id": "255297287672610_122265563990254288",
+      "score": true
     }
   ],
   "replied": [],
@@ -1502,6 +1508,9 @@
       "result": true
     },
     "84ede10e-a5b7-4705-826c-230db6988f63": {
+      "result": true
+    },
+    "9c52ff6d-14fc-48ac-b10b-7b57ad2433fc": {
       "result": true
     }
   },
