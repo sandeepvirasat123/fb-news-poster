@@ -76,7 +76,7 @@
       "bold"
     ]
   },
-  "link_placement": "caption",
+  "link_placement": "comment",
   "skip_google_links": true,
   "fetch_article_description": true,
   "max_posts_per_day": 26,

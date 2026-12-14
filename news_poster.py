@@ -240,11 +240,11 @@ LABELS = [
 
 CAPTION_FORMATS = [
     # 0: classic
-    "{emoji} {hook}\n\n{label}\n{headline_b}\n\n{summary}\n\n📌 {why}\n\n🗞️ Source: {source}  |  📅 {date}\n🔗 {link}{credit}\n\n{hashtags}",
+    "{emoji} {hook}\n\n{label}\n{headline_b}\n\n{summary}\n\n📌 {why}\n\n🗞️ Source: {source}  |  📅 {date}{credit}\n\n{hashtags}",
     # 1: bullet points
-    "{emoji} {hook}\n\n{headline_b}\n━━━━━━━━━━━━━━━\n{bullets}\n\n💡 {why_label}: {why}\n\n📰 {source} 🔗 {link}{credit}\n\n{hashtags}",
+    "{emoji} {hook}\n\n{headline_b}\n━━━━━━━━━━━━━━━\n{bullets}\n\n💡 {why_label}: {why}\n\n📰 {source} {credit}\n\n{hashtags}",
     # 2: short story
-    "{emoji} {hook}\n\n{summary}\n\n👉 {why}\n\n({credit_word}: {source}) {link}{credit}\n\n{hashtags}",
+    "{emoji} {hook}\n\n{summary}\n\n👉 {why}\n\n({credit_word}: {source}){credit}\n\n{hashtags}",
 ]
 
 
@@ -353,25 +353,17 @@ def make_poster_for(cfg, it, save_name=None):
 
 def post_to_facebook(cfg, page_id, token, it, message, jpeg=None):
     if jpeg:
-        link_line = f"🔗 {it['link']}"
-        in_comment = cfg.get("link_placement", "caption") == "comment" and it["link"] not in message
-        caption = message if (in_comment or it["link"] in message) else message + "\n\n" + link_line
-        status, res = upload_photo(cfg, page_id, token, jpeg, caption)
+        # No links in the post itself: Facebook limits link posts and shows them to very few people.
+        # The source link goes in the first comment (needs pages_manage_engagement), else it is left out.
+        status, res = upload_photo(cfg, page_id, token, jpeg, message)
         pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
-        if status == 200 and pid and in_comment:
-            st2, r2 = http(f"{graph(cfg)}/{pid}/comments", {"message": link_line, "access_token": token})
-            if st2 == 200:
-                log("   Link added as first comment")
-            else:  # no pages_manage_engagement permission -> put the link in the caption instead
-                st3, _ = http(f"{graph(cfg)}/{pid}", {"message": message + "\n\n" + link_line, "access_token": token})
-                log("   Could not comment (add pages_manage_engagement permission for this). "
-                    + ("Link added to caption instead." if st3 == 200 else "Link not added."))
-    elif cfg.get("post_style") == "photo" and it.get("image"):
-        url, data = f"{graph(cfg)}/{page_id}/photos", {
-            "url": it["image"], "caption": message + f"\n\n🔗 {it['link']}", "access_token": token}
-    else:
-        url, data = f"{graph(cfg)}/{page_id}/feed", {
-            "message": message, "link": it["link"], "access_token": token}
+        if status == 200 and pid and it.get("link") and cfg.get("link_placement", "comment") == "comment":
+            st2, _ = http(f"{graph(cfg)}/{pid}/comments",
+                          {"message": f"📰 {it['source']}: {it['link']}", "access_token": token})
+            log("   Source link added as first comment" if st2 == 200 else
+                "   (source link not added: token needs pages_manage_engagement)")
+    else:  # no poster: plain text post, still without a link
+        url, data = f"{graph(cfg)}/{page_id}/feed", {"message": message, "access_token": token}
     if not jpeg:
         status, res = http(url, data)
     if status == 200 and isinstance(res, dict) and ("id" in res or "post_id" in res):
