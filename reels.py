@@ -130,8 +130,19 @@ def make_voice(text, path, lang):
 
 
 # ------------------------------------------------------------------ video
+def ensure_ffmpeg(log=print):
+    """GitHub's runner may not have ffmpeg: install it only when a reel is actually made (saves minutes)."""
+    import shutil
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        return
+    log("   Installing ffmpeg for this reel…")
+    subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg",
+                   shell=True, check=True, timeout=400, stdout=subprocess.DEVNULL)
+
+
 def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
     """beats: [(label, big, small, label_rgb), ...]. Writes an MP4 and returns its duration."""
+    ensure_ffmpeg(log)
     accent = poster._hex(cfg.get("accent", "#FFC400"))
     tmp = tempfile.mkdtemp(prefix="reel")
     bg_path = os.path.join(tmp, "bg.jpg")

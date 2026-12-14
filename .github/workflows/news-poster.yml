@@ -30,7 +30,7 @@ jobs:
       - name: Install poster + reel tools
         run: |
           pip install --quiet "pillow>=10.4" edge-tts
-          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          # ffmpeg is installed by the bot only when it makes a reel
 
       - name: Run poster
         env:
