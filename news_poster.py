@@ -161,6 +161,14 @@ def parse_feed(raw, source_name):
     return items
 
 
+def _has_word(text, w):
+    """Whole-word match for English keywords ('bbl' must not hit 'bubble'); plain match for Hindi."""
+    w = w.strip() if w.strip().isascii() else w
+    if w.isascii():
+        return re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", text) is not None
+    return w in text
+
+
 def pick_items(cfg, state, items):
     now = datetime.now(timezone.utc)
     max_age = cfg.get("max_age_hours", 6) * 3600
@@ -177,7 +185,7 @@ def pick_items(cfg, state, items):
         text = (it["title"] + " " + it["summary"]).lower()
         if inc and not any(w in text for w in inc):
             continue
-        if any(w in text for w in exc):
+        if any(_has_word(text, w) for w in exc):
             continue
         if cfg.get("skip_google_links") and "news.google." in it["link"]:
             continue  # their link preview on Facebook is blank

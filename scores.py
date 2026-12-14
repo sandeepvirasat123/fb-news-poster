@@ -79,14 +79,29 @@ def short_name(m, team):
     return ("".join(w[0] for w in words[:3]) if len(words) > 1 else team[:3]).upper()
 
 
+FULL_MEMBERS = ["india", "australia", "england", "pakistan", "south africa", "new zealand", "sri lanka",
+                "bangladesh", "afghanistan", "west indies", "zimbabwe", "ireland"]
+
+
+def _national(team):
+    """'India' / 'India Women' -> True; 'India A', 'India Under-19', 'Mumbai' -> False."""
+    t = team.lower().strip()
+    t = re.sub(r"\s+women$", "", t)
+    return t in FULL_MEMBERS
+
+
 def interesting(m, cfg):
-    teams = " | ".join(m.get("teams") or []).lower()
-    if any(k.lower() in teams for k in cfg.get("always_follow", [])):
-        return True  # e.g. every India match: seniors, U19, A, Women - all formats
-    text = " ".join([m.get("name") or ""] + list(m.get("teams") or [])).lower()
-    follow = [k.lower() for k in cfg.get("follow", [])]
-    skip = [k.lower() for k in cfg.get("skip", [])]
-    return any(k in text for k in follow) and not any(k in text for k in skip)
+    """Only main events: ICC events, full-member internationals (men + women), IPL and WPL."""
+    name = (m.get("name") or "").lower()
+    teams = list(m.get("teams") or [])
+    text = " ".join([name] + [t.lower() for t in teams])
+    if any(k.lower() in text for k in cfg.get("skip", [])):
+        return False
+    if any(k.lower() in text for k in cfg.get("leagues", [])):
+        return True
+    if len(teams) == 2 and all(_national(t) for t in teams):
+        return True
+    return any(k.lower() in name for k in cfg.get("icc_events", []))
 
 
 def priority(m, cfg):
