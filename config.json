@@ -148,5 +148,21 @@
     0,
     7
   ],
-  "pacing_buffer": 3
+  "pacing_buffer": 3,
+  "reels": {
+    "enabled": true,
+    "max_per_day": 3,
+    "min_gap_minutes": 150,
+    "hours_ist": [
+      9,
+      23
+    ],
+    "min_viral": 4,
+    "voiceover": true
+  },
+  "stories": {
+    "enabled": true,
+    "max_per_day": 6,
+    "min_viral": 2
+  }
 }

@@ -308,10 +308,11 @@ def graph(cfg):
     return f"https://graph.facebook.com/{cfg.get('graph_version', 'v26.0')}"
 
 
-def upload_photo(cfg, page_id, token, jpeg_bytes, caption):
+def upload_photo(cfg, page_id, token, jpeg_bytes, caption, published=True):
     boundary = "----fbposter" + hashlib.sha1(jpeg_bytes[:4096]).hexdigest()
     parts = []
-    for k, v in (("caption", caption), ("access_token", token)):
+    fields = [("caption", caption), ("access_token", token)] + ([] if published else [("published", "false")])
+    for k, v in fields:
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
     parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="source"; filename="poster.jpg"\r\n'
                  f'Content-Type: image/jpeg\r\n\r\n'.encode() + jpeg_bytes + b"\r\n")
@@ -524,6 +525,10 @@ def post_filler(cfg, page_id, token, state, dry, force=False):
     pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
     if st == 200 and pid:
         log(f"✅ Engagement post ({f['label']}): {f['en'][:70]}")
+        if f["label"] == "DID YOU KNOW?" and not _count_today(state, "reels") and _ist().hour >= 17:
+            import reels
+            fb, fv = reels.fact_beats(f)
+            maybe_reel(cfg, page_id, token, state, dry, fb, fv, None, caption, why="evening fact reel")
         state.setdefault("filler_used", []).append(f["id"])
         state["filler_used"] = state["filler_used"][-60:]
         state["log"].append({"t": now.isoformat(timespec="seconds"), "title": f["en"],
@@ -588,6 +593,92 @@ def auto_reply(cfg, page_id, token, state, dry):
     state["replied"] = list(replied)[-3000:]
 
 
+def _count_today(state, key):
+    today = _ist().strftime("%Y-%m-%d")
+    return [e for e in state.get(key, []) if _ist(datetime.fromisoformat(e["t"])).strftime("%Y-%m-%d") == today]
+
+
+def maybe_reel(cfg, page_id, token, state, dry, beats, voice, bg, description, why=""):
+    """Make + publish a Reel if today's Reel budget allows. Never breaks the normal post."""
+    rcfg = cfg.get("reels", {})
+    if not rcfg.get("enabled", True):
+        return False
+    now = datetime.now(timezone.utc)
+    h0, h1 = rcfg.get("hours_ist", [9, 23])
+    done = _count_today(state, "reels")
+    last = max((datetime.fromisoformat(e["t"]) for e in state.get("reels", [])), default=None)
+    if not (h0 <= _ist(now).hour < h1) or len(done) >= rcfg.get("max_per_day", 3) or \
+            (last and (now - last).total_seconds() < rcfg.get("min_gap_minutes", 150) * 60):
+        return False
+    try:
+        import reels
+        path = os.path.join(HERE, "posters", f"reel-{now:%Y%m%d-%H%M}.mp4")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        dur = reels.make_reel(beats, bg, voice if rcfg.get("voiceover", True) else "", cfg.get("poster", {}), path, log=log)
+        log(f"🎬 Reel made ({dur:.0f}s) — {why}")
+        if dry:
+            log(f"[DRY RUN] would publish reel:\n---\n{description}\n---")
+            return True
+        vid = reels.publish_reel(graph(cfg), cfg.get("graph_version", "v26.0"), page_id, token, path, description, log=log)
+        state.setdefault("reels", []).append({"t": now.isoformat(timespec="seconds"), "video_id": vid, "why": why})
+        state["reels"] = state["reels"][-60:]
+        log("✅ Reel published")
+        return True
+    except Exception as e:  # noqa: BLE001
+        log(f"   (reel skipped: {str(e)[:200]})")
+        return False
+
+
+def extras_for_news(cfg, page_id, token, state, dry, it, msg):
+    """Top stories also become a Reel and/or a Story (budgets in config)."""
+    import seo
+    story = it.get("_story")
+    if not story:
+        return
+    v = seo.viral_score(it["title"] + " " + it.get("summary", ""))
+    label = label_for([it["title"], it.get("summary", "")])[1]
+    import reels
+    beats, voice = reels.news_beats(story, label)
+    tags = msg.rsplit("\n\n", 1)[-1] if "#" in msg.rsplit("\n\n", 1)[-1] else ""
+    desc = f"{story.get('hook') or story['headline']}\n\n{story['summary']}\n\n{tags}".strip()
+    if v >= cfg.get("reels", {}).get("min_viral", 4):
+        maybe_reel(cfg, page_id, token, state, dry, beats, voice, it.get("_bg"), desc, why=f"top story (score {v})")
+    if v >= cfg.get("stories", {}).get("min_viral", 2):
+        maybe_story(cfg, page_id, token, state, dry, beats[0], it.get("_bg"), why="top story")
+
+
+def maybe_story(cfg, page_id, token, state, dry, beat, bg, why=""):
+    scfg = cfg.get("stories", {})
+    if not scfg.get("enabled", True) or len(_count_today(state, "stories")) >= scfg.get("max_per_day", 6):
+        return False
+    try:
+        import reels
+        jpeg = reels.story_image(beat, bg, cfg.get("poster", {}))
+        if dry:
+            log(f"[DRY RUN] would publish story: {beat[1][:60]}")
+            return True
+        sid = reels.publish_photo_story(graph(cfg), page_id, token, jpeg,
+                                        lambda j, published: upload_photo(cfg, page_id, token, j, "", published))
+        state.setdefault("stories", []).append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "id": sid})
+        state["stories"] = state["stories"][-60:]
+        log(f"✅ Story published ({why})")
+        return True
+    except Exception as e:  # noqa: BLE001
+        log(f"   (story skipped: {str(e)[:200]})")
+        return False
+
+
+def score_extras(cfg, page_id, token, state, dry, m, event, cap, card=None):
+    import reels
+    import scores
+    plain, _ = reels.score_beats(m, event)
+    beats, voice = reels.score_beats(m, event, card)
+    maybe_story(cfg, page_id, token, state, dry, (plain[0][0], " | ".join(b[1] for b in plain[1:3]),
+                                                  scores.display_status(m, event), plain[0][3]), None, why=event)
+    if event in ("RESULT", "INNINGS BREAK") and scores.priority(m, cfg.get("scores", {})):
+        maybe_reel(cfg, page_id, token, state, dry, beats, voice, None, cap, why=f"{event} {m.get('name', '')[:40]}")
+
+
 def post_score(cfg, page_id, token, state, dry):
     """Live score / result scorecard. Returns True if something was posted."""
     scfg = cfg.get("scores", {})
@@ -622,6 +713,7 @@ def post_score(cfg, page_id, token, state, dry):
         with open(os.path.join(HERE, "posters", f"score-{m['id'][:8]}-{event.replace(' ', '_')}.jpg"), "wb") as f:
             f.write(jpeg)
         log(f"[DRY RUN] would post scorecard ({event}):\n---\n{cap}\n---")
+        score_extras(cfg, page_id, token, state, dry, m, event, cap, jpeg)
         return True
     st, res = upload_photo(cfg, page_id, token, jpeg, cap)
     pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
@@ -630,6 +722,7 @@ def post_score(cfg, page_id, token, state, dry):
         state["log"].append({"t": now.isoformat(timespec="seconds"), "title": f"{event}: {m.get('name', '')}",
                              "post_id": pid, "score": True})
         log(f"✅ Scorecard posted ({event}): {m.get('name', '')}")
+        score_extras(cfg, page_id, token, state, dry, m, event, cap, jpeg)
         return True
     log(f"❌ Scorecard post failed: {res}")
     return False
@@ -660,6 +753,32 @@ def score_test(cfg, page_id, token):
         return 0
     log(f"❌ Test scorecard failed: {res}")
     return 1
+
+
+def reel_test(cfg, page_id, token, dry):
+    """Make (and unless dry, publish) one 'Did you know?' Reel + Story to test the setup."""
+    import engagement
+    import reels
+    state = load_json(STATE_PATH, {"keys": [], "log": []})
+    f = engagement.pick_filler({"filler_used": ["q"]})  # a fact
+    beats, voice = reels.fact_beats(f)
+    path = os.path.join(HERE, "posters", "reel-test.mp4")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    dur = reels.make_reel(beats, None, voice, cfg.get("poster", {}), path, log=log)
+    log(f"🎬 Test reel made: {dur:.1f}s, {os.path.getsize(path) // 1024} KB")
+    if dry:
+        return 0
+    desc = engagement.filler_caption(f, cfg)
+    try:
+        vid = reels.publish_reel(graph(cfg), cfg.get("graph_version", "v26.0"), page_id, token, path, desc, log=log)
+        state.setdefault("reels", []).append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                              "video_id": vid, "why": "test"})
+        log("✅ Test reel published")
+    except Exception as e:  # noqa: BLE001
+        log(f"❌ Reel: {e}")
+    maybe_story(cfg, page_id, token, state, False, beats[0], None, why="test")
+    save_json(STATE_PATH, state)
+    return 0
 
 
 def run(cfg, page_id, token, dry):
@@ -750,7 +869,8 @@ def run(cfg, page_id, token, dry):
                 body, tags = msg.rsplit("\n\n", 1) if "\n\n" in msg else (msg, "")
                 msg = f"{body}\n📷 {it['_photo_credit_full']}\n\n{tags}".strip()
         if dry:
-            log(f"[DRY RUN] would post{' (with poster)' if jpeg else ''}:\n---\n{msg}\n🔗 {it['link']}\n---")
+            log(f"[DRY RUN] would post{' (with poster)' if jpeg else ''}:\n---\n{msg}\n---")
+            extras_for_news(cfg, page_id, token, state, dry, it, msg)
             continue
         try:
             pid = post_to_facebook(cfg, page_id, token, it, msg, jpeg)
@@ -758,6 +878,7 @@ def run(cfg, page_id, token, dry):
             state["keys"].append(it["key"])
             state["log"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                  "title": it["title"], "post_id": pid})
+            extras_for_news(cfg, page_id, token, state, dry, it, msg)
         except RuntimeError as e:
             failures += 1
             log(f"❌ {e}")
@@ -784,6 +905,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="show posts without posting")
     ap.add_argument("--get-token", action="store_true", help="get a permanent Page token")
     ap.add_argument("--score-test", action="store_true", help="post one real scorecard now")
+    ap.add_argument("--reel-test", action="store_true", help="make + publish one test Reel and Story")
     a = ap.parse_args()
     cfg = load_json(CONFIG_PATH, None)
     if not cfg:
@@ -795,6 +917,8 @@ def main():
         sys.exit(0 if check(cfg, page_id, token) else 1)
     if a.score_test:
         sys.exit(score_test(cfg, page_id, token))
+    if a.reel_test:
+        sys.exit(reel_test(cfg, page_id, token, a.dry_run))
     if not a.dry_run and (not page_id or not token):
         sys.exit("FB_PAGE_ID / FB_PAGE_TOKEN not set. Use --dry-run to test without them.")
     sys.exit(run(cfg, page_id, token, a.dry_run))
