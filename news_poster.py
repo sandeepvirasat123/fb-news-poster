@@ -914,6 +914,7 @@ def main():
     ap.add_argument("--get-token", action="store_true", help="get a permanent Page token")
     ap.add_argument("--score-test", action="store_true", help="post one real scorecard now")
     ap.add_argument("--reel-test", action="store_true", help="make + publish one test Reel and Story")
+    ap.add_argument("--analytics", action="store_true", help="read post performance, save analytics.json")
     a = ap.parse_args()
     cfg = load_json(CONFIG_PATH, None)
     if not cfg:
@@ -927,6 +928,13 @@ def main():
         sys.exit(score_test(cfg, page_id, token))
     if a.reel_test:
         sys.exit(reel_test(cfg, page_id, token, a.dry_run))
+    if a.analytics:
+        import analytics
+        page, rows = analytics.collect(graph(cfg), page_id, token, load_json(STATE_PATH, {}), log=log)
+        rep = analytics.summarise(page, rows)
+        save_json(os.path.join(HERE, "analytics.json"), rep)
+        log(json.dumps({k: v for k, v in rep.items() if k not in ("rows",)}, ensure_ascii=False, indent=1))
+        sys.exit(0)
     if not a.dry_run and (not page_id or not token):
         sys.exit("FB_PAGE_ID / FB_PAGE_TOKEN not set. Use --dry-run to test without them.")
     sys.exit(run(cfg, page_id, token, a.dry_run))
