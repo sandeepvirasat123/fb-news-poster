@@ -173,7 +173,8 @@
     "8ef0406004231793",
     "6db0c7dce99a6882",
     "fc0ba19123503035",
-    "37cb6bf5a6138a3c"
+    "37cb6bf5a6138a3c",
+    "7d3655e9dcb15123"
   ],
   "log": [
     {
@@ -1465,6 +1466,12 @@
       "title": "India look to restore normalcy as Sri Lanka eye milestone win",
       "post_id": "255297287672610_122265661568254288",
       "hook": "India face Sri Lanka challenge"
+    },
+    {
+      "t": "2026-12-15T11:01:17+00:00",
+      "title": "Bracewell signs PSL deal despite being in IPL auction; Brook declines Sultans offer",
+      "post_id": "255297287672610_122265670088254288",
+      "hook": "Bracewell joins PSL team"
     }
   ],
   "replied": [],
