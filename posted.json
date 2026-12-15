@@ -1412,6 +1412,12 @@
       "title": "Sunil Gavaskar Wants BCCI To Stop 10% Payments To Overseas Boards Amid IPL Pull-Out Row",
       "post_id": "255297287672610_122265622796254288",
       "hook": "Sunil Gavaskar demands BCCI action"
+    },
+    {
+      "t": "2026-12-15T02:30:45+00:00",
+      "title": "Who is the best fielder you have ever watched?",
+      "post_id": "255297287672610_122265624494254288",
+      "filler": true
     }
   ],
   "replied": [],
@@ -1449,7 +1455,8 @@
     "q18",
     "f21",
     "q24",
-    "f11"
+    "f11",
+    "q13"
   ],
   "scores": {
     "032c2fd6-3526-4ada-add3-ec06d1f76427": {
