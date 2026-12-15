@@ -1472,6 +1472,12 @@
       "title": "Bracewell signs PSL deal despite being in IPL auction; Brook declines Sultans offer",
       "post_id": "255297287672610_122265670088254288",
       "hook": "Bracewell joins PSL team"
+    },
+    {
+      "t": "2026-12-15T12:30:43+00:00",
+      "title": "India won the first ever T20 World Cup in 2007, beating Pakistan in the final",
+      "post_id": "255297287672610_122265678272254288",
+      "filler": true
     }
   ],
   "replied": [],
@@ -1512,7 +1518,8 @@
     "f11",
     "q13",
     "f08",
-    "q17"
+    "q17",
+    "f22"
   ],
   "scores": {
     "032c2fd6-3526-4ada-add3-ec06d1f76427": {
