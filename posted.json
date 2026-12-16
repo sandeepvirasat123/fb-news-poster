@@ -1621,6 +1621,12 @@
       "title": "LIVE: India vs Sri Lanka, Sri Lanka tour of India, 2026",
       "post_id": "255297287672610_122265818798254288",
       "score": true
+    },
+    {
+      "t": "2026-12-16T15:30:57+00:00",
+      "title": "RESULT: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "post_id": "255297287672610_122265822212254288",
+      "score": true
     }
   ],
   "replied": [],
@@ -1789,7 +1795,8 @@
     "2a855e06-1797-4c04-a14b-547b29b7f96d": {
       "break": true,
       "live_n": 1,
-      "live_t": "2026-12-16T13:40:31+00:00"
+      "live_t": "2026-12-16T13:40:31+00:00",
+      "result": true
     }
   },
   "reels": [
@@ -1915,8 +1922,8 @@
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-16T15:00:59+00:00",
-    "live": 2,
+    "fetched": "2026-12-16T15:30:57+00:00",
+    "live": 1,
     "starts": [
       "2026-12-17T00:30:00+00:00",
       "2026-12-17T08:00:00+00:00",
