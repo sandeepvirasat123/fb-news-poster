@@ -48,6 +48,7 @@ jobs:
           elif [ "$MODE" = "reel-dry" ]; then python news_poster.py --reel-test --dry-run
           elif [ "$MODE" = "reel-test" ]; then python news_poster.py --reel-test
           elif [ "$MODE" = "analytics" ]; then python news_poster.py --analytics
+          elif [ "$MODE" = "scores-debug" ]; then SCORES_DEBUG=1 python -c "import scores; scores.fetch_matches()"
           else python news_poster.py; fi
 
       - name: Keep copies of the posters (7 days)

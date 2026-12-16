@@ -45,6 +45,10 @@ def fetch_all_live(key, log=print):
     if data.get("status") != "success":
         raise RuntimeError(f"cricScore: {data.get('status')} {data.get('reason', '')}")
     rows = data.get("data") or []
+    if os.environ.get("SCORES_DEBUG"):
+        for x in rows:
+            if "India" in (x.get("t1") or "") + (x.get("t2") or "") or "Pakistan Women" in (x.get("t1") or ""):
+                log("RAW " + json.dumps(x, ensure_ascii=False))
     matches = []
     for x in rows:
         t1, s1 = _parse_team(x.get("t1"))
