@@ -20,10 +20,59 @@ API = "https://api.cricapi.com/v1/currentMatches"
 UA = "CricketFeverZoneBot/1.0"
 
 
+def _parse_team(t):
+    """'India [IND]' -> ('India', 'IND')"""
+    m = re.match(r"\s*(.*?)\s*\[(\w+)\]\s*$", t or "")
+    return (m.group(1), m.group(2)) if m else ((t or "").strip(), "")
+
+
+def _parse_innings(team, txt):
+    """'245/6 (50)' or '210 & 180/3 (55.2)' -> score entries."""
+    out = []
+    for i, part in enumerate([p for p in (txt or "").split("&") if p.strip()]):
+        m = re.search(r"(\d+)(?:/(\d+))?(?:\s*\(([\d.]+)(?:/\d+)?\))?", part)
+        if m:
+            out.append({"r": int(m.group(1)), "w": int(m.group(2)) if m.group(2) else 10,
+                        "o": float(m.group(3)) if m.group(3) else None, "inning": f"{team} Inning {i + 1}"})
+    return out
+
+
+def fetch_all_live(key, log=print):
+    """cricScore: ALL current matches in ONE request (currentMatches pages 25 at a time)."""
+    url = "https://api.cricapi.com/v1/cricScore?" + urllib.parse.urlencode({"apikey": key})
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30) as r:
+        data = json.loads(r.read())
+    if data.get("status") != "success":
+        raise RuntimeError(f"cricScore: {data.get('status')} {data.get('reason', '')}")
+    rows = data.get("data") or []
+    matches = []
+    for x in rows:
+        t1, s1 = _parse_team(x.get("t1"))
+        t2, s2 = _parse_team(x.get("t2"))
+        ms = (x.get("ms") or "").lower()
+        score = _parse_innings(t1, x.get("t1s")) + _parse_innings(t2, x.get("t2s"))
+        matches.append({
+            "id": x.get("id"), "name": f"{t1} vs {t2}, {x.get('series') or ''}".strip(", "),
+            "matchType": (x.get("matchType") or "").lower(), "status": x.get("status") or "",
+            "dateTimeGMT": x.get("dateTimeGMT"), "teams": [t1, t2],
+            "teamInfo": [{"name": t1, "shortname": s1}, {"name": t2, "shortname": s2}],
+            "score": score, "matchStarted": ms in ("live", "result"), "matchEnded": ms == "result",
+            "venue": "",
+        })
+    info = data.get("info") or {}
+    log(f"Live scores: {len(matches)} matches, all in one request "
+        f"(API hits today {info.get('hitsToday')}/{info.get('hitsLimit')})")
+    return matches
+
+
 def fetch_matches(log=print):
     key = os.environ.get("CRICKETDATA_API_KEY", "").strip()
     if not key:
         return None
+    try:
+        return fetch_all_live(key, log=log)
+    except Exception as e:  # noqa: BLE001
+        log(f"   (cricScore failed: {e}; using currentMatches)")
     url = API + "?" + urllib.parse.urlencode({"apikey": key, "offset": 0})
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:

@@ -905,6 +905,14 @@ def run(cfg, page_id, token, dry):
         day_start, day_end = q1, 23
         frac = min(1.0, max(0.0, (now_ist.hour + now_ist.minute / 60 - day_start) / (day_end - day_start)))
         allowed_now = min(cap, int(cap * frac) + cfg.get("pacing_buffer", 3))
+        # big stories (star players / India / records) skip the pacing queue, up to a hard daily limit
+        import seo
+        fresh = pick_items(dict(cfg, max_posts_per_run=3), state, items)
+        hot = any(seo.viral_score(x["title"] + " " + x.get("summary", "")) >= cfg.get("breaking_viral_score", 6)
+                  for x in fresh)
+        if hot and done_today < cfg.get("hard_max_posts_per_day", 20):
+            log("Big story fresh — posting now, outside the normal pacing.")
+            allowed_now = done_today + 1
         if done_today >= allowed_now:
             log(f"Pacing: {done_today} posts so far today, {allowed_now} allowed by now (of {cap}) — saving room for later.")
             auto_reply(cfg, page_id, token, state, dry)

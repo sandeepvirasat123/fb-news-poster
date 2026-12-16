@@ -12,11 +12,23 @@
     {
       "name": "Amar Ujala",
       "url": "https://www.amarujala.com/rss/cricket.xml"
+    },
+    {
+      "name": "Google News Cricket",
+      "url": "https://news.google.com/rss/search?q=cricket+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "name": "Google News Team India",
+      "url": "https://news.google.com/rss/search?q=%22Team+India%22+OR+%22Rohit+Sharma%22+OR+%22Virat+Kohli%22+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "name": "Google News क्रिकेट",
+      "url": "https://news.google.com/rss/search?q=%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%87%E0%A4%9F+when:1d&hl=hi&gl=IN&ceid=IN:hi"
     }
   ],
   "max_posts_per_run": 1,
   "seconds_between_posts": 20,
-  "max_age_hours": 2,
+  "max_age_hours": 3,
   "include_keywords": [],
   "exclude_keywords": [
     "sponsored",
@@ -60,7 +72,7 @@
     "#Cricket",
     "#CricketNews"
   ],
-  "prefer_direct_sources": true,
+  "prefer_direct_sources": false,
   "poster": {
     "accent": "#FFC400",
     "image_source": "wiki_then_ai",
@@ -77,9 +89,9 @@
     ]
   },
   "link_placement": "comment",
-  "skip_google_links": true,
+  "skip_google_links": false,
   "fetch_article_description": true,
-  "max_posts_per_day": 12,
+  "max_posts_per_day": 14,
   "engagement": {
     "enabled": true,
     "after_minutes_without_post": 90,
@@ -123,8 +135,8 @@
       "Women's Premier League",
       "WPL"
     ],
-    "live_every_minutes": 90,
-    "max_live_per_match": 3,
+    "live_every_minutes": 60,
+    "max_live_per_match": 6,
     "max_per_day": 8,
     "leagues": [
       "Indian Premier League",
@@ -145,7 +157,7 @@
     0,
     7
   ],
-  "pacing_buffer": 3,
+  "pacing_buffer": 4,
   "reels": {
     "enabled": true,
     "max_per_day": 4,
@@ -163,5 +175,7 @@
     "enabled": true,
     "max_per_day": 6,
     "min_viral": 2
-  }
+  },
+  "hard_max_posts_per_day": 20,
+  "breaking_viral_score": 4
 }
