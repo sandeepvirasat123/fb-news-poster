@@ -1001,6 +1001,7 @@ def main():
     ap.add_argument("--score-test", action="store_true", help="post one real scorecard now")
     ap.add_argument("--reel-test", action="store_true", help="make + publish one test Reel and Story")
     ap.add_argument("--analytics", action="store_true", help="read post performance, save analytics.json")
+    ap.add_argument("--delete", default="", help="comma-separated post/video ids to delete from the Page")
     a = ap.parse_args()
     cfg = load_json(CONFIG_PATH, None)
     if not cfg:
@@ -1014,6 +1015,17 @@ def main():
         sys.exit(score_test(cfg, page_id, token))
     if a.reel_test:
         sys.exit(reel_test(cfg, page_id, token, a.dry_run))
+    if a.delete:
+        bad = 0
+        for pid in [x.strip() for x in a.delete.split(",") if x.strip()]:
+            req = urllib.request.Request(f"{graph(cfg)}/{pid}?access_token={urllib.parse.quote(token)}", method="DELETE")
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    log(f"🗑️  Deleted {pid}: {r.read().decode()[:60]}")
+            except urllib.error.HTTPError as e:
+                bad += 1
+                log(f"❌ Could not delete {pid}: {e.read().decode()[:200]}")
+        sys.exit(1 if bad else 0)
     if a.analytics:
         import analytics
         page, rows = analytics.collect(graph(cfg), page_id, token, load_json(STATE_PATH, {}), log=log)

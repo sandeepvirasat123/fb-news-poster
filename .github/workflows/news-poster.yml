@@ -8,6 +8,9 @@ on:
       mode:
         description: "post / check / dry-run / score-test"
         default: "post"
+      ids:
+        description: "only for mode=delete: post/video ids, comma-separated"
+        default: ""
 
 permissions:
   contents: write               # needed to save posted.json (so nothing is posted twice)
@@ -48,6 +51,7 @@ jobs:
           elif [ "$MODE" = "reel-dry" ]; then python news_poster.py --reel-test --dry-run
           elif [ "$MODE" = "reel-test" ]; then python news_poster.py --reel-test
           elif [ "$MODE" = "analytics" ]; then python news_poster.py --analytics
+          elif [ "$MODE" = "delete" ]; then python news_poster.py --delete "${{ github.event.inputs.ids }}"
           elif [ "$MODE" = "scores-debug" ]; then SCORES_DEBUG=1 python -c "import scores; scores.fetch_matches()"
           else python news_poster.py; fi
 
