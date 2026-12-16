@@ -394,7 +394,8 @@ def check(cfg, page_id, token):
             ok = False
         elif res.get("id") != str(page_id):
             log(f"  ❌ This token belongs to '{res.get('name')}' (id {res.get('id')}), not Page {page_id}.")
-            log("     You probably used a USER token. Run --get-token to get the PAGE token.")
+            log("     Put the token listed under THIS Page in me/accounts into FB_PAGE_TOKEN "
+                "(each Page has its own token; a user token also shows up here).")
             ok = False
         else:
             log(f"  ✅ Token works for Page: {res.get('name')} ({page_id})")
