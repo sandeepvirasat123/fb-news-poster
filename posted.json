@@ -1627,6 +1627,12 @@
       "title": "RESULT: India Women vs South Africa Women, India Women tour of South Africa, 2026",
       "post_id": "255297287672610_122265822212254288",
       "score": true
+    },
+    {
+      "t": "2026-12-16T18:30:53+00:00",
+      "title": "RESULT: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "post_id": "255297287672610_122265838016254288",
+      "score": true
     }
   ],
   "replied": [],
@@ -1790,7 +1796,8 @@
     "09dba477-11e4-436f-888a-f50d835de2be": {
       "break": true,
       "live_n": 2,
-      "live_t": "2026-12-16T15:00:59+00:00"
+      "live_t": "2026-12-16T15:00:59+00:00",
+      "result": true
     },
     "2a855e06-1797-4c04-a14b-547b29b7f96d": {
       "break": true,
@@ -1918,11 +1925,15 @@
     {
       "t": "2026-12-16T08:17:42+00:00",
       "id": "1148457954648016"
+    },
+    {
+      "t": "2026-12-16T18:31:09+00:00",
+      "id": "2972752796444713"
     }
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-16T17:01:05+00:00",
+    "fetched": "2026-12-16T18:30:53+00:00",
     "live": 0,
     "starts": [
       "2026-12-17T00:30:00+00:00",
