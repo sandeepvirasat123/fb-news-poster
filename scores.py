@@ -32,7 +32,8 @@ def fetch_matches(log=print):
         raise RuntimeError(f"CricketData: {data.get('status')} {data.get('reason', '')}")
     info = data.get("info") or {}
     if info:
-        log(f"Live scores: {len(data.get('data') or [])} matches (API hits today {info.get('hitsToday')}/{info.get('hitsLimit')})")
+        log(f"Live scores: {len(data.get('data') or [])} matches of {info.get('totalRows')} "
+            f"(API hits today {info.get('hitsToday')}/{info.get('hitsLimit')})")
     return data.get("data") or []
 
 

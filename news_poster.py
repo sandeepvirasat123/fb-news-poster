@@ -443,7 +443,7 @@ def check(cfg, page_id, token):
             import scores
             ms = scores.fetch_matches(log=log)
             scfg = cfg.get("scores", {})
-            for mm in (ms or [])[:15]:
+            for mm in (ms or []):
                 tag = "followed" if scores.interesting(mm, scfg) else "ignored"
                 log(f"  • [{tag}] {mm.get('name', '')[:60]} | {mm.get('status', '')[:50]}")
             ev = scores.find_event(ms or [], {}, scfg)
