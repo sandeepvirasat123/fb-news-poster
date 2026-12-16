@@ -881,10 +881,8 @@ def run(cfg, page_id, token, dry):
             log(f"   (weekly analytics failed: {e})")
     # live scores first: most time-sensitive, own daily limit, allowed at any hour
     if post_score(cfg, page_id, token, state, dry):
-        auto_reply(cfg, page_id, token, state, dry)
         if not dry:
-            save_json(STATE_PATH, state)
-        return 0
+            save_json(STATE_PATH, state)  # scorecard saved; news still gets its turn in this run
     if roundup_reel(cfg, page_id, token, state, dry):  # own budget, not limited by the post cap
         if not dry:
             save_json(STATE_PATH, state)
