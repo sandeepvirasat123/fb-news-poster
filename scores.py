@@ -276,8 +276,10 @@ def mark_posted(m, event, state, now=None):
         s["result"] = True
     elif event == "INNINGS BREAK":
         s["break"] = True
+        s["live_t"] = now.isoformat(timespec="seconds")  # next LIVE card an hour later, not right away
     elif event == "STUMPS":
         s["stumps"] = (now + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+        s["live_t"] = now.isoformat(timespec="seconds")
     elif event == "LIVE":
         s["live_n"] = s.get("live_n", 0) + 1
         s["live_t"] = now.isoformat(timespec="seconds")

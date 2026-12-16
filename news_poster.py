@@ -908,6 +908,7 @@ def run(cfg, page_id, token, dry):
         fresh = pick_items(dict(cfg, max_posts_per_run=3), state, items)
         hot = any(seo.viral_score(x["title"] + " " + x.get("summary", "")) >= cfg.get("breaking_viral_score", 6)
                   for x in fresh)
+        state["_hot"] = bool(hot)
         if hot and done_today < cfg.get("hard_max_posts_per_day", 20):
             log("Big story fresh — posting now, outside the normal pacing.")
             allowed_now = done_today + 1
@@ -924,7 +925,8 @@ def run(cfg, page_id, token, dry):
         if e.get("filler"):
             break
         news_since += 1
-    if every and news_since >= every and post_filler(cfg, page_id, token, state, dry, force=True):
+    if every and news_since >= every and not state.pop("_hot", False) and \
+            post_filler(cfg, page_id, token, state, dry, force=True):
         auto_reply(cfg, page_id, token, state, dry)
         if not dry:
             save_json(STATE_PATH, state)
@@ -932,6 +934,7 @@ def run(cfg, page_id, token, dry):
     want = cfg.get("max_posts_per_run", 1)
     if cap:
         want = min(want, cap - done_today)
+    state.pop("_hot", None)
     picks = pick_items(dict(cfg, max_posts_per_run=want + 4), state, items)
     if not picks:
         log("Nothing new to post.")
