@@ -163,3 +163,7 @@ Which matches: `config.json → scores.follow` (teams/leagues), `skip`, and `liv
   (Facebook demotes that). Add players/topics to the STARS / TOPICS lists.
 - The AI writes a factual hook as the first line (the part people see before "See more").
 - Stories about star players / India / big events are posted first (`viral_first` in config.json).
+
+
+## Faster posting: smart trigger
+See `smart-trigger/README.md` — a free Cloudflare Worker starts the bot within ~3-6 min of new news, every 10 min during live matches, hourly otherwise. Repo stays private.
