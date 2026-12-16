@@ -181,7 +181,8 @@
     "e3e8eef1c399a315",
     "9762b40ca0cb03ad",
     "45d62960dd6cedc9",
-    "92011933eb462bb0"
+    "92011933eb462bb0",
+    "648cf9d8fca5ad52"
   ],
   "log": [
     {
@@ -1545,6 +1546,12 @@
       "title": "Pick one: a Test hundred or a T20 World Cup winning knock?",
       "post_id": "255297287672610_122265787562254288",
       "filler": true
+    },
+    {
+      "t": "2026-12-16T11:01:07+00:00",
+      "title": "Ben Stokes To Captain KKR In IPL 2027? CEO Venky Mysore Breaks Silence After Rs 14 Crore Auction Buy",
+      "post_id": "255297287672610_122265793724254288",
+      "hook": "Kolkata Knight Riders land Ben Stokes at IPL auction for Rs 14 crore, sparking team talk"
     }
   ],
   "replied": [],
@@ -1723,6 +1730,11 @@
     {
       "t": "2026-12-16T08:14:08+00:00",
       "video_id": "2203206237042511",
+      "why": "top story (score 8)"
+    },
+    {
+      "t": "2026-12-16T11:01:07+00:00",
+      "video_id": "1020989880558785",
       "why": "top story (score 8)"
     }
   ],
