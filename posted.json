@@ -180,7 +180,8 @@
     "74c4cd4b28ead901",
     "e3e8eef1c399a315",
     "9762b40ca0cb03ad",
-    "45d62960dd6cedc9"
+    "45d62960dd6cedc9",
+    "92011933eb462bb0"
   ],
   "log": [
     {
@@ -1532,6 +1533,12 @@
       "title": "PBKS Full Squad Live, IPL 2027 Auction: Complete List Of Players Bought By Punjab Kings",
       "post_id": "255297287672610_122265780296254288",
       "hook": "Punjab Kings strengthen squad"
+    },
+    {
+      "t": "2026-12-16T08:17:35+00:00",
+      "title": "MI Full Squad, IPL 2027 Auction: Complete List Of Players Bought By Mumbai Indians",
+      "post_id": "255297287672610_122265781046254288",
+      "hook": "Mumbai Indians strengthen squad"
     }
   ],
   "replied": [],
@@ -1780,6 +1787,10 @@
     {
       "t": "2026-12-16T08:15:34+00:00",
       "id": "4345048255629091"
+    },
+    {
+      "t": "2026-12-16T08:17:42+00:00",
+      "id": "1148457954648016"
     }
   ],
   "roundup_day": "2026-12-15"
