@@ -37,6 +37,23 @@ def _parse_innings(team, txt):
     return out
 
 
+def _guess_type(x, score):
+    """The API often leaves matchType empty: work it out from the series name and the overs."""
+    series = (x.get("series") or "").lower()
+    if "test" in series:
+        return "test"
+    if any("&" in (x.get(k) or "") for k in ("t1s", "t2s")):
+        return "test"
+    overs = [s.get("o") or 0 for s in score]
+    if overs and max(overs) > 50:
+        return "test"
+    if overs and max(overs) > 20:
+        return "odi"
+    if overs:
+        return "t20"
+    return ""
+
+
 def fetch_all_live(key, log=print):
     """cricScore: ALL current matches in ONE request (currentMatches pages 25 at a time)."""
     url = "https://api.cricapi.com/v1/cricScore?" + urllib.parse.urlencode({"apikey": key})
@@ -55,9 +72,10 @@ def fetch_all_live(key, log=print):
         t2, s2 = _parse_team(x.get("t2"))
         ms = (x.get("ms") or "").lower()
         score = _parse_innings(t1, x.get("t1s")) + _parse_innings(t2, x.get("t2s"))
+        mtype = (x.get("matchType") or "").lower() or _guess_type(x, score)
         matches.append({
             "id": x.get("id"), "name": f"{t1} vs {t2}, {x.get('series') or ''}".strip(", "),
-            "matchType": (x.get("matchType") or "").lower(), "status": x.get("status") or "",
+            "matchType": mtype, "status": x.get("status") or "",
             "dateTimeGMT": x.get("dateTimeGMT"), "teams": [t1, t2],
             "teamInfo": [{"name": t1, "shortname": s1}, {"name": t2, "shortname": s2}],
             "score": score, "matchStarted": ms in ("live", "result"), "matchEnded": ms == "result",
@@ -169,7 +187,7 @@ def _too_old(m, mtype, now):
         start = datetime.fromisoformat((m.get("dateTimeGMT") or "").replace("Z", "")).replace(tzinfo=timezone.utc)
     except ValueError:
         return False
-    hours = {"t20": 8, "t10": 6, "odi": 14}.get(mtype, 24 * 6)
+    hours = {"t20": 8, "t10": 6, "odi": 14, "test": 24 * 6}.get(mtype, 14)
     return (now - start).total_seconds() > hours * 3600
 
 
