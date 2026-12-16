@@ -750,8 +750,12 @@ def post_score(cfg, page_id, token, state, dry):
     if not scfg.get("enabled", True) or not os.environ.get("CRICKETDATA_API_KEY"):
         return False
     import scores
+    if not scores.should_fetch(state, scfg):
+        log("Live scores: checked recently, nothing due — skipped this time (saves API requests)")
+        return False
     try:
         matches = scores.fetch_matches(log=log)
+        scores.remember_schedule(matches or [], state, scfg)
     except Exception as e:  # noqa: BLE001
         log(f"   (live scores unavailable: {e})")
         return False
@@ -778,7 +782,7 @@ def post_score(cfg, page_id, token, state, dry):
         with open(os.path.join(HERE, "posters", f"score-{m['id'][:8]}-{event.replace(' ', '_')}.jpg"), "wb") as f:
             f.write(jpeg)
         log(f"[DRY RUN] would post scorecard ({event}):\n---\n{cap}\n---")
-        score_extras(cfg, page_id, token, state, dry, m, event, cap, jpeg)
+        PENDING.append(lambda: score_extras(cfg, page_id, token, state, dry, m, event, cap, jpeg))
         return True
     st, res = upload_photo(cfg, page_id, token, jpeg, cap)
     pid = isinstance(res, dict) and (res.get("post_id") or res.get("id"))
@@ -787,7 +791,7 @@ def post_score(cfg, page_id, token, state, dry):
         state["log"].append({"t": now.isoformat(timespec="seconds"), "title": f"{event}: {m.get('name', '')}",
                              "post_id": pid, "score": True})
         log(f"✅ Scorecard posted ({event}): {m.get('name', '')}")
-        score_extras(cfg, page_id, token, state, dry, m, event, cap, jpeg)
+        PENDING.append(lambda: score_extras(cfg, page_id, token, state, dry, m, event, cap, jpeg))
         return True
     log(f"❌ Scorecard post failed: {res}")
     return False
@@ -846,8 +850,28 @@ def reel_test(cfg, page_id, token, dry):
     return 0
 
 
+PENDING = []      # Reels/Stories queued during a run; made after all posts are out
+_RUN_STATE = {}
+
+
 def run(cfg, page_id, token, dry):
+    code = _run(cfg, page_id, token, dry)
+    state = _RUN_STATE.get("state")
+    if PENDING and state is not None:
+        for job in PENDING:
+            try:
+                job()
+            except Exception as e:  # noqa: BLE001
+                log(f"   (extra skipped: {e})")
+        PENDING.clear()
+        if not dry:
+            save_json(STATE_PATH, state)
+    return code
+
+
+def _run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
+    _RUN_STATE["state"] = state
     items = []
     for n, f in enumerate(cfg["feeds"]):
         if n:
@@ -944,7 +968,7 @@ def run(cfg, page_id, token, dry):
         if not dry:
             save_json(STATE_PATH, state)
         return 0
-    failures, posted = 0, 0
+    failures, posted, later = 0, 0, []
     for i, it in enumerate(picks):
         if posted >= want:
             break
@@ -963,7 +987,7 @@ def run(cfg, page_id, token, dry):
                 msg = f"{body}\n📷 {it['_photo_credit_full']}\n\n{tags}".strip()
         if dry:
             log(f"[DRY RUN] would post{' (with poster)' if jpeg else ''}:\n---\n{msg}\n---")
-            extras_for_news(cfg, page_id, token, state, dry, it, msg)
+            later.append((it, msg))
             continue
         try:
             pid = post_to_facebook(cfg, page_id, token, it, msg, jpeg)
@@ -972,7 +996,7 @@ def run(cfg, page_id, token, dry):
             state["log"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                  "title": it["title"], "post_id": pid,
                                  "hook": (it.get("_story") or {}).get("hook") or (it.get("_story") or {}).get("headline", "")})
-            extras_for_news(cfg, page_id, token, state, dry, it, msg)
+            later.append((it, msg))  # Reel/Story made after every post of this run is out
         except RuntimeError as e:
             failures += 1
             log(f"❌ {e}")
@@ -981,7 +1005,9 @@ def run(cfg, page_id, token, dry):
                 log("Token/permission problem — stopping. Run --check.")
                 break
         if posted < want:
-            time.sleep(cfg.get("seconds_between_posts", 20))
+            time.sleep(cfg.get("seconds_between_posts", 5))
+    for it, msg in later:  # lowest priority: videos and stories never delay a post
+        extras_for_news(cfg, page_id, token, state, dry, it, msg)
     if not posted:
         log("No story could be written safely — trying a fan post instead.")
         post_filler(cfg, page_id, token, state, dry)

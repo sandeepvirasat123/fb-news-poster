@@ -347,3 +347,42 @@ def score_hashtags(m):
     if "#LiveScore" not in tags and len(tags) < 5:
         tags.append("#LiveScore")
     return tags
+
+
+def remember_schedule(matches, state, cfg):
+    """Keep what we need to decide when to call the API next (followed matches live or starting soon)."""
+    now = datetime.now(timezone.utc)
+    live, starts = [], []
+    for m in matches:
+        if not interesting(m, cfg):
+            continue
+        if m.get("matchStarted") and not m.get("matchEnded"):
+            live.append(m.get("id"))
+        elif not m.get("matchStarted"):
+            try:
+                t = datetime.fromisoformat((m.get("dateTimeGMT") or "").replace("Z", "")).replace(tzinfo=timezone.utc)
+                if t > now:
+                    starts.append(t.isoformat())
+            except ValueError:
+                pass
+    state["score_sched"] = {"fetched": now.isoformat(timespec="seconds"), "live": len(live),
+                            "starts": sorted(starts)[:20]}
+
+
+def should_fetch(state, cfg):
+    """Call the API only when it can matter: a followed match is live / starts within 5 h, or hourly."""
+    sc = state.get("score_sched")
+    if not sc:
+        return True
+    now = datetime.now(timezone.utc)
+    last = datetime.fromisoformat(sc["fetched"])
+    mins = (now - last).total_seconds() / 60
+    if mins >= cfg.get("idle_refresh_minutes", 60):
+        return True
+    if sc.get("live"):
+        return mins >= cfg.get("live_refresh_minutes", 9)
+    for t in sc.get("starts", []):
+        ahead = (datetime.fromisoformat(t) - now).total_seconds() / 3600
+        if -0.5 <= ahead <= 5:
+            return mins >= cfg.get("live_refresh_minutes", 9)
+    return False
