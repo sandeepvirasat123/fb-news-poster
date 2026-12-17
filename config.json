@@ -91,16 +91,16 @@
   "link_placement": "comment",
   "skip_google_links": false,
   "fetch_article_description": true,
-  "max_posts_per_day": 14,
+  "max_posts_per_day": 22,
   "engagement": {
     "enabled": true,
     "after_minutes_without_post": 90,
-    "max_per_day": 4,
+    "max_per_day": 2,
     "hours_ist": [
       8,
       22
     ],
-    "every_n_news": 2
+    "every_n_news": 5
   },
   "auto_reply": {
     "enabled": true,
@@ -157,13 +157,17 @@
       "World Test Championship"
     ],
     "idle_refresh_minutes": 60,
-    "live_refresh_minutes": 9
+    "live_refresh_minutes": 9,
+    "others_events": [
+      "RESULT",
+      "INNINGS BREAK"
+    ]
   },
   "quiet_hours_ist": [
     0,
     7
   ],
-  "pacing_buffer": 4,
+  "pacing_buffer": 3,
   "reels": {
     "enabled": true,
     "max_per_day": 4,
@@ -182,6 +186,12 @@
     "max_per_day": 6,
     "min_viral": 2
   },
-  "hard_max_posts_per_day": 20,
-  "breaking_viral_score": 4
+  "hard_max_posts_per_day": 28,
+  "breaking_viral_score": 4,
+  "max_posts_per_hour": 3,
+  "same_story_hours": 8,
+  "update_comments": {
+    "enabled": true,
+    "max_per_day": 20
+  }
 }

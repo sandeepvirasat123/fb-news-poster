@@ -360,6 +360,67 @@ def make_poster_for(cfg, it, save_name=None):
     return jpeg
 
 
+def page_comment(cfg, token, state, post_id, text, dry=False):
+    """The Page comments on one of its own posts (updates keep the old post alive in feeds)."""
+    ccfg = cfg.get("update_comments", {})
+    if not ccfg.get("enabled", True) or not post_id:
+        return False
+    today = _ist().strftime("%Y-%m-%d")
+    cnt = state.setdefault("comments_day", {})
+    if cnt.get("d") != today:
+        cnt.clear(); cnt.update({"d": today, "n": 0})
+    if cnt["n"] >= ccfg.get("max_per_day", 20):
+        return False
+    if dry:
+        log(f"[DRY RUN] would comment on {post_id}:\n{text}")
+        return True
+    st, res = http(f"{graph(cfg)}/{post_id}/comments", {"message": text, "access_token": token})
+    if st == 200:
+        cnt["n"] += 1
+        log(f"   💬 Update comment added on earlier post {post_id}")
+        return True
+    log(f"   (update comment failed: {res})")
+    return False
+
+
+_STOP = set("""the and for with from that this after before over into about their they have has will what when
+were been more than says said news live today latest watch video photos check here full list india indian cricket
+team match series test odi t20i t20 first second third final against vs report update after while amid""".split())
+
+
+def topic_words(title):
+    t = re.sub(r"\s+-\s+[^-]{2,60}$", "", title or "").lower()
+    return {w for w in re.findall(r"[a-z]{4,}|[\u0900-\u097f]{3,}", t) if w not in _STOP}
+
+
+def same_story(cfg, state, it):
+    """An earlier post (last N hours) about the same story, or None."""
+    import seo
+    hours = cfg.get("same_story_hours", 8)
+    now = datetime.now(timezone.utc)
+    words = topic_words(it["title"])
+    stars = set(seo._find(it["title"], seo.STARS))
+    hi = bool(re.search(r"[\u0900-\u097f]", it["title"]))
+    for e in reversed(state.get("log", [])):
+        try:
+            age = (now - datetime.fromisoformat(e["t"])).total_seconds() / 3600
+        except (KeyError, ValueError):
+            continue
+        if age > hours:
+            break
+        if e.get("score") or e.get("filler") or not e.get("post_id"):
+            continue
+        w2 = topic_words(e.get("title", ""))
+        shared = words & w2
+        if len(shared) >= 3 or (words and w2 and len(shared) / len(words | w2) >= 0.4):
+            return e
+        common = stars & set(seo._find(e.get("title", ""), seo.STARS))
+        hi2 = bool(re.search(r"[\u0900-\u097f]", e.get("title", "")))
+        if len(common) >= 2 and (shared or hi != hi2):
+            return e
+    return None
+
+
 def post_to_facebook(cfg, page_id, token, it, message, jpeg=None):
     if jpeg:
         # No links in the post itself: Facebook limits link posts and shows them to very few people.
@@ -696,6 +757,10 @@ def post_match_day(cfg, page_id, token, state, dry, matches):
     if not found:
         return False
     m, start = found
+    scfg = cfg.get("scores", {})
+    if not scores.priority(m, scfg) and "MATCH DAY" not in scfg.get("others_events", ["MATCH DAY"]):
+        state.setdefault("scores", {}).setdefault(m["id"], {})["preview"] = True
+        return False
     ist = start + timedelta(hours=5, minutes=30)
     card_m = dict(m, status=f"Starts {ist:%I:%M %p} IST • Who will win?", score=[])
     jpeg = poster.make_scorecard(card_m, "MATCH DAY", cfg.get("poster", {}))
@@ -791,6 +856,11 @@ def post_score(cfg, page_id, token, state, dry):
         state["log"].append({"t": now.isoformat(timespec="seconds"), "title": f"{event}: {m.get('name', '')}",
                              "post_id": pid, "score": True})
         log(f"✅ Scorecard posted ({event}): {m.get('name', '')}")
+        for e in reversed(state["log"][:-1]):
+            if e.get("score") and e.get("post_id") and e.get("title", "").split(": ", 1)[-1] == m.get("name", ""):
+                lines = [x for x in cap.split("\n") if x.strip() and not x.strip().startswith("#")][:4]
+                page_comment(cfg, token, state, e["post_id"], "🔄 " + event + " UPDATE\n" + "\n".join(lines))
+                break
         PENDING.append(lambda: score_extras(cfg, page_id, token, state, dry, m, event, cap, jpeg))
         return True
     log(f"❌ Scorecard post failed: {res}")
@@ -957,7 +1027,18 @@ def _run(cfg, page_id, token, dry):
         return 0
     want = cfg.get("max_posts_per_run", 1)
     if cap:
-        want = min(want, cap - done_today)
+        limit = cfg.get("hard_max_posts_per_day", cap) if hot else cap
+        want = min(want, limit - done_today)
+    hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
+    last_hour = sum(1 for e in state.get("log", []) if not e.get("score")
+                    and datetime.fromisoformat(e["t"]) > hour_ago)
+    want = min(want, cfg.get("max_posts_per_hour", 3) - last_hour)
+    if want <= 0:
+        log(f"Spacing: {last_hour} posts in the last hour / {done_today} today — next run.")
+        auto_reply(cfg, page_id, token, state, dry)
+        if not dry:
+            save_json(STATE_PATH, state)
+        return 0
     state.pop("_hot", None)
     picks = pick_items(dict(cfg, max_posts_per_run=want + 4), state, items)
     if not picks:
@@ -972,6 +1053,15 @@ def _run(cfg, page_id, token, dry):
     for i, it in enumerate(picks):
         if posted >= want:
             break
+        prev = same_story(cfg, state, it)
+        if prev:
+            # same story already on the Page: add the new detail as an update comment, not a new post
+            head = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["title"]).strip()
+            if page_comment(cfg, token, state, prev["post_id"], f"🆕 UPDATE: {head}", dry):
+                log(f"   Same story as an earlier post — added as update comment: {head[:70]}")
+            if not dry:
+                state["keys"].append(it["key"])
+            continue
         msg = build_message(cfg, it)
         if not msg:
             continue

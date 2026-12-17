@@ -256,7 +256,10 @@ def find_event(matches, state, cfg, now=None):
             continue
         day = (now + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
         if mtype == "test" and "stumps" in status and s.get("stumps") != day:
-            events.append((2, m, "STUMPS"))
+            if priority(m, cfg) or "STUMPS" in cfg.get("others_events", ["RESULT", "INNINGS BREAK", "STUMPS"]):
+                events.append((2, m, "STUMPS"))
+            else:
+                st.setdefault(mid, {})["stumps"] = day  # low-interest match: no day-by-day cards
             continue
         if priority(m, cfg) and s.get("live_n", 0) < cfg.get("max_live_per_match", 3):
             last = s.get("live_t")
