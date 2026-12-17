@@ -193,7 +193,9 @@
     "f26204be0996ff3f",
     "6988f825565625fc",
     "e03acaa37b98292e",
-    "2612206075150b83"
+    "2612206075150b83",
+    "2dc657996e371b39",
+    "7dccc33f37e267f0"
   ],
   "log": [
     {
@@ -1701,6 +1703,18 @@
       "title": "'A Last Hurdle To Cross': Rohit Sharma Opens Up On His Future And World Cup Hope - News18",
       "post_id": "255297287672610_122265877418254288",
       "hook": "Rohit Sharma speaks out"
+    },
+    {
+      "t": "2026-12-17T03:31:24+00:00",
+      "title": "विराट कोहली और गौतम गंभीर ने नहीं मिलाया हाथ: एक-दूसरे को अनदेखा किया; क्या भारतीय ड्रेसिंग रूम में सब ठीक है?",
+      "post_id": "255297287672610_122265879464254288",
+      "hook": "विराट कोहली और गौतम गंभीर के बीच तनाव"
+    },
+    {
+      "t": "2026-12-17T03:31:43+00:00",
+      "title": "Virat Kohli, Gautam Gambhir Avoid Handshake After India's Big Win Over Sri Lanka. Watch",
+      "post_id": "255297287672610_122265879578254288",
+      "hook": "Virat Kohli skips handshake with coach"
     }
   ],
   "replied": [],
@@ -1925,6 +1939,11 @@
       "t": "2026-12-16T13:33:06+00:00",
       "video_id": "4296533690592099",
       "why": "RESULT India vs Sri Lanka, Sri Lanka tour of In"
+    },
+    {
+      "t": "2026-12-17T03:31:43+00:00",
+      "video_id": "932081913250945",
+      "why": "top story (score 8)"
     }
   ],
   "stories": [
@@ -2027,7 +2046,7 @@
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-17T03:00:58+00:00",
+    "fetched": "2026-12-17T03:31:01+00:00",
     "live": 1,
     "starts": [
       "2026-12-17T08:00:00+00:00",
