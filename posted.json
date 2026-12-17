@@ -197,7 +197,9 @@
     "2dc657996e371b39",
     "7dccc33f37e267f0",
     "e897777b579c3fc4",
-    "18bb5f9975cb7936"
+    "18bb5f9975cb7936",
+    "e09ca4d26e25d704",
+    "31c2ddece0073543"
   ],
   "log": [
     {
@@ -1729,6 +1731,18 @@
       "title": "Rohit Sharma’s Hunger Remains Undiminished – He and Virat Kohli Must Play the 2027 World Cup - Revsportz",
       "post_id": "255297287672610_122265882818254288",
       "hook": "Rohit Sharma leads the team"
+    },
+    {
+      "t": "2026-12-17T04:31:01+00:00",
+      "title": "Watch: Virat Kohli, Gautam Gambhir's most-awaited handshake in Bengaluru goes viral - India Today",
+      "post_id": "255297287672610_122265885380254288",
+      "hook": "Virat Kohli meets Gautam Gambhir"
+    },
+    {
+      "t": "2026-12-17T04:31:16+00:00",
+      "title": "Did Virat Kohli really skip handshake with Gautam Gambhir after India's impressive win over Sri Lanka? Watch - DNA India",
+      "post_id": "255297287672610_122265885500254288",
+      "hook": "Virat Kohli ignores Gautam Gambhir"
     }
   ],
   "replied": [],
@@ -2060,7 +2074,7 @@
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-17T04:01:00+00:00",
+    "fetched": "2026-12-17T04:30:50+00:00",
     "live": 1,
     "starts": [
       "2026-12-17T08:00:00+00:00",
