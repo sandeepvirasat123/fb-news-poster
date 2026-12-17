@@ -1743,6 +1743,12 @@
       "title": "Did Virat Kohli really skip handshake with Gautam Gambhir after India's impressive win over Sri Lanka? Watch - DNA India",
       "post_id": "255297287672610_122265885500254288",
       "hook": "Virat Kohli ignores Gautam Gambhir"
+    },
+    {
+      "t": "2026-12-17T06:30:56+00:00",
+      "title": "Sachin or Virat: who is the better ODI batter?",
+      "post_id": "255297287672610_122265895622254288",
+      "filler": true
     }
   ],
   "replied": [],
@@ -1788,7 +1794,8 @@
     "q15",
     "f10",
     "q21",
-    "f07"
+    "f07",
+    "q02"
   ],
   "scores": {
     "032c2fd6-3526-4ada-add3-ec06d1f76427": {
@@ -2074,7 +2081,7 @@
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-17T06:00:59+00:00",
+    "fetched": "2026-12-17T06:30:56+00:00",
     "live": 1,
     "starts": [
       "2026-12-17T08:00:00+00:00",
