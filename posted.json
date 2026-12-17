@@ -189,7 +189,9 @@
     "a0ee74d435c55f87",
     "13d8980c34392e7a",
     "90ab17547e421270",
-    "7c8c8b5508775ec8"
+    "7c8c8b5508775ec8",
+    "f26204be0996ff3f",
+    "6988f825565625fc"
   ],
   "log": [
     {
@@ -1667,6 +1669,18 @@
       "title": "Record-breaking bids, bargain buys and millions left unspent: The numbers that reveal IPL 2027 auction's hidden story | Cricket - Hindustan Times",
       "post_id": "255297287672610_122265871196254288",
       "hook": "IPL 2027 auction spends millions"
+    },
+    {
+      "t": "2026-12-17T02:31:01+00:00",
+      "title": "IPL auction: Getting Prashant Veer back was about showing faith, says Zaheer Khan | Cricket - Hindustan Times",
+      "post_id": "255297287672610_122265874760254288",
+      "hook": "Zaheer Khan backs Prashant Veer"
+    },
+    {
+      "t": "2026-12-17T02:31:15+00:00",
+      "title": "Virat Kohli Shares Heartfelt Moment With Jasprit Bumrah, Pictures Go Viral - NDTV Sports",
+      "post_id": "255297287672610_122265874952254288",
+      "hook": "Virat Kohli shares heartfelt moment"
     }
   ],
   "replied": [],
@@ -1990,7 +2004,7 @@
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-17T02:00:58+00:00",
+    "fetched": "2026-12-17T02:30:51+00:00",
     "live": 1,
     "starts": [
       "2026-12-17T08:00:00+00:00",
