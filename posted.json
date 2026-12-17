@@ -202,7 +202,9 @@
   "31c2ddece0073543",
   "7db6c9acc7558f31",
   "a41d484551c1d148",
-  "5e540d979c95057f"
+  "5e540d979c95057f",
+  "c95878833db6a27d",
+  "5aa547129b51cc38"
  ],
  "log": [
   {
@@ -1806,6 +1808,18 @@
    "title": "Rohit Sharma, Gautam Gambhir Refused To Shake Hands After 2nd ODI? Here's The Truth Behind Viral Moment - NDTV Sports",
    "post_id": "255297287672610_122265958952254288",
    "hook": "Rohit Sharma's actions sparked controversy after the ODI match against Gautam Gambhir's team."
+  },
+  {
+   "t": "2026-12-17T17:31:08+00:00",
+   "title": "Gill Praises Rohit Sharma’s Brilliant 179 as India Levels ODI Series Against Sri Lanka - INDIA New England News",
+   "post_id": "255297287672610_122265965618254288",
+   "hook": "Rohit Sharma bats well"
+  },
+  {
+   "t": "2026-12-17T17:31:25+00:00",
+   "title": "Freed of Captaincy, India's Rohit Sharma Stakes His Claim for Last Shot at World Cup Glory - Fanatik",
+   "post_id": "255297287672610_122265965750254288",
+   "hook": "Rohit Sharma stakes claim"
   }
  ],
  "replied": [],
@@ -2145,7 +2159,7 @@
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-17T17:00:56+00:00",
+  "fetched": "2026-12-17T17:30:57+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
