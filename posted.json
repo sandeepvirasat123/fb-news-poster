@@ -191,7 +191,9 @@
     "90ab17547e421270",
     "7c8c8b5508775ec8",
     "f26204be0996ff3f",
-    "6988f825565625fc"
+    "6988f825565625fc",
+    "e03acaa37b98292e",
+    "2612206075150b83"
   ],
   "log": [
     {
@@ -1681,6 +1683,24 @@
       "title": "Virat Kohli Shares Heartfelt Moment With Jasprit Bumrah, Pictures Go Viral - NDTV Sports",
       "post_id": "255297287672610_122265874952254288",
       "hook": "Virat Kohli shares heartfelt moment"
+    },
+    {
+      "t": "2026-12-17T03:01:01+00:00",
+      "title": "MATCH DAY: England vs South Africa, England tour of South Africa, 2026-27",
+      "post_id": "255297287672610_122265876962254288",
+      "score": true
+    },
+    {
+      "t": "2026-12-17T03:01:11+00:00",
+      "title": "'Enjoying since I lost my captaincy': Rohit Sharma after his 179-run innings against Sri Lanka - The Times of India",
+      "post_id": "255297287672610_122265877052254288",
+      "hook": "Rohit Sharma scores big"
+    },
+    {
+      "t": "2026-12-17T03:01:45+00:00",
+      "title": "'A Last Hurdle To Cross': Rohit Sharma Opens Up On His Future And World Cup Hope - News18",
+      "post_id": "255297287672610_122265877418254288",
+      "hook": "Rohit Sharma speaks out"
     }
   ],
   "replied": [],
@@ -1855,6 +1875,9 @@
     },
     "180e1d99-7962-4254-87be-4388b6fe7a05": {
       "preview": true
+    },
+    "331337d2-5c24-4478-ad50-298525724c95": {
+      "preview": true
     }
   },
   "reels": [
@@ -2004,7 +2027,7 @@
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-17T02:30:51+00:00",
+    "fetched": "2026-12-17T03:00:58+00:00",
     "live": 1,
     "starts": [
       "2026-12-17T08:00:00+00:00",
