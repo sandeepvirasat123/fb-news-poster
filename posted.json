@@ -2008,6 +2008,9 @@
   },
   "100100b6-6b51-476c-bf30-e4e4dfdd4717": {
    "preview": true
+  },
+  "306bccba-98da-4e5f-a3c5-bbab33529fc8": {
+   "preview": true
   }
  },
  "reels": [
@@ -2167,7 +2170,7 @@
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-17T20:31:15+00:00",
+  "fetched": "2026-12-17T21:01:12+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
