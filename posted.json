@@ -185,7 +185,9 @@
     "648cf9d8fca5ad52",
     "2c1d834eedd4a195",
     "482be73593a664a6",
-    "c7fa2dfa3e6170d1"
+    "c7fa2dfa3e6170d1",
+    "a0ee74d435c55f87",
+    "13d8980c34392e7a"
   ],
   "log": [
     {
@@ -1639,6 +1641,18 @@
       "title": "MATCH DAY: Australia vs New Zealand, New Zealand tour of Australia, 2026-27",
       "post_id": "255297287672610_122265843398254288",
       "score": true
+    },
+    {
+      "t": "2026-12-17T01:31:08+00:00",
+      "title": "BCCI Secretary Names IPL's \"Main Rival\". It's Not Pakistan Super League - NDTV Sports",
+      "post_id": "255297287672610_122265867992254288",
+      "hook": "BCCI Secretary reveals rival"
+    },
+    {
+      "t": "2026-12-17T01:31:29+00:00",
+      "title": "Mia Barwick named in Australia’s Under-19 World Cup squad - Cricket Tasmania",
+      "post_id": "255297287672610_122265868178254288",
+      "hook": "Mia Barwick joins Australia"
     }
   ],
   "replied": [],
@@ -1942,11 +1956,19 @@
     {
       "t": "2026-12-16T19:31:04+00:00",
       "id": "1546263207431040"
+    },
+    {
+      "t": "2026-12-17T01:31:36+00:00",
+      "id": "1138085999050837"
+    },
+    {
+      "t": "2026-12-17T01:31:41+00:00",
+      "id": "1177443441355425"
     }
   ],
   "roundup_day": "2026-12-16",
   "score_sched": {
-    "fetched": "2026-12-17T01:01:07+00:00",
+    "fetched": "2026-12-17T01:30:49+00:00",
     "live": 1,
     "starts": [
       "2026-12-17T08:00:00+00:00",
