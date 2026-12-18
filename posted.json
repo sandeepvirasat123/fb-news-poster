@@ -209,7 +209,8 @@
   "fccb93bac388854a",
   "492e884b612c086a",
   "9ad3587d566969e6",
-  "8eb982748cdcb981"
+  "8eb982748cdcb981",
+  "83c5c82f2e731dfc"
  ],
  "log": [
   {
@@ -1849,6 +1850,18 @@
    "title": "Shoaib Akhtar makes humble plea to India, Virat Kohli: 'As a Pakistani I'm saying this' - The Times of India",
    "post_id": "255297287672610_122266009244254288",
    "hook": "Shoaib Akhtar speaks to India"
+  },
+  {
+   "t": "2026-12-18T02:31:18+00:00",
+   "title": "RESULT: Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies, 2026",
+   "post_id": "255297287672610_122266011740254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-18T02:31:43+00:00",
+   "title": "India reach ODI milestone with 100th win over Sri Lanka: Revisiting five iconic triumphs | Cricket - Hindustan Times",
+   "post_id": "255297287672610_122266011878254288",
+   "hook": "India reach milestone"
   }
  ],
  "replied": [],
@@ -2028,7 +2041,8 @@
    "live_t": "2026-12-17T16:01:14+00:00"
   },
   "100100b6-6b51-476c-bf30-e4e4dfdd4717": {
-   "preview": true
+   "preview": true,
+   "result": true
   },
   "306bccba-98da-4e5f-a3c5-bbab33529fc8": {
    "preview": true
@@ -2202,12 +2216,20 @@
   {
    "t": "2026-12-18T02:01:40+00:00",
    "id": "1678468456468003"
+  },
+  {
+   "t": "2026-12-18T02:31:48+00:00",
+   "id": "1037076058788129"
+  },
+  {
+   "t": "2026-12-18T02:31:57+00:00",
+   "id": "1517707410236900"
   }
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-18T02:01:03+00:00",
-  "live": 4,
+  "fetched": "2026-12-18T02:31:18+00:00",
+  "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -2223,7 +2245,7 @@
   ]
  },
  "comments_day": {
-  "d": "2026-12-17",
+  "d": "2026-12-18",
   "n": 1
  }
 }
