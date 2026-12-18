@@ -216,7 +216,11 @@
   "8ea58857146cbf2f",
   "6d980d51311a85f5",
   "56e3449f5a6eb5b9",
-  "5c0bfd2ff5fe2e5b"
+  "5c0bfd2ff5fe2e5b",
+  "437463a77cba1f3c",
+  "468837dd833cc10c",
+  "baf7c78c10df84e4",
+  "b3cfc2869d19532e"
  ],
  "log": [
   {
@@ -1904,6 +1908,24 @@
    "title": "Rohit Sharma Auction Price & Team - IPL 2013 - Cricbuzz",
    "post_id": "255297287672610_122266025114254288",
    "hook": "Rohit Sharma purchased by team"
+  },
+  {
+   "t": "2026-12-18T05:30:57+00:00",
+   "title": "RESULT: Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zealand 2026",
+   "post_id": "255297287672610_122266028084254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-18T05:31:30+00:00",
+   "title": "'We believe in your ability': IPL auction's biggest heartbreak Satyanarayana Raju gets words of encourage - The Times of India",
+   "post_id": "255297287672610_122266028258254288",
+   "hook": "Raju gets supportive words"
+  },
+  {
+   "t": "2026-12-18T05:31:45+00:00",
+   "title": "The enjoyment factor: No longer a captain, Rohit Sharma relishes life & cricket - Telegraph India",
+   "post_id": "255297287672610_122266028396254288",
+   "hook": "Rohit Sharma relishes life"
   }
  ],
  "replied": [],
@@ -2089,7 +2111,8 @@
   "306bccba-98da-4e5f-a3c5-bbab33529fc8": {
    "preview": true,
    "break": true,
-   "live_t": "2026-12-18T03:01:28+00:00"
+   "live_t": "2026-12-18T03:01:28+00:00",
+   "result": true
   },
   "59dbb15c-ed9b-4e7e-ad3a-dfd8b10ac9a0": {
    "preview": true
@@ -2281,8 +2304,8 @@
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-18T05:01:16+00:00",
-  "live": 4,
+  "fetched": "2026-12-18T05:30:57+00:00",
+  "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -2299,6 +2322,6 @@
  },
  "comments_day": {
   "d": "2026-12-18",
-  "n": 2
+  "n": 5
  }
 }
