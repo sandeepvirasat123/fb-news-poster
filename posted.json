@@ -210,7 +210,8 @@
   "492e884b612c086a",
   "9ad3587d566969e6",
   "8eb982748cdcb981",
-  "83c5c82f2e731dfc"
+  "83c5c82f2e731dfc",
+  "d9bc913ab36a9912"
  ],
  "log": [
   {
@@ -1862,6 +1863,18 @@
    "title": "India reach ODI milestone with 100th win over Sri Lanka: Revisiting five iconic triumphs | Cricket - Hindustan Times",
    "post_id": "255297287672610_122266011878254288",
    "hook": "India reach milestone"
+  },
+  {
+   "t": "2026-12-18T03:01:28+00:00",
+   "title": "INNINGS BREAK: Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zealand 2026",
+   "post_id": "255297287672610_122266015304254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-18T03:01:50+00:00",
+   "title": "\"Wedding Gift For Kavya Maran\": SRH Auction Strategy Gets Ultimate Compliment From R Ashwin",
+   "post_id": "255297287672610_122266015448254288",
+   "hook": "SRH impresses with auction strategy"
   }
  ],
  "replied": [],
@@ -2045,7 +2058,9 @@
    "result": true
   },
   "306bccba-98da-4e5f-a3c5-bbab33529fc8": {
-   "preview": true
+   "preview": true,
+   "break": true,
+   "live_t": "2026-12-18T03:01:28+00:00"
   },
   "59dbb15c-ed9b-4e7e-ad3a-dfd8b10ac9a0": {
    "preview": true
@@ -2224,11 +2239,15 @@
   {
    "t": "2026-12-18T02:31:57+00:00",
    "id": "1517707410236900"
+  },
+  {
+   "t": "2026-12-18T03:01:56+00:00",
+   "id": "2410310729743505"
   }
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-18T02:31:18+00:00",
+  "fetched": "2026-12-18T03:01:28+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
