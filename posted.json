@@ -212,7 +212,9 @@
   "8eb982748cdcb981",
   "83c5c82f2e731dfc",
   "d9bc913ab36a9912",
-  "472105476bbf8a3f"
+  "472105476bbf8a3f",
+  "8ea58857146cbf2f",
+  "6d980d51311a85f5"
  ],
  "log": [
   {
@@ -1882,6 +1884,12 @@
    "title": "'Nothing is as important as IPL': Parth Jindal backs BCCI crackdown on overseas players - The Times of India",
    "post_id": "255297287672610_122266018076254288",
    "hook": "Parth Jindal supports BCCI"
+  },
+  {
+   "t": "2026-12-18T04:01:38+00:00",
+   "title": "Suryakumar Yadav reveals how an ISPL player made him curious about his batting technique - The Times of India",
+   "post_id": "255297287672610_122266020986254288",
+   "hook": "Suryakumar Yadav learns from ISPL player"
   }
  ],
  "replied": [],
@@ -2259,7 +2267,7 @@
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-18T03:31:13+00:00",
+  "fetched": "2026-12-18T04:01:26+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -2277,6 +2285,6 @@
  },
  "comments_day": {
   "d": "2026-12-18",
-  "n": 1
+  "n": 2
  }
 }
