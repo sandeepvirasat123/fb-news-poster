@@ -211,7 +211,8 @@
   "9ad3587d566969e6",
   "8eb982748cdcb981",
   "83c5c82f2e731dfc",
-  "d9bc913ab36a9912"
+  "d9bc913ab36a9912",
+  "472105476bbf8a3f"
  ],
  "log": [
   {
@@ -1875,6 +1876,12 @@
    "title": "\"Wedding Gift For Kavya Maran\": SRH Auction Strategy Gets Ultimate Compliment From R Ashwin",
    "post_id": "255297287672610_122266015448254288",
    "hook": "SRH impresses with auction strategy"
+  },
+  {
+   "t": "2026-12-18T03:31:31+00:00",
+   "title": "'Nothing is as important as IPL': Parth Jindal backs BCCI crackdown on overseas players - The Times of India",
+   "post_id": "255297287672610_122266018076254288",
+   "hook": "Parth Jindal supports BCCI"
   }
  ],
  "replied": [],
@@ -2121,6 +2128,11 @@
    "t": "2026-12-17T14:30:24+00:00",
    "video_id": "1620374876799905",
    "why": "evening top-3 roundup"
+  },
+  {
+   "t": "2026-12-18T03:31:31+00:00",
+   "video_id": "1145780255029215",
+   "why": "top story (score 6)"
   }
  ],
  "stories": [
@@ -2247,7 +2259,7 @@
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-18T03:01:28+00:00",
+  "fetched": "2026-12-18T03:31:13+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
