@@ -214,7 +214,8 @@
   "d9bc913ab36a9912",
   "472105476bbf8a3f",
   "8ea58857146cbf2f",
-  "6d980d51311a85f5"
+  "6d980d51311a85f5",
+  "56e3449f5a6eb5b9"
  ],
  "log": [
   {
@@ -1890,6 +1891,12 @@
    "title": "Suryakumar Yadav reveals how an ISPL player made him curious about his batting technique - The Times of India",
    "post_id": "255297287672610_122266020986254288",
    "hook": "Suryakumar Yadav learns from ISPL player"
+  },
+  {
+   "t": "2026-12-18T04:31:03+00:00",
+   "title": "Virat Kohli Auction Price & Team - IPL 2027 - Cricbuzz",
+   "post_id": "255297287672610_122266023146254288",
+   "hook": "Virat Kohli auctioned to team"
   }
  ],
  "replied": [],
@@ -2267,8 +2274,8 @@
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-18T04:01:26+00:00",
-  "live": 3,
+  "fetched": "2026-12-18T04:30:51+00:00",
+  "live": 4,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
