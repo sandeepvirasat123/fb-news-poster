@@ -239,7 +239,9 @@
   "9f583c38260656a0",
   "31184ed7f459cc30",
   "28df422b4430b435",
-  "6ba233d1c7b38976"
+  "6ba233d1c7b38976",
+  "36313e11c2da9b64",
+  "50257207d39feec1"
  ],
  "log": [
   {
@@ -2017,6 +2019,18 @@
    "title": "Virat Kohli to Shubman Gill to Sachin Tendulkar: Indian captains who were fastest to 1000 ODI runs - India.com",
    "post_id": "255297287672610_122266059560254288",
    "hook": "Indian captains score quickly"
+  },
+  {
+   "t": "2026-12-18T11:30:57+00:00",
+   "title": "RESULT: Australia Women vs Sri Lanka Women, Australia Women tour of Sri Lanka, 2026",
+   "post_id": "255297287672610_122266061888254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-18T11:31:17+00:00",
+   "title": "रोहित कप्तान, बुमराह-अर्शदीप-पाथिराना बरपाएंगे कहर, IPL 2027 में मुंबई की संभावित - ABP News",
+   "post_id": "255297287672610_122266062002254288",
+   "hook": "रोहित की अगुआई में मुंबई"
   }
  ],
  "replied": [],
@@ -2208,7 +2222,8 @@
   "59dbb15c-ed9b-4e7e-ad3a-dfd8b10ac9a0": {
    "preview": true,
    "break": true,
-   "live_t": "2026-12-18T10:31:00+00:00"
+   "live_t": "2026-12-18T10:31:00+00:00",
+   "result": true
   }
  },
  "reels": [
@@ -2412,8 +2427,8 @@
  ],
  "roundup_day": "2026-12-17",
  "score_sched": {
-  "fetched": "2026-12-18T11:01:16+00:00",
-  "live": 3,
+  "fetched": "2026-12-18T11:30:57+00:00",
+  "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -2431,6 +2446,6 @@
  },
  "comments_day": {
   "d": "2026-12-18",
-  "n": 13
+  "n": 15
  }
 }
