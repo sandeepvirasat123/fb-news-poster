@@ -280,7 +280,10 @@
   "35db93e1637e8ebc",
   "90e58983adc6f164",
   "436efbc2f6a47c77",
-  "fc73a0de5d8ee993"
+  "fc73a0de5d8ee993",
+  "43e8d7868b9a2bef",
+  "81b5cd639e75fdb1",
+  "1e37b7411b402349"
  ],
  "log": [
   {
@@ -2202,6 +2205,18 @@
    "title": "Women's U-19 Asia Cup final: India's batting might vs Sri Lanka's spin guile - Rediff.com",
    "post_id": "255297287672610_122266186904254288",
    "hook": "India take on Sri Lanka"
+  },
+  {
+   "t": "2026-12-19T09:01:03+00:00",
+   "title": "LIVE: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122266193180254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-19T09:01:24+00:00",
+   "title": "Sanju Samson's Foundation Helps 17-Year-Old Sprinter Win Khelo India Gold Despite Injury",
+   "post_id": "255297287672610_122266193294254288",
+   "hook": "Sanju Samson's foundation aids athlete"
   }
  ],
  "replied": [],
@@ -2397,7 +2412,9 @@
    "result": true
   },
   "03a16c03-ea25-4b69-9a95-e99c91961310": {
-   "preview": true
+   "preview": true,
+   "live_n": 1,
+   "live_t": "2026-12-19T09:01:03+00:00"
   },
   "15a53401-1c1c-4688-a0bd-55965d69a7b5": {
    "preview": true
@@ -2488,6 +2505,11 @@
    "t": "2026-12-19T06:05:38+00:00",
    "video_id": "1808064340268789",
    "why": "top story (score 5)"
+  },
+  {
+   "t": "2026-12-19T09:01:25+00:00",
+   "video_id": "1191725296540337",
+   "why": "top story (score 6)"
   }
  ],
  "stories": [
@@ -2638,7 +2660,7 @@
  ],
  "roundup_day": "2026-12-18",
  "score_sched": {
-  "fetched": "2026-12-19T08:30:58+00:00",
+  "fetched": "2026-12-19T09:01:03+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -2658,7 +2680,7 @@
  },
  "comments_day": {
   "d": "2026-12-19",
-  "n": 18
+  "n": 20
  },
  "_hot": true
 }
