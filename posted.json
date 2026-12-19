@@ -268,7 +268,12 @@
   "1d46459cb4e373f4",
   "e106ddcc48da8bee",
   "e7952324df958f3b",
-  "a67e7a3640789355"
+  "a67e7a3640789355",
+  "6009d5eff735ac3b",
+  "4ddc02efd228319c",
+  "544ecf3eb1315c3e",
+  "0da6b78d66927be1",
+  "7cc2f079bba2c112"
  ],
  "log": [
   {
@@ -2154,6 +2159,18 @@
    "title": "Travis Head scripts history, becomes only the second after Kane Williamson to achieve this rare Test feat - The Times of India",
    "post_id": "255297287672610_122266176488254288",
    "hook": "Travis Head makes history"
+  },
+  {
+   "t": "2026-12-19T06:31:22+00:00",
+   "title": "स्मृति मंधाना-प्रतिका रावल ओपनर, शैफाली नंबर 3; साउथ अफ्रीका के खिलाफ दूसरे वनडे के लिए भारत की संभावित प्लेइंग 11 - Jansatta",
+   "post_id": "255297287672610_122266179590254288",
+   "hook": "स्मृति मंधाना और प्रतिका रावल ओपनर होंगी"
+  },
+  {
+   "t": "2026-12-19T06:31:42+00:00",
+   "title": "Virat Kohli gets ₹460 crore-plus Pakistan Super League offer from PSL franchise which made Mitchell Marsh reject IPL - Livemint",
+   "post_id": "255297287672610_122266179740254288",
+   "hook": "Virat Kohli receives large offer"
   }
  ],
  "replied": [],
@@ -2587,7 +2604,7 @@
  ],
  "roundup_day": "2026-12-18",
  "score_sched": {
-  "fetched": "2026-12-19T06:01:02+00:00",
+  "fetched": "2026-12-19T06:31:07+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -2606,7 +2623,7 @@
  },
  "comments_day": {
   "d": "2026-12-19",
-  "n": 11
+  "n": 14
  },
  "_hot": true
 }
