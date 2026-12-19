@@ -2349,6 +2349,12 @@
    "title": "INNINGS BREAK: India Women vs South Africa Women, India Women tour of South Africa, 2026",
    "post_id": "255297287672610_122266269380254288",
    "score": true
+  },
+  {
+   "t": "2026-12-19T19:31:08+00:00",
+   "title": "RESULT: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+   "post_id": "255297287672610_122266271744254288",
+   "score": true
   }
  ],
  "replied": [],
@@ -2554,7 +2560,8 @@
    "preview": true,
    "live_n": 2,
    "live_t": "2026-12-19T19:01:02+00:00",
-   "break": true
+   "break": true,
+   "result": true
   }
  },
  "reels": [
@@ -2806,12 +2813,16 @@
   {
    "t": "2026-12-19T19:01:22+00:00",
    "id": "1490893872403731"
+  },
+  {
+   "t": "2026-12-19T19:31:31+00:00",
+   "id": "2245368989720127"
   }
  ],
  "roundup_day": "2026-12-19",
  "score_sched": {
-  "fetched": "2026-12-19T19:01:02+00:00",
-  "live": 3,
+  "fetched": "2026-12-19T19:31:08+00:00",
+  "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -2832,7 +2843,7 @@
  },
  "comments_day": {
   "d": "2026-12-20",
-  "n": 2
+  "n": 3
  },
  "_hot": true
 }
