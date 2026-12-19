@@ -247,7 +247,9 @@
   "f02560ae753563cd",
   "f33d925985caa955",
   "45ac27e9c901acca",
-  "185ba7f2f944f63f"
+  "185ba7f2f944f63f",
+  "f4da906086155667",
+  "6616780a8bbcaf4f"
  ],
  "log": [
   {
@@ -2067,6 +2069,18 @@
    "title": "Not Just Ishan Kishan! Shreyas Iyer, Ruturaj Gaikwad to get more chances before ODI World Cup 2027, says Sair - India.com",
    "post_id": "255297287672610_122266079756254288",
    "hook": "Sair backs Shreyas Iyer"
+  },
+  {
+   "t": "2026-12-19T01:31:25+00:00",
+   "title": "PAKU19 vs INDU19, Final, ACC Men's U19 Asia Cup 2026 - Commentary - Cricbuzz",
+   "post_id": "255297287672610_122266153334254288",
+   "hook": "PAKU19 takes on INDU19"
+  },
+  {
+   "t": "2026-12-19T01:31:40+00:00",
+   "title": "'Found himself in the middle': Cricket Australia CEO backs Mitchell Marsh amid IPL-PSL power struggle - The Times of India",
+   "post_id": "255297287672610_122266153448254288",
+   "hook": "Cricket Australia CEO defends Mitchell Marsh"
   }
  ],
  "replied": [],
@@ -2459,11 +2473,19 @@
   {
    "t": "2026-12-18T03:01:56+00:00",
    "id": "2410310729743505"
+  },
+  {
+   "t": "2026-12-19T01:31:46+00:00",
+   "id": "1831525048172585"
+  },
+  {
+   "t": "2026-12-19T01:31:52+00:00",
+   "id": "1515584327168016"
   }
  ],
  "roundup_day": "2026-12-18",
  "score_sched": {
-  "fetched": "2026-12-19T01:00:59+00:00",
+  "fetched": "2026-12-19T01:31:10+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
