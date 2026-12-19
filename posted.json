@@ -249,7 +249,8 @@
   "45ac27e9c901acca",
   "185ba7f2f944f63f",
   "f4da906086155667",
-  "6616780a8bbcaf4f"
+  "6616780a8bbcaf4f",
+  "ed7db21cc0b18c51"
  ],
  "log": [
   {
@@ -2081,6 +2082,12 @@
    "title": "'Found himself in the middle': Cricket Australia CEO backs Mitchell Marsh amid IPL-PSL power struggle - The Times of India",
    "post_id": "255297287672610_122266153448254288",
    "hook": "Cricket Australia CEO defends Mitchell Marsh"
+  },
+  {
+   "t": "2026-12-19T02:01:28+00:00",
+   "title": "What Next For Shreyas Iyer After Losing No. 4 Spot To Ishan Kishan In ODIs? India Coach Responds",
+   "post_id": "255297287672610_122266156304254288",
+   "hook": "Shreyas Iyer faces uncertainty"
   }
  ],
  "replied": [],
@@ -2481,12 +2488,16 @@
   {
    "t": "2026-12-19T01:31:52+00:00",
    "id": "1515584327168016"
+  },
+  {
+   "t": "2026-12-19T02:01:35+00:00",
+   "id": "2314582485939916"
   }
  ],
  "roundup_day": "2026-12-18",
  "score_sched": {
-  "fetched": "2026-12-19T01:31:10+00:00",
-  "live": 2,
+  "fetched": "2026-12-19T02:01:13+00:00",
+  "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
