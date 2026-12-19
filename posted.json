@@ -2171,6 +2171,12 @@
    "title": "Virat Kohli gets ₹460 crore-plus Pakistan Super League offer from PSL franchise which made Mitchell Marsh reject IPL - Livemint",
    "post_id": "255297287672610_122266179740254288",
    "hook": "Virat Kohli receives large offer"
+  },
+  {
+   "t": "2026-12-19T07:01:07+00:00",
+   "title": "MATCH DAY: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+   "post_id": "255297287672610_122266182044254288",
+   "score": true
   }
  ],
  "replied": [],
@@ -2366,6 +2372,9 @@
    "result": true
   },
   "03a16c03-ea25-4b69-9a95-e99c91961310": {
+   "preview": true
+  },
+  "15a53401-1c1c-4688-a0bd-55965d69a7b5": {
    "preview": true
   }
  },
@@ -2604,7 +2613,7 @@
  ],
  "roundup_day": "2026-12-18",
  "score_sched": {
-  "fetched": "2026-12-19T06:31:07+00:00",
+  "fetched": "2026-12-19T07:01:03+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
