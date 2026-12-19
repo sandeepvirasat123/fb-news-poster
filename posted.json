@@ -287,7 +287,10 @@
   "af18c7a582e4169c",
   "1755c8c6146b310e",
   "00b035d0f301250f",
-  "eef8cc2b85b268a3"
+  "eef8cc2b85b268a3",
+  "fbfdab569e6867d9",
+  "0481e6cb8ab3b765",
+  "391e7a473588fa1f"
  ],
  "log": [
   {
@@ -2239,6 +2242,12 @@
    "title": "LIVE: India vs Sri Lanka, Sri Lanka tour of India, 2026",
    "post_id": "255297287672610_122266199024254288",
    "score": true
+  },
+  {
+   "t": "2026-12-19T10:31:10+00:00",
+   "title": "'Play till 38 instead of retiring at 36': Pat Cummins backs Mitchell Marsh's PSL move, sees career boost - The Times of India",
+   "post_id": "255297287672610_122266201412254288",
+   "hook": "Pat Cummins backs Mitchell Marsh"
   }
  ],
  "replied": [],
@@ -2682,7 +2691,7 @@
  ],
  "roundup_day": "2026-12-18",
  "score_sched": {
-  "fetched": "2026-12-19T10:01:03+00:00",
+  "fetched": "2026-12-19T10:30:57+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
