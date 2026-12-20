@@ -326,7 +326,10 @@
   "e3efbd04b7ca7843",
   "ce08bb3e90f7e0c6",
   "7f193571b0f2b393",
-  "b94453289a50d314"
+  "b94453289a50d314",
+  "aaf059c0925dabb6",
+  "3b83f511ea070595",
+  "a5e187d587a153de"
  ],
  "log": [
   {
@@ -2434,6 +2437,18 @@
    "title": "Was a treat to watch Shafali, Richa bat: Mandhana after India’s batting show against South Africa - Sportstar",
    "post_id": "255297287672610_122266315436254288",
    "hook": "Mandhana praises teammates"
+  },
+  {
+   "t": "2026-12-20T06:08:32+00:00",
+   "title": "'Didn't want them to even have a sniff at the win' - Gill on partnership with Kohli",
+   "post_id": "255297287672610_122266318904254288",
+   "hook": "India captain confident after ensuring team's dominant performance against Australia"
+  },
+  {
+   "t": "2026-12-20T06:08:52+00:00",
+   "title": "भारत बनाम श्रीलंका: कोहली के नाम एक और ऐतिहासिक उपलब्धि, यह मुकाम हासिल करने वाले बने दुनिया के पहले बल्लेबाज",
+   "post_id": "255297287672610_122266319132254288",
+   "hook": "कोहली ने बनाया नया रिकॉर्ड"
   }
  ],
  "replied": [],
@@ -2939,7 +2954,7 @@
  },
  "comments_day": {
   "d": "2026-12-20",
-  "n": 19
+  "n": 20
  },
  "_hot": true
 }
