@@ -355,7 +355,11 @@
   "b0c2d9b6fd54a0e9",
   "db7e8bdb424db99b",
   "1eb7ccba5c157315",
-  "bfffb909ad4a87aa"
+  "bfffb909ad4a87aa",
+  "efcdf302751e6917",
+  "dff1ffcfa46ade93",
+  "4b7a228858814a8f",
+  "3aad4153493adb62"
  ],
  "log": [
   {
@@ -2535,6 +2539,18 @@
    "title": "Year-Ender 2026: From Dhoni to Rahane, 5 Emotional Goodbyes That Shaped Indian Cricket - Dynamite News",
    "post_id": "255297287672610_122266348190254288",
    "hook": "Dhoni and Rahane leave cricket"
+  },
+  {
+   "t": "2026-12-20T12:31:17+00:00",
+   "title": "भारत ने फाइनल में श्रीलंका को हराया, जीता महिला अंडर 19 एशिया कप खिताब; इरा जाधव का अर्धशतक, उमा-मैत्री ने लिए 2-2 विकेट - Jansatta",
+   "post_id": "255297287672610_122266355690254288",
+   "hook": "भारत ने श्रीलंका को फाइनल में हराया"
+  },
+  {
+   "t": "2026-12-20T12:31:32+00:00",
+   "title": "Virat Kohli of 2014-19 is back: Shubman Gill praises Virat Kohli after Ahmedabad ton - MSN",
+   "post_id": "255297287672610_122266355804254288",
+   "hook": "Virat Kohli impresses with ton"
   }
  ],
  "replied": [
@@ -3035,7 +3051,7 @@
  ],
  "roundup_day": "2026-12-19",
  "score_sched": {
-  "fetched": "2026-12-20T12:01:03+00:00",
+  "fetched": "2026-12-20T12:31:02+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
