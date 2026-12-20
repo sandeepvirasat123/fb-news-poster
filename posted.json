@@ -303,7 +303,8 @@
   "10699833606d92ba",
   "fb499d4ad31e0434",
   "c433e035d4950d7b",
-  "682e31f192815789"
+  "682e31f192815789",
+  "0eaca5ae983adb86"
  ],
  "log": [
   {
@@ -2369,6 +2370,12 @@
    "title": "Shubman Gill scripts history, becomes first batter to achieve unprecedented ODI feat - The Times of India",
    "post_id": "255297287672610_122266296554254288",
    "hook": "Shubman Gill sets new record"
+  },
+  {
+   "t": "2026-12-20T02:01:48+00:00",
+   "title": "TAKE A BOW! Shubman Gill, left, bows with his bat and helmet to celebrate his century as Virat Kohli, right, acknowledges the milestone during the third ODI match between India and Sri Lanka, in Ahmedabad, Gujarat, on Saturday. (PTI) - The Shillong Times",
+   "post_id": "255297287672610_122266299902254288",
+   "hook": "Shubman Gill celebrates century"
   }
  ],
  "replied": [],
@@ -2839,11 +2846,15 @@
   {
    "t": "2026-12-20T01:32:06+00:00",
    "id": "1035911569558146"
+  },
+  {
+   "t": "2026-12-20T02:01:53+00:00",
+   "id": "1642817857876007"
   }
  ],
  "roundup_day": "2026-12-19",
  "score_sched": {
-  "fetched": "2026-12-20T01:31:21+00:00",
+  "fetched": "2026-12-20T02:01:35+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
