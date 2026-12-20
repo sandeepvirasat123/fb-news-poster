@@ -314,7 +314,10 @@
   "ad4d03fd5510e81e",
   "7dfc4c2d45089ea1",
   "202a113f0a597418",
-  "2b3b35391706762e"
+  "2b3b35391706762e",
+  "f1d25af24cf8c7c9",
+  "3c65f5785d99039a",
+  "34653248a60c2fdb"
  ],
  "log": [
   {
@@ -2398,6 +2401,12 @@
    "title": "पोंटिंग पीछे छूटे, सचिन के और करीब पहुंचे जो रूट, साउथ अफ्रीका की धरती पर अंग्रेज बल्लेबाज का धमाका - India TV Hindi",
    "post_id": "255297287672610_122266304288254288",
    "hook": "जो रूट का धमाकेदार प्रदर्शन"
+  },
+  {
+   "t": "2026-12-20T04:01:25+00:00",
+   "title": "Shubman Gill confirms frontline players will miss ODI series against Zimbabwe, says India have narrowed down 20 players for World Cup | Cricket - Hindustan Times",
+   "post_id": "255297287672610_122266308830254288",
+   "hook": "Shubman Gill reveals India plans"
   }
  ],
  "replied": [],
@@ -2702,6 +2711,11 @@
    "t": "2026-12-19T11:55:13+00:00",
    "video_id": "1565174593336988",
    "why": "top story (score 10)"
+  },
+  {
+   "t": "2026-12-20T04:01:26+00:00",
+   "video_id": "2467696403759557",
+   "why": "top story (score 7)"
   }
  ],
  "stories": [
@@ -2876,7 +2890,7 @@
  ],
  "roundup_day": "2026-12-19",
  "score_sched": {
-  "fetched": "2026-12-20T03:30:52+00:00",
+  "fetched": "2026-12-20T04:01:12+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -2898,7 +2912,7 @@
  },
  "comments_day": {
   "d": "2026-12-20",
-  "n": 11
+  "n": 13
  },
  "_hot": true
 }
