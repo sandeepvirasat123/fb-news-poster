@@ -199,7 +199,8 @@ def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
     for i in range(len(beat_paths)):
         a = starts[i]
         b = starts[i + 1] if i + 1 < len(starts) else dur
-        f.append(f"[{i + 2}:v]format=rgba,fade=t=in:st={a:.2f}:d=0.35:alpha=1,"
+        fade_in = f"fade=t=in:st={a:.2f}:d=0.35:alpha=1," if i else ""  # 1st card visible from frame 0 (cover)
+        f.append(f"[{i + 2}:v]format=rgba,{fade_in}"
                  f"fade=t=out:st={max(a, b - 0.3):.2f}:d=0.3:alpha=1[o{i}]")
         f.append(f"[{last}][o{i}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{i + 1}]")
         last = f"v{i + 1}"
@@ -210,7 +211,48 @@ def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
         "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-t", f"{dur:.2f}", "-movflags", "+faststart", out_path]
     subprocess.run(cmd, check=True, timeout=600)
+    # cover picture: a frame with the first card fully shown (Facebook otherwise may pick a dark frame)
+    t_cover = min(1.0, (starts[1] if len(starts) > 1 else dur) * 0.5)
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t_cover:.2f}", "-i", out_path,
+                        "-frames:v", "1", "-q:v", "2", cover_path(out_path)], check=True, timeout=60)
+    except Exception as e:  # noqa: BLE001
+        log(f"   (cover frame failed: {e})")
     return dur
+
+
+def cover_path(mp4_path):
+    return os.path.splitext(mp4_path)[0] + "-cover.jpg"
+
+
+def _multipart(url, fields, file_field, file_name, file_bytes, timeout=120):
+    import uuid
+    bnd = uuid.uuid4().hex
+    body = b""
+    for k, v in fields.items():
+        body += f"--{bnd}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    body += (f"--{bnd}\r\nContent-Disposition: form-data; name=\"{file_field}\"; filename=\"{file_name}\"\r\n"
+             f"Content-Type: image/jpeg\r\n\r\n").encode() + file_bytes + f"\r\n--{bnd}--\r\n".encode()
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read())
+        except ValueError:
+            return e.code, {}
+
+
+def set_cover(graph_url, token, vid, jpeg_path, log=print):
+    """Custom thumbnail for the Reel (Graph API /{video-id}/thumbnails)."""
+    if not jpeg_path or not os.path.exists(jpeg_path):
+        return False
+    st, res = _multipart(f"{graph_url}/{vid}/thumbnails", {"is_preferred": "true", "access_token": token},
+                         "source", "cover.jpg", open(jpeg_path, "rb").read())
+    ok = st == 200 and (res.get("success") or res.get("id"))
+    log("   Reel cover picture set" if ok else f"   (reel cover not set yet: {res})")
+    return bool(ok)
 
 
 # ------------------------------------------------------------------ Facebook
@@ -244,11 +286,18 @@ def publish_reel(graph_url, version, page_id, token, mp4_path, description, log=
         raise RuntimeError(f"reel upload failed: {e.read()[:300]!r}") from None
     if not up.get("success", True):
         raise RuntimeError(f"reel upload failed: {up}")
+    covered = set_cover(graph_url, token, vid, cover_path(mp4_path), log)
     st, res = _post(f"{graph_url}/{page_id}/video_reels", {
         "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
         "description": description, "access_token": token})
     if st != 200 or not res.get("success", False):
         raise RuntimeError(f"reel publish failed: {res}")
+    if not covered:  # some videos accept the cover only after publishing
+        import time
+        for wait in (20, 40):
+            time.sleep(wait)
+            if set_cover(graph_url, token, vid, cover_path(mp4_path), log):
+                break
     log(f"   Reel uploaded (video {vid}) — Facebook processes it for a few minutes")
     return vid
 
