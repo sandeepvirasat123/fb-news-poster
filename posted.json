@@ -304,7 +304,12 @@
   "fb499d4ad31e0434",
   "c433e035d4950d7b",
   "682e31f192815789",
-  "0eaca5ae983adb86"
+  "0eaca5ae983adb86",
+  "6f9d21354f4a4853",
+  "57b7235fc9041675",
+  "3874f30b0616ef5e",
+  "56d4b93ab20db9a6",
+  "1a51f56f2c626b83"
  ],
  "log": [
   {
@@ -2376,6 +2381,18 @@
    "title": "TAKE A BOW! Shubman Gill, left, bows with his bat and helmet to celebrate his century as Virat Kohli, right, acknowledges the milestone during the third ODI match between India and Sri Lanka, in Ahmedabad, Gujarat, on Saturday. (PTI) - The Shillong Times",
    "post_id": "255297287672610_122266299902254288",
    "hook": "Shubman Gill celebrates century"
+  },
+  {
+   "t": "2026-12-20T03:01:20+00:00",
+   "title": "Gautam Gambhir loses cool after fans chant Kohli's name near dressing room - India Today",
+   "post_id": "255297287672610_122266304138254288",
+   "hook": "Gautam Gambhir loses temper"
+  },
+  {
+   "t": "2026-12-20T03:01:37+00:00",
+   "title": "पोंटिंग पीछे छूटे, सचिन के और करीब पहुंचे जो रूट, साउथ अफ्रीका की धरती पर अंग्रेज बल्लेबाज का धमाका - India TV Hindi",
+   "post_id": "255297287672610_122266304288254288",
+   "hook": "जो रूट का धमाकेदार प्रदर्शन"
   }
  ],
  "replied": [],
@@ -2854,7 +2871,7 @@
  ],
  "roundup_day": "2026-12-19",
  "score_sched": {
-  "fetched": "2026-12-20T02:31:02+00:00",
+  "fetched": "2026-12-20T03:01:01+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -2876,7 +2893,7 @@
  },
  "comments_day": {
   "d": "2026-12-20",
-  "n": 3
+  "n": 6
  },
  "_hot": true
 }
