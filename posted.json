@@ -367,7 +367,10 @@
   "4b332c75d1dd9a5e",
   "38ceac479a2a2c8c",
   "22f9812f3820fdda",
-  "ab68a4ff8c6e7ed1"
+  "ab68a4ff8c6e7ed1",
+  "76bb01d77d119b3f",
+  "e355283a63474ba0",
+  "a5cce05314dc2cc4"
  ],
  "log": [
   {
@@ -2577,6 +2580,18 @@
    "title": "India defeat Sri Lanka by 65 runs to retain ACC Women's U19 Asia Cup title - ANI News",
    "post_id": "255297287672610_122266364240254288",
    "hook": "India retain title"
+  },
+  {
+   "t": "2026-12-20T15:00:59+00:00",
+   "title": "RESULT: England vs South Africa, England tour of South Africa, 2026-27",
+   "post_id": "255297287672610_122266371380254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-20T15:01:18+00:00",
+   "title": "फिर वही हुआ! भारतीय महिला U-19 क्रिकेट टीम ने मोहसिन नकवी से एशिया कप ट्रॉफी लेने से किया इनकार, बिना ट्रॉफ... - Lokmat News Hindi",
+   "post_id": "255297287672610_122266371470254288",
+   "hook": "भारतीय महिला U-19 टीम ने ट्रॉफी लेने से इनकार किया"
   }
  ],
  "replied": [
@@ -2755,7 +2770,8 @@
   "331337d2-5c24-4478-ad50-298525724c95": {
    "preview": true,
    "stumps": "2026-12-20",
-   "live_t": "2026-12-17T16:01:14+00:00"
+   "live_t": "2026-12-17T16:01:14+00:00",
+   "result": true
   },
   "100100b6-6b51-476c-bf30-e4e4dfdd4717": {
    "preview": true,
@@ -3080,8 +3096,8 @@
  ],
  "roundup_day": "2026-12-20",
  "score_sched": {
-  "fetched": "2026-12-20T14:30:57+00:00",
-  "live": 2,
+  "fetched": "2026-12-20T15:00:59+00:00",
+  "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
