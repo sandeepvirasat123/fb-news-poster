@@ -342,7 +342,8 @@
   "db44543f38a1bb8d",
   "3354b9858da64466",
   "b9a61b5dc85cd304",
-  "e8b0da759072fb53"
+  "e8b0da759072fb53",
+  "80f3b1a755fcbb7d"
  ],
  "log": [
   {
@@ -2498,6 +2499,12 @@
    "title": "IND vs SL 3rd ODI: Team India's superstar Virat Kohli achieves several records with his 88th international ton - Mid-Day",
    "post_id": "255297287672610_122266334198254288",
    "hook": "Team India superstar hits ton"
+  },
+  {
+   "t": "2026-12-20T10:01:11+00:00",
+   "title": "\"There Was No Pressure\": Ishan Kishan Reveals Gautam Gambhir, Shubman Gill's Message On ODI Role",
+   "post_id": "255297287672610_122266338788254288",
+   "hook": "Ishan Kishan gets batting position"
   }
  ],
  "replied": [],
@@ -2812,6 +2819,11 @@
    "t": "2026-12-20T07:01:20+00:00",
    "video_id": "2100005304737004",
    "why": "top story (score 12)"
+  },
+  {
+   "t": "2026-12-20T10:01:12+00:00",
+   "video_id": "918123384695360",
+   "why": "top story (score 10)"
   }
  ],
  "stories": [
@@ -2986,7 +2998,7 @@
  ],
  "roundup_day": "2026-12-19",
  "score_sched": {
-  "fetched": "2026-12-20T09:30:57+00:00",
+  "fetched": "2026-12-20T10:01:00+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
