@@ -669,6 +669,9 @@ def _count_today(state, key):
 
 
 def maybe_reel(cfg, page_id, token, state, dry, beats, voice, bg, description, why=""):
+    for t in cfg.get("reels", {}).get("extra_tags", ["#CricketReels", "#Reels"]):
+        if t.lower() not in description.lower():
+            description = f"{description} {t}"
     """Make + publish a Reel if today's Reel budget allows. Never breaks the normal post."""
     rcfg = cfg.get("reels", {})
     if not rcfg.get("enabled", True):
@@ -957,6 +960,11 @@ def _run(cfg, page_id, token, dry):
                     time.sleep(8)
                     continue
                 log(f"⚠️  {f['name']} failed: {e}")
+    try:  # today's trending cricket tags (Google Trends India + news buzz)
+        import trends
+        trends.refresh(state, items, log=log)
+    except Exception as e:  # noqa: BLE001
+        log(f"   (trending tags skipped: {e})")
     # weekly performance snapshot (Sunday night) -> analytics.json in the repo
     wk = _ist().strftime("%G-W%V")
     if _ist().weekday() == 6 and _ist().hour >= 21 and state.get("analytics_week") != wk and not dry:

@@ -4,6 +4,7 @@ Search keywords + dynamic hashtags for CricketFeverZone posts.
 Facebook search and the feed use the words in a post. Good practice (and Meta's rules):
   * use the REAL names in the story (players, teams, series) - in the first line too
   * 3-5 relevant hashtags, never unrelated "trending" tags (that gets posts demoted)
+  * tags trending TODAY (trends.py) are put first - but only when the story is about them
 Every hashtag here is only added if that name/topic is actually in the story.
 """
 
@@ -170,11 +171,35 @@ def match_tag(text):
     return None
 
 
+TRENDING = {"google": [], "buzz": []}
+
+
+def set_trending(google, buzz):
+    """google: [(search term, tag, traffic)], buzz: [tag] - filled by trends.refresh() each run."""
+    TRENDING["google"] = [tuple(g) for g in google or []]
+    TRENDING["buzz"] = list(buzz or [])
+
+
+def trending_for(text):
+    """Trending tags that this story is really about (search term words all in the story)."""
+    low = text.lower()
+    out = []
+    for term, tag, _ in TRENDING["google"]:
+        words = [w for w in re.findall(r"[a-z0-9]+", term) if w != "vs"]
+        if words and all(_pos(low, w) >= 0 for w in words):
+            out.append(tag)
+    return out
+
+
 def hashtags(text, extra=(), hindi=False, limit=5):
-    """Brand + the most relevant tags actually found in the story. Max `limit`."""
+    """Brand + the most relevant tags in the story; tags trending today go first. Max `limit`."""
     tags = [BRAND]
     mt = match_tag(text)
-    for t in _find(text, STARS)[:2] + ([mt] if mt else []) + _find(text, TOPICS)[:1] + list(extra):
+    stars, topics = _find(text, STARS), _find(text, TOPICS)
+    hot = set(TRENDING["buzz"]) | {g[1] for g in TRENDING["google"]}
+    trend = trending_for(text) + [t for t in stars + topics + ([mt] if mt else []) if t in hot]
+    base = stars[:2] + ([mt] if mt else []) + topics[:1]
+    for t in trend[:2] + base + list(extra):
         if t and t not in tags:
             tags.append(t)
     for filler in (("#क्रिकेट" if hindi else "#Cricket"), "#CricketNews"):
