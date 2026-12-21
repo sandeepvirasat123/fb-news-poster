@@ -669,10 +669,15 @@ def _count_today(state, key):
 
 
 def maybe_reel(cfg, page_id, token, state, dry, beats, voice, bg, description, why=""):
+    """Make + publish a Reel if today's Reel budget allows. Never breaks the normal post."""
+    # Reels are found through the Reels tab / hashtag pages: add the big cricket-reel tags (max 10 in all)
+    n_tags = len(re.findall(r"#\w+", description))
     for t in cfg.get("reels", {}).get("extra_tags", ["#CricketReels", "#Reels"]):
+        if n_tags >= 10:
+            break
         if t.lower() not in description.lower():
             description = f"{description} {t}"
-    """Make + publish a Reel if today's Reel budget allows. Never breaks the normal post."""
+            n_tags += 1
     rcfg = cfg.get("reels", {})
     if not rcfg.get("enabled", True):
         return False

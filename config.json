@@ -179,7 +179,15 @@
     "min_viral": 4,
     "voiceover": true,
     "roundup": true,
-    "roundup_hour_ist": 20
+    "roundup_hour_ist": 20,
+    "extra_tags": [
+      "#CricketReels",
+      "#CricketLovers",
+      "#IndianCricket",
+      "#Reels",
+      "#FBReels",
+      "#ReelsIndia"
+    ]
   },
   "stories": {
     "enabled": true,
