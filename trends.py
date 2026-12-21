@@ -64,7 +64,11 @@ def google_trends(log=print):
         traffic = re.search(r"<ht:approx_traffic>([\d,+KkMm]+)", item)
         blob = f"{term} {news}"
         known = seo._find(term, seo.STARS) + seo._find(term, seo.TOPICS)
-        if not term or not (known or CRICKET_WORDS.search(blob)):
+        # the search itself must be about cricket (a player/series we know, a match-up, or a cricket word);
+        # cricket news under a general word ("fraud", "weather") does not make the word a cricket tag
+        if not term or not (known or seo.match_tag(term) not in (None, "#TeamIndia") or CRICKET_WORDS.search(term)):
+            continue
+        if not (known or CRICKET_WORDS.search(blob)):
             continue
         tag = (known[0] if known else None) or seo.match_tag(_expand_codes(term)) or _tag_from_phrase(term)
         if tag:
