@@ -402,7 +402,11 @@
   "cbdb0c5defb0ac53",
   "491710f5a38d92fd",
   "dd8b06873415b600",
-  "87f66b0982e4e0c2"
+  "87f66b0982e4e0c2",
+  "42f79366a9e99149",
+  "5ea0b9fac5fd1129",
+  "23d511c8d65336f4",
+  "fbba8330817c5927"
  ],
  "log": [
   {
@@ -2744,6 +2748,12 @@
    "title": "From cricket pitch to politics? Mohammed Shami likely to join RLD, may contest UP polls - The Times of India",
    "post_id": "255297287672610_122266458884254288",
    "hook": "Mohammed Shami enters politics"
+  },
+  {
+   "t": "2026-12-21T08:31:01+00:00",
+   "title": "RESULT: Australia vs New Zealand, New Zealand tour of Australia, 2026-27",
+   "post_id": "255297287672610_122266464242254288",
+   "score": true
   }
  ],
  "replied": [
@@ -2917,7 +2927,8 @@
   "180e1d99-7962-4254-87be-4388b6fe7a05": {
    "preview": true,
    "stumps": "2026-12-21",
-   "live_t": "2026-12-17T08:30:59+00:00"
+   "live_t": "2026-12-17T08:30:59+00:00",
+   "result": true
   },
   "331337d2-5c24-4478-ad50-298525724c95": {
    "preview": true,
@@ -3291,8 +3302,8 @@
  ],
  "roundup_day": "2026-12-20",
  "score_sched": {
-  "fetched": "2026-12-21T08:01:01+00:00",
-  "live": 1,
+  "fetched": "2026-12-21T08:31:01+00:00",
+  "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -3314,7 +3325,7 @@
  },
  "comments_day": {
   "d": "2026-12-21",
-  "n": 14
+  "n": 19
  },
  "_hot": true,
  "analytics_week": "2026-W51"
