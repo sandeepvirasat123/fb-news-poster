@@ -379,7 +379,8 @@
   "2da62d8adb0db378",
   "cfb4744930c27283",
   "639d1ebcc8c2b861",
-  "e175b28a8bb93512"
+  "e175b28a8bb93512",
+  "af3c44502381d863"
  ],
  "log": [
   {
@@ -2631,6 +2632,12 @@
    "title": "'Dekha dekha sa lagra hai': Suryakumar Yadav praises India U19 women for trophy-less Asia Cup celebration - The Times of India",
    "post_id": "255297287672610_122266425758254288",
    "hook": "Suryakumar Yadav praises young team"
+  },
+  {
+   "t": "2026-12-21T02:01:20+00:00",
+   "title": "Sunil Gavaskar's tip: Learn batting skills from Rohit Sharma and Virat Kohli - Telegraph India",
+   "post_id": "255297287672610_122266429268254288",
+   "hook": "Sunil Gavaskar gives batting tips"
   }
  ],
  "replied": [
@@ -3153,12 +3160,16 @@
   {
    "t": "2026-12-21T01:31:51+00:00",
    "id": "1880804983365960"
+  },
+  {
+   "t": "2026-12-21T02:01:25+00:00",
+   "id": "2794906417609092"
   }
  ],
  "roundup_day": "2026-12-20",
  "score_sched": {
-  "fetched": "2026-12-21T01:31:12+00:00",
-  "live": 1,
+  "fetched": "2026-12-21T02:01:05+00:00",
+  "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
