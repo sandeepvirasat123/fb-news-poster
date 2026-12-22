@@ -451,7 +451,8 @@
   "4c909be4ad74fceb",
   "197036d2d1e9b87f",
   "0ee7dcaea8c5f121",
-  "432552903364536c"
+  "432552903364536c",
+  "60dffd90d6b2fc74"
  ],
  "log": [
   {
@@ -3003,6 +3004,18 @@
    "title": "INNINGS BREAK: India vs Sri Lanka, Sri Lanka tour of India, 2026",
    "post_id": "255297287672610_122266670876254288",
    "score": true
+  },
+  {
+   "t": "2026-12-22T16:01:34+00:00",
+   "title": "INNINGS BREAK: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+   "post_id": "255297287672610_122266674950254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-22T16:01:50+00:00",
+   "title": "मंधाना की आंधी, शेफाली का धमाका! 38 वनडे के इंतजार के बाद आया पहला शतक, भारतीय कप्तान ने रचा इतिहास - AajTak",
+   "post_id": "255297287672610_122266675052254288",
+   "hook": "मंधाना ने वनडे में पहला शतक बनाया"
   }
  ],
  "replied": [
@@ -3231,7 +3244,8 @@
   "5fc6291a-72fd-4022-84cc-7e2c9410cc34": {
    "preview": true,
    "live_n": 2,
-   "live_t": "2026-12-22T14:30:59+00:00"
+   "live_t": "2026-12-22T16:01:34+00:00",
+   "break": true
   },
   "5c4e90b8-1b4a-40b4-bf1d-6e524b5cd3bc": {
    "preview": true,
@@ -3612,7 +3626,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-22T15:30:56+00:00",
+  "fetched": "2026-12-22T16:01:34+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3630,17 +3644,18 @@
    "2026-12-26T08:00:00+00:00",
    "2026-12-26T11:30:00+00:00",
    "2026-12-26T16:00:00+00:00",
-   "2026-12-27T13:30:00+00:00"
+   "2026-12-27T13:30:00+00:00",
+   "2026-12-29T16:00:00+00:00"
   ]
  },
  "comments_day": {
   "d": "2026-12-22",
-  "n": 13
+  "n": 14
  },
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-22T14:01:23+00:00",
+  "t": "2026-12-22T16:01:31+00:00",
   "google": [
    [
     "rinku singh",
@@ -3711,6 +3726,26 @@
     "श्रीलंका क्रिकेट टीम बनाम भारतीय क्रिकेट टीम के मैच का स्कोरकार्ड",
     "#INDvSL",
     "50000+"
+   ],
+   [
+    "t20 world cup",
+    "#WorldCup",
+    "200+"
+   ],
+   [
+    "live cricket match today",
+    "#LiveCricketMatchToday",
+    "2000+"
+   ],
+   [
+    "vaibhav suryavanshi",
+    "#VaibhavSuryavanshi",
+    "1000+"
+   ],
+   [
+    "harmanpreet kaur",
+    "#HarmanpreetKaur",
+    "5000+"
    ]
   ],
   "buzz": [
@@ -3735,7 +3770,8 @@
    "#IshanKishan",
    "#IPLAuction",
    "#SmritiMandhana",
-   "#PatCummins"
+   "#PatCummins",
+   "#AxarPatel"
   ]
  }
 }
