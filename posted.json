@@ -3055,6 +3055,12 @@
    "title": "RESULT: India vs Sri Lanka, Sri Lanka tour of India, 2026",
    "post_id": "255297287672610_122266690052254288",
    "score": true
+  },
+  {
+   "t": "2026-12-22T19:01:07+00:00",
+   "title": "RESULT: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+   "post_id": "255297287672610_122266692566254288",
+   "score": true
   }
  ],
  "replied": [
@@ -3284,7 +3290,8 @@
    "preview": true,
    "live_n": 2,
    "live_t": "2026-12-22T16:01:34+00:00",
-   "break": true
+   "break": true,
+   "result": true
   },
   "5c4e90b8-1b4a-40b4-bf1d-6e524b5cd3bc": {
    "preview": true,
@@ -3666,12 +3673,16 @@
   {
    "t": "2026-12-22T18:31:18+00:00",
    "id": "4851496398452941"
+  },
+  {
+   "t": "2026-12-22T19:01:33+00:00",
+   "id": "1402184991868645"
   }
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-22T18:30:59+00:00",
-  "live": 1,
+  "fetched": "2026-12-22T19:01:07+00:00",
+  "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -3694,7 +3705,7 @@
  },
  "comments_day": {
   "d": "2026-12-23",
-  "n": 1
+  "n": 2
  },
  "_hot": true,
  "analytics_week": "2026-W51",
