@@ -443,7 +443,9 @@
   "4d5f6355111e9985",
   "9497eceef7d8a3f3",
   "35271929c19fb27a",
-  "a43d21ae19008453"
+  "a43d21ae19008453",
+  "1e68d36730ba5288",
+  "5a3b935a6f508977"
  ],
  "log": [
   {
@@ -2941,6 +2943,24 @@
    "title": "Rohit Sharma to Ben Stokes: Meet all 10 captains in IPL 2027 season - India.com",
    "post_id": "255297287672610_122266652888254288",
    "hook": "Rohit Sharma named captain"
+  },
+  {
+   "t": "2026-12-22T14:01:25+00:00",
+   "title": "LIVE: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122266657676254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-22T14:01:50+00:00",
+   "title": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
+   "post_id": "255297287672610_122266657856254288",
+   "hook": "Vaibhav Sooryavanshi debuts at home"
+  },
+  {
+   "t": "2026-12-22T14:02:25+00:00",
+   "title": "वैभव सूर्यवंशी: भारत में अंतरराष्ट्रीय मैच खेलने वाले सबसे युवा खिलाड़ी बने, 15 साल पुराना रिकॉर्ड टूटा - Amar Ujala",
+   "post_id": "255297287672610_122266658396254288",
+   "hook": "वैभव सूर्यवंशी ने भारत में अंतरराष्ट्रीय क्रिकेट में अपनी शुरुआत में रिकॉर्ड तोड़ दिया है。"
   }
  ],
  "replied": [
@@ -3172,7 +3192,9 @@
    "live_t": "2026-12-22T12:31:00+00:00"
   },
   "5c4e90b8-1b4a-40b4-bf1d-6e524b5cd3bc": {
-   "preview": true
+   "preview": true,
+   "live_n": 1,
+   "live_t": "2026-12-22T14:01:25+00:00"
   }
  },
  "reels": [
@@ -3319,6 +3341,11 @@
   {
    "t": "2026-12-22T11:02:15+00:00",
    "video_id": "2644187692747810",
+   "why": "top story (score 6)"
+  },
+  {
+   "t": "2026-12-22T14:02:25+00:00",
+   "video_id": "1680025093565743",
    "why": "top story (score 6)"
   }
  ],
@@ -3542,7 +3569,7 @@
  ],
  "roundup_day": "2026-12-21",
  "score_sched": {
-  "fetched": "2026-12-22T13:30:58+00:00",
+  "fetched": "2026-12-22T14:01:25+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3565,12 +3592,12 @@
  },
  "comments_day": {
   "d": "2026-12-22",
-  "n": 6
+  "n": 7
  },
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-22T12:01:02+00:00",
+  "t": "2026-12-22T14:01:23+00:00",
   "google": [
    [
     "rinku singh",
@@ -3616,6 +3643,31 @@
     "स्मृति मंधाना",
     "#SmritiMandhana",
     "200+"
+   ],
+   [
+    "अर्शदीप सिंह",
+    "#ArshdeepSingh",
+    "200+"
+   ],
+   [
+    "virat kohli anushka sharma",
+    "#ViratKohli",
+    "200+"
+   ],
+   [
+    "वरुण चक्रवर्ती",
+    "#VarunChakravarthy",
+    "200+"
+   ],
+   [
+    "sri lanka vs india",
+    "#INDvSL",
+    "1000000+"
+   ],
+   [
+    "श्रीलंका क्रिकेट टीम बनाम भारतीय क्रिकेट टीम के मैच का स्कोरकार्ड",
+    "#INDvSL",
+    "50000+"
    ]
   ],
   "buzz": [
