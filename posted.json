@@ -447,7 +447,11 @@
   "1e68d36730ba5288",
   "5a3b935a6f508977",
   "7e6aea43503efb52",
-  "c24ea275bf1b82e6"
+  "c24ea275bf1b82e6",
+  "4c909be4ad74fceb",
+  "197036d2d1e9b87f",
+  "0ee7dcaea8c5f121",
+  "432552903364536c"
  ],
  "log": [
   {
@@ -2975,6 +2979,24 @@
    "title": "पाकिस्तान की PSL में खेलेंगे स्टीव स्मिथ, इतने करोड़ में हुई डील ट्रेविस हेड को - ABP News",
    "post_id": "255297287672610_122266663526254288",
    "hook": "स्टीव स्मिथ पाकिस्तान की PSL में"
+  },
+  {
+   "t": "2026-12-22T15:20:07+00:00",
+   "title": "LIVE: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122266669352254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-22T15:20:36+00:00",
+   "title": "Nicholas Pooran named LSG captain for IPL 2027",
+   "post_id": "255297287672610_122266669532254288",
+   "hook": "Nicholas Pooran leads LSG"
+  },
+  {
+   "t": "2026-12-22T15:20:56+00:00",
+   "title": "Rohit Sharma As Captain: Did He Say No Or Did BCCI Reject? - Tupaki English",
+   "post_id": "255297287672610_122266669754254288",
+   "hook": "Rohit Sharma declines captaincy role"
   }
  ],
  "replied": [
@@ -3207,8 +3229,8 @@
   },
   "5c4e90b8-1b4a-40b4-bf1d-6e524b5cd3bc": {
    "preview": true,
-   "live_n": 1,
-   "live_t": "2026-12-22T14:01:25+00:00"
+   "live_n": 2,
+   "live_t": "2026-12-22T15:20:07+00:00"
   }
  },
  "reels": [
@@ -3583,7 +3605,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-22T15:01:14+00:00",
+  "fetched": "2026-12-22T15:20:07+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3606,7 +3628,7 @@
  },
  "comments_day": {
   "d": "2026-12-22",
-  "n": 9
+  "n": 12
  },
  "_hot": true,
  "analytics_week": "2026-W51",
