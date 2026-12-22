@@ -2828,6 +2828,12 @@
    "title": "The first ODI was played in 1971 in Melbourne, Australia vs England",
    "post_id": "255297287672610_122266561478254288",
    "filler": true
+  },
+  {
+   "t": "2026-12-22T04:31:04+00:00",
+   "title": "India won the first ever T20 World Cup in 2007, beating Pakistan in the final",
+   "post_id": "255297287672610_122266570466254288",
+   "filler": true
   }
  ],
  "replied": [
@@ -3387,7 +3393,7 @@
  ],
  "roundup_day": "2026-12-21",
  "score_sched": {
-  "fetched": "2026-12-22T03:01:13+00:00",
+  "fetched": "2026-12-22T04:31:03+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
