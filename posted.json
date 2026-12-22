@@ -441,7 +441,9 @@
   "78cc444ea33248da",
   "3398f0e9498f3b6f",
   "4d5f6355111e9985",
-  "9497eceef7d8a3f3"
+  "9497eceef7d8a3f3",
+  "35271929c19fb27a",
+  "a43d21ae19008453"
  ],
  "log": [
   {
@@ -2933,6 +2935,12 @@
    "title": "Ben Stokes named Kolkata Knight Riders captain for 2027 IPL season - Al Jazeera",
    "post_id": "255297287672610_122266650656254288",
    "hook": "Ben Stokes takes charge"
+  },
+  {
+   "t": "2026-12-22T13:01:16+00:00",
+   "title": "Rohit Sharma to Ben Stokes: Meet all 10 captains in IPL 2027 season - India.com",
+   "post_id": "255297287672610_122266652888254288",
+   "hook": "Rohit Sharma named captain"
   }
  ],
  "replied": [
@@ -3534,7 +3542,7 @@
  ],
  "roundup_day": "2026-12-21",
  "score_sched": {
-  "fetched": "2026-12-22T12:31:00+00:00",
+  "fetched": "2026-12-22T13:01:04+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3557,7 +3565,7 @@
  },
  "comments_day": {
   "d": "2026-12-22",
-  "n": 5
+  "n": 6
  },
  "_hot": true,
  "analytics_week": "2026-W51",
