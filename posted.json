@@ -2997,6 +2997,12 @@
    "title": "Rohit Sharma As Captain: Did He Say No Or Did BCCI Reject? - Tupaki English",
    "post_id": "255297287672610_122266669754254288",
    "hook": "Rohit Sharma declines captaincy role"
+  },
+  {
+   "t": "2026-12-22T15:30:56+00:00",
+   "title": "INNINGS BREAK: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122266670876254288",
+   "score": true
   }
  ],
  "replied": [
@@ -3230,7 +3236,8 @@
   "5c4e90b8-1b4a-40b4-bf1d-6e524b5cd3bc": {
    "preview": true,
    "live_n": 2,
-   "live_t": "2026-12-22T15:20:07+00:00"
+   "live_t": "2026-12-22T15:30:56+00:00",
+   "break": true
   }
  },
  "reels": [
@@ -3605,7 +3612,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-22T15:20:07+00:00",
+  "fetched": "2026-12-22T15:30:56+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3628,7 +3635,7 @@
  },
  "comments_day": {
   "d": "2026-12-22",
-  "n": 12
+  "n": 13
  },
  "_hot": true,
  "analytics_week": "2026-W51",
