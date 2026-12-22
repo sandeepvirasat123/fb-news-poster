@@ -482,7 +482,7 @@ def check(cfg, page_id, token):
     log("Checking free AI images (Cloudflare)…")
     acc, tok = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip()
     if tok:
-        log(f"  Token: {len(tok)} characters, starts '{tok[:4]}…' ; Account ID: {len(acc)} characters, starts '{acc[:4]}…'")
+        log(f"  Token: {len(tok)} characters, starts '{tok[:4]}…', fingerprint {hashlib.sha256(tok.encode()).hexdigest()[:10]} ; Account ID: {len(acc)} characters, starts '{acc[:4]}…'")
         if tok.startswith(("gh", "github_pat")):
             log("  ❌ CF_API_TOKEN looks like a GitHub token, not a Cloudflare one")
         for name, url in (("user token", "https://api.cloudflare.com/client/v4/user/tokens/verify"),
