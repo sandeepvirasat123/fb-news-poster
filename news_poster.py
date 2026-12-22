@@ -480,6 +480,23 @@ def check(cfg, page_id, token):
             elif exp:
                 log(f"  ⚠️  Token expires {datetime.fromtimestamp(exp)} — run --get-token for a permanent one")
     log("Checking free AI images (Cloudflare)…")
+    acc, tok = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip()
+    if tok:
+        log(f"  Token: {len(tok)} characters, starts '{tok[:4]}…' ; Account ID: {len(acc)} characters, starts '{acc[:4]}…'")
+        if tok.startswith(("gh", "github_pat")):
+            log("  ❌ CF_API_TOKEN looks like a GitHub token, not a Cloudflare one")
+        for name, url in (("user token", "https://api.cloudflare.com/client/v4/user/tokens/verify"),
+                          ("account token", f"https://api.cloudflare.com/client/v4/accounts/{acc}/tokens/verify"),
+                          ("account access", f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/models/search?per_page=1")):
+            try:
+                req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    res = json.loads(r.read())
+                log(f"  {name}: OK {res.get('result', {}).get('status', '') if isinstance(res.get('result'), dict) else ''}")
+            except urllib.error.HTTPError as e:
+                log(f"  {name}: HTTP {e.code} {e.read()[:160]!r}")
+            except Exception as e:  # noqa: BLE001
+                log(f"  {name}: {e}")
     if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"):
         try:
             import poster
