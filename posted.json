@@ -459,7 +459,9 @@
   "feb3f2a69dbfe82d",
   "8f89b86ab7ed3c86",
   "2926333ef50e2421",
-  "a55afe74f25a8912"
+  "a55afe74f25a8912",
+  "5b469bef996ca3a6",
+  "5d53f48b028b3529"
  ],
  "log": [
   {
@@ -3035,6 +3037,18 @@
    "title": "Mandhana and Shafali's epic centuries power India to 378",
    "post_id": "255297287672610_122266678052254288",
    "hook": "Mandhana and Shafali dominate with centuries"
+  },
+  {
+   "t": "2026-12-22T18:01:33+00:00",
+   "title": "अक्षर पटेल ने टी20I में किया बड़ा कमाल: POTM अवॉर्ड के मामले में हार्दिक-बुमराह को छोड़ा पीछे, चार विकेट झटके - Amar Ujala",
+   "post_id": "255297287672610_122266687424254288",
+   "hook": "अक्षर पटेल ने टी20I में चार विकेट लिए"
+  },
+  {
+   "t": "2026-12-22T18:01:47+00:00",
+   "title": "Gautam Gambhir sleeping video row: BCCI takes firm action against employee who reportedly leaked secretly recorded video inside team bus - Yahoo Sports",
+   "post_id": "255297287672610_122266687544254288",
+   "hook": "BCCI takes action"
   }
  ],
  "replied": [
@@ -3645,7 +3659,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-22T17:31:07+00:00",
+  "fetched": "2026-12-22T18:01:20+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
