@@ -428,7 +428,8 @@
   "bc9c313f65a8b167",
   "b33c236fcc9561ed",
   "f85fc2ff1fa97860",
-  "822b3319d011cbfc"
+  "822b3319d011cbfc",
+  "4b074f060911bdd0"
  ],
  "log": [
   {
@@ -2854,6 +2855,18 @@
    "title": "Ishan Kishan To Lead India In Zimbabwe ODIs, New Vice-Captain Revealed: Sources",
    "post_id": "255297287672610_122266589006254288",
    "hook": "Ishan Kishan leads India"
+  },
+  {
+   "t": "2026-12-22T08:31:02+00:00",
+   "title": "MATCH DAY: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122266591190254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-22T08:31:30+00:00",
+   "title": "No Winner In Virat Kohli vs Gautam Gambhir Fan Rivalry But Indian Cricket Sure To Lose",
+   "post_id": "255297287672610_122266591424254288",
+   "hook": "Virat Kohli fans clash with Gautam Gambhir supporters"
   }
  ],
  "replied": [
@@ -3080,6 +3093,9 @@
    "result": true
   },
   "5fc6291a-72fd-4022-84cc-7e2c9410cc34": {
+   "preview": true
+  },
+  "5c4e90b8-1b4a-40b4-bf1d-6e524b5cd3bc": {
    "preview": true
   }
  },
@@ -3429,11 +3445,19 @@
   {
    "t": "2026-12-22T08:13:48+00:00",
    "id": "3215801102089332"
+  },
+  {
+   "t": "2026-12-22T08:31:08+00:00",
+   "id": "1535089445350837"
+  },
+  {
+   "t": "2026-12-22T08:31:35+00:00",
+   "id": "1704531024405521"
   }
  ],
  "roundup_day": "2026-12-21",
  "score_sched": {
-  "fetched": "2026-12-22T08:10:50+00:00",
+  "fetched": "2026-12-22T08:30:57+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
