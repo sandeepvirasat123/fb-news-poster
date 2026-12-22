@@ -3049,6 +3049,12 @@
    "title": "Gautam Gambhir sleeping video row: BCCI takes firm action against employee who reportedly leaked secretly recorded video inside team bus - Yahoo Sports",
    "post_id": "255297287672610_122266687544254288",
    "hook": "BCCI takes action"
+  },
+  {
+   "t": "2026-12-22T18:30:59+00:00",
+   "title": "RESULT: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122266690052254288",
+   "score": true
   }
  ],
  "replied": [
@@ -3284,7 +3290,8 @@
    "preview": true,
    "live_n": 2,
    "live_t": "2026-12-22T15:30:56+00:00",
-   "break": true
+   "break": true,
+   "result": true
   }
  },
  "reels": [
@@ -3655,11 +3662,15 @@
   {
    "t": "2026-12-22T09:32:03+00:00",
    "id": "2345167062936812"
+  },
+  {
+   "t": "2026-12-22T18:31:18+00:00",
+   "id": "4851496398452941"
   }
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-22T18:01:20+00:00",
+  "fetched": "2026-12-22T18:30:59+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3682,13 +3693,13 @@
   ]
  },
  "comments_day": {
-  "d": "2026-12-22",
-  "n": 19
+  "d": "2026-12-23",
+  "n": 1
  },
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-22T16:01:31+00:00",
+  "t": "2026-12-22T18:30:56+00:00",
   "google": [
    [
     "rinku singh",
