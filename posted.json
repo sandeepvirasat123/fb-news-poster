@@ -426,7 +426,9 @@
   "924cb6996add57b3",
   "fbf2fa8d39d05fbc",
   "bc9c313f65a8b167",
-  "b33c236fcc9561ed"
+  "b33c236fcc9561ed",
+  "f85fc2ff1fa97860",
+  "822b3319d011cbfc"
  ],
  "log": [
   {
@@ -2840,6 +2842,18 @@
    "title": "MATCH DAY: India Women vs South Africa Women, India Women tour of South Africa, 2026",
    "post_id": "255297287672610_122266581878254288",
    "score": true
+  },
+  {
+   "t": "2026-12-22T08:11:04+00:00",
+   "title": "IND vs ZIM: Why Rohit Sharma isn't in line for India captaincy even with Shubman Gill, KL Rahul out for BGT preparation? - Livemint",
+   "post_id": "255297287672610_122266588874254288",
+   "hook": "Rohit Sharma's India captaincy hopes are impacted by team selection ahead of a series"
+  },
+  {
+   "t": "2026-12-22T08:11:21+00:00",
+   "title": "Ishan Kishan To Lead India In Zimbabwe ODIs, New Vice-Captain Revealed: Sources",
+   "post_id": "255297287672610_122266589006254288",
+   "hook": "Ishan Kishan leads India"
   }
  ],
  "replied": [
@@ -3204,6 +3218,11 @@
    "t": "2026-12-21T14:30:57+00:00",
    "video_id": "30846976594892371",
    "why": "evening top-3 roundup"
+  },
+  {
+   "t": "2026-12-22T08:11:21+00:00",
+   "video_id": "2422401891496913",
+   "why": "top story (score 14)"
   }
  ],
  "stories": [
@@ -3402,11 +3421,19 @@
   {
    "t": "2026-12-22T07:01:13+00:00",
    "id": "1529226455973532"
+  },
+  {
+   "t": "2026-12-22T08:13:43+00:00",
+   "id": "1389060303214881"
+  },
+  {
+   "t": "2026-12-22T08:13:48+00:00",
+   "id": "3215801102089332"
   }
  ],
  "roundup_day": "2026-12-21",
  "score_sched": {
-  "fetched": "2026-12-22T08:01:23+00:00",
+  "fetched": "2026-12-22T08:10:50+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
