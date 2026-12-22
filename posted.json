@@ -452,7 +452,9 @@
   "197036d2d1e9b87f",
   "0ee7dcaea8c5f121",
   "432552903364536c",
-  "60dffd90d6b2fc74"
+  "60dffd90d6b2fc74",
+  "9baf98c054513618",
+  "c49d3e0cbfd5f6f5"
  ],
  "log": [
   {
@@ -3016,6 +3018,18 @@
    "title": "मंधाना की आंधी, शेफाली का धमाका! 38 वनडे के इंतजार के बाद आया पहला शतक, भारतीय कप्तान ने रचा इतिहास - AajTak",
    "post_id": "255297287672610_122266675052254288",
    "hook": "मंधाना ने वनडे में पहला शतक बनाया"
+  },
+  {
+   "t": "2026-12-22T16:31:35+00:00",
+   "title": "'Yuvraj will breathe a sigh of relief': Ravi Shastri and Indian fans react as Abhishek Sharma narrowly misses out on 6 sixes record in Rajkot - Yahoo Sports",
+   "post_id": "255297287672610_122266677872254288",
+   "hook": "Abhishek Sharma's impressive innings was a major talking point in the Rajkot match"
+  },
+  {
+   "t": "2026-12-22T16:31:53+00:00",
+   "title": "Mandhana and Shafali's epic centuries power India to 378",
+   "post_id": "255297287672610_122266678052254288",
+   "hook": "Mandhana and Shafali dominate with centuries"
   }
  ],
  "replied": [
@@ -3626,7 +3640,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-22T16:01:34+00:00",
+  "fetched": "2026-12-22T16:30:57+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
