@@ -934,6 +934,11 @@ _RUN_STATE = {}
 
 def run(cfg, page_id, token, dry):
     code = _run(cfg, page_id, token, dry)
+    import writer
+    if writer.AUTH_FAILED.get("yes"):
+        log("❌ Cloudflare AI rejected CF_API_TOKEN (401) — no news can be written. "
+            "Make a new Cloudflare API token (Workers AI: Read + Edit) and update the CF_API_TOKEN secret.")
+        code = 1  # failed run = GitHub sends you an email
     state = _RUN_STATE.get("state")
     if PENDING and state is not None:
         for job in PENDING:

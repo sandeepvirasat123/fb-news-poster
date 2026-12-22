@@ -11,6 +11,7 @@ If a write-up fails the checks, the story is skipped (never posted with copied t
 import json
 import re
 
+AUTH_FAILED = {}  # set when the Cloudflare token is rejected
 MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
           "@cf/meta/llama-3.1-8b-instruct-fast"]  # 2 tries on the big model, then the small one
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
@@ -73,6 +74,9 @@ def write_story(title, summary, desc, source, cf_run, log=print):
             res = cf_run(model, {"messages": [{"role": "system", "content": system},
                                               {"role": "user", "content": user}], "max_tokens": 300})
         except Exception as e:  # noqa: BLE001
+            if "401" in str(e) or "Authentication error" in str(e):
+                AUTH_FAILED["yes"] = True
+                return None  # bad token: other models will fail the same way
             log(f"   (writer {model.split('/')[-1]} failed: {e})")
             continue
         raw = res.get("response")
