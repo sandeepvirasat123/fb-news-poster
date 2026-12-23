@@ -1,56 +1,56 @@
 {
   "page": {
     "name": "Cricketfeverzone",
-    "followers_count": 788,
-    "fan_count": 788,
+    "followers_count": 791,
+    "fan_count": 791,
     "id": "255297287672610"
   },
-  "posts_analysed": 150,
+  "posts_analysed": 300,
   "by_type": {
     "fan post": {
-      "posts": 4,
-      "avg_engagement": 0.0
+      "posts": 19,
+      "avg_engagement": 0.21
     },
     "news": {
-      "posts": 104,
-      "avg_engagement": 3.38
+      "posts": 198,
+      "avg_engagement": 3.21
     },
     "reel/video": {
-      "posts": 17,
-      "avg_engagement": 0.76
+      "posts": 36,
+      "avg_engagement": 0.75
     },
     "scorecard": {
-      "posts": 25,
-      "avg_engagement": 1.04
+      "posts": 47,
+      "avg_engagement": 1.21
     }
   },
   "by_time_ist": {
     "07-12": {
-      "posts": 62,
-      "avg_engagement": 3.56
+      "posts": 116,
+      "avg_engagement": 3.11
     },
     "12-18": {
-      "posts": 53,
-      "avg_engagement": 1.81
+      "posts": 107,
+      "avg_engagement": 1.93
     },
     "18-24": {
-      "posts": 35,
-      "avg_engagement": 2.11
+      "posts": 77,
+      "avg_engagement": 2.04
     }
   },
   "by_language": {
     "English": {
-      "posts": 108,
-      "avg_engagement": 2.82
+      "posts": 209,
+      "avg_engagement": 2.61
     },
     "Hindi": {
-      "posts": 42,
-      "avg_engagement": 2.05
+      "posts": 91,
+      "avg_engagement": 1.96
     }
   },
   "totals": {
-    "reactions": 65,
-    "comments": 163,
+    "reactions": 102,
+    "comments": 311,
     "shares": 0
   },
   "top_posts": [
@@ -64,7 +64,8 @@
       "comments": 11,
       "shares": 0,
       "score": 23,
-      "text": "🔥 Shubman Gill celebrates century"
+      "text": "🔥 Shubman Gill celebrates century",
+      "views": 16
     },
     {
       "id": "255297287672610_122266304138254288",
@@ -76,7 +77,8 @@
       "comments": 7,
       "shares": 0,
       "score": 16,
-      "text": "⚡ Gautam Gambhir loses temper"
+      "text": "⚡ Gautam Gambhir loses temper",
+      "views": 17
     },
     {
       "id": "255297287672610_122266168898254288",
@@ -88,7 +90,8 @@
       "comments": 7,
       "shares": 0,
       "score": 15,
-      "text": "⚡ Rohit Sharma leads India"
+      "text": "⚡ Rohit Sharma leads India",
+      "views": 9
     },
     {
       "id": "255297287672610_122266171418254288",
@@ -100,7 +103,8 @@
       "comments": 7,
       "shares": 0,
       "score": 14,
-      "text": "🏏 Virat Kohli gets massive offer"
+      "text": "🏏 Virat Kohli gets massive offer",
+      "views": 14
     },
     {
       "id": "255297287672610_122266023146254288",
@@ -112,7 +116,47 @@
       "comments": 6,
       "shares": 0,
       "score": 13,
-      "text": "🏏 Virat Kohli auctioned to team"
+      "text": "🏏 Virat Kohli auctioned to team",
+      "views": 5
+    },
+    {
+      "id": "255297287672610_122266755446254288",
+      "ist": "2026-12-23 11:31",
+      "hour": 11,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 5,
+      "shares": 0,
+      "score": 10,
+      "text": "📋 श्रेयस अय्यर को कप्तानी सौंपी गई",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266747856254288",
+      "ist": "2026-12-23 10:31",
+      "hour": 10,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 5,
+      "shares": 0,
+      "score": 10,
+      "text": "📋 Shreyas Iyer leads India",
+      "views": 9
+    },
+    {
+      "id": "255297287672610_122266727318254288",
+      "ist": "2026-12-23 07:31",
+      "hour": 7,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 5,
+      "shares": 0,
+      "score": 10,
+      "text": "📋 भारतीय महिला क्रिकेट टीम ने साउथ अफ्रीका को ध्वस्त किया",
+      "views": 11
     },
     {
       "id": "255297287672610_122266009244254288",
@@ -124,11 +168,1211 @@
       "comments": 5,
       "shares": 0,
       "score": 10,
-      "text": "⚡ Shoaib Akhtar speaks to India"
+      "text": "⚡ Shoaib Akhtar speaks to India",
+      "views": 8
     },
     {
-      "id": "255297287672610_122266161188254288",
-      "ist": "2026-12-19 08:31",
+      "id": "255297287672610_122266658396254288",
+      "ist": "2026-12-22 19:32",
+      "hour": 19,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 4,
+      "shares": 0,
+      "score": 8,
+      "text": "🔥 वैभव सूर्यवंशी ने भारत में अंतरराष्ट्रीय क्रिकेट में अपनी शुरुआत में रिकॉर्ड तोड़ दिया ह",
+      "views": 8
+    }
+  ],
+  "zero_engagement_share": 0.2,
+  "rows": [
+    {
+      "id": "255297287672610_122266800104254288",
+      "ist": "2026-12-23 19:01",
+      "hour": 19,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 BCCI names squad",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266799978254288",
+      "ist": "2026-12-23 19:01",
+      "hour": 19,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 स्मृति मंधाना ने नया वर्ल्ड रिकॉर्ड बनाया",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266797278254288",
+      "ist": "2026-12-23 18:33",
+      "hour": 18,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "score": 1,
+      "text": "Virat Kohli and Rohit Sharma lead",
+      "views": 57
+    },
+    {
+      "id": "255297287672610_122266796780254288",
+      "ist": "2026-12-23 18:31",
+      "hour": 18,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ Virat Kohli and Rohit Sharma lead",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266789634254288",
+      "ist": "2026-12-23 17:32",
+      "hour": 17,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 श्रेयस को मिली टीम की कमान",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266789352254288",
+      "ist": "2026-12-23 17:31",
+      "hour": 17,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 1,
+      "shares": 0,
+      "score": 3,
+      "text": "🏆 Shreyas Iyer warns team management",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266780736254288",
+      "ist": "2026-12-23 16:01",
+      "hour": 16,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 Abhishek Sharma sets new record",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266777964254288",
+      "ist": "2026-12-23 15:32",
+      "hour": 15,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "Rohit Sharma rises quickly",
+      "views": 233
+    },
+    {
+      "id": "255297287672610_122266777592254288",
+      "ist": "2026-12-23 15:31",
+      "hour": 15,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ England's Root and Robinson make history",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266777376254288",
+      "ist": "2026-12-23 15:31",
+      "hour": 15,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 Rohit Sharma rises quickly",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266770380254288",
+      "ist": "2026-12-23 14:01",
+      "hour": 14,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Mohammed Siraj impresses Mohammad Azharuddin",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266770272254288",
+      "ist": "2026-12-23 14:00",
+      "hour": 14,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 R Ashwin warns India",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266768130254288",
+      "ist": "2026-12-23 13:31",
+      "hour": 13,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 शेफाली वर्मा ने इतिहास रचा",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266763672254288",
+      "ist": "2026-12-23 12:36",
+      "hour": 12,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Mohammed Siraj misses out",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266763126254288",
+      "ist": "2026-12-23 12:31",
+      "hour": 12,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🚨 शुभमन गिल और केएल राहुल बाहर हो गए",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266758920254288",
+      "ist": "2026-12-23 12:01",
+      "hour": 12,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 2,
+      "shares": 0,
+      "score": 4,
+      "text": "⚡ Axar Patel makes history",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266755770254288",
+      "ist": "2026-12-23 11:33",
+      "hour": 11,
+      "kind": "reel/video",
+      "hindi": true,
+      "reactions": 2,
+      "comments": 0,
+      "shares": 0,
+      "score": 2,
+      "text": "श्रेयस अय्यर को कप्तानी सौंपी गई",
+      "views": 102
+    },
+    {
+      "id": "255297287672610_122266755446254288",
+      "ist": "2026-12-23 11:31",
+      "hour": 11,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 5,
+      "shares": 0,
+      "score": 10,
+      "text": "📋 श्रेयस अय्यर को कप्तानी सौंपी गई",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266747856254288",
+      "ist": "2026-12-23 10:31",
+      "hour": 10,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 5,
+      "shares": 0,
+      "score": 10,
+      "text": "📋 Shreyas Iyer leads India",
+      "views": 9
+    },
+    {
+      "id": "255297287672610_122266744940254288",
+      "ist": "2026-12-23 10:01",
+      "hour": 10,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 2,
+      "shares": 0,
+      "score": 4,
+      "text": "📋 Shreyas Iyer has joined the competition for India's ODI captaincy alongside Ishan Kishan",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122266744808254288",
+      "ist": "2026-12-23 10:01",
+      "hour": 10,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 3,
+      "shares": 0,
+      "score": 7,
+      "text": "📋 India selects squad with Shreyas Iyer leading",
+      "views": 13
+    },
+    {
+      "id": "255297287672610_122266740770254288",
+      "ist": "2026-12-23 09:31",
+      "hour": 9,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zealand 202",
+      "views": 14
+    },
+    {
+      "id": "255297287672610_122266737362254288",
+      "ist": "2026-12-23 09:02",
+      "hour": 9,
+      "kind": "reel/video",
+      "hindi": true,
+      "reactions": 2,
+      "comments": 0,
+      "shares": 0,
+      "score": 2,
+      "text": "श्रेयस अय्यर ने गेंदबाजों को जीत का श्रेय दिया",
+      "views": 37
+    },
+    {
+      "id": "255297287672610_122266737176254288",
+      "ist": "2026-12-23 09:01",
+      "hour": 9,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 श्रेयस अय्यर ने गेंदबाजों को जीत का श्रेय दिया",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122266733924254288",
+      "ist": "2026-12-23 08:31",
+      "hour": 8,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ Steve Smith commits to Pakistan Super League",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266733678254288",
+      "ist": "2026-12-23 08:31",
+      "hour": 8,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 Shreyas Iyer praises team's bowling",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266727318254288",
+      "ist": "2026-12-23 07:31",
+      "hour": 7,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 5,
+      "shares": 0,
+      "score": 10,
+      "text": "📋 भारतीय महिला क्रिकेट टीम ने साउथ अफ्रीका को ध्वस्त किया",
+      "views": 11
+    },
+    {
+      "id": "255297287672610_122266727216254288",
+      "ist": "2026-12-23 07:31",
+      "hour": 7,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zea",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122266723472254288",
+      "ist": "2026-12-23 07:01",
+      "hour": 7,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 Rohit Sharma honoured by Muthoot FinCorp",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122266723316254288",
+      "ist": "2026-12-23 07:01",
+      "hour": 7,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 1,
+      "shares": 0,
+      "score": 3,
+      "text": "🏆 Axar Patel shines with four wickets in India's thrilling first T20I win over Sri Lanka",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122266692566254288",
+      "ist": "2026-12-23 00:31",
+      "hour": 0,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266690052254288",
+      "ist": "2026-12-23 00:00",
+      "hour": 0,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266687544254288",
+      "ist": "2026-12-22 23:31",
+      "hour": 23,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 BCCI takes action",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122266687424254288",
+      "ist": "2026-12-22 23:31",
+      "hour": 23,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ अक्षर पटेल ने टी20I में चार विकेट लिए",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266678052254288",
+      "ist": "2026-12-22 22:01",
+      "hour": 22,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 3,
+      "shares": 0,
+      "score": 7,
+      "text": "🔥 Mandhana and Shafali dominate with centuries",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122266677872254288",
+      "ist": "2026-12-22 22:01",
+      "hour": 22,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 3,
+      "shares": 0,
+      "score": 6,
+      "text": "🔥 Abhishek Sharma's impressive innings was a major talking point in the Rajkot match",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266675052254288",
+      "ist": "2026-12-22 21:31",
+      "hour": 21,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 मंधाना ने वनडे में पहला शतक बनाया",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266674950254288",
+      "ist": "2026-12-22 21:31",
+      "hour": 21,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India Women vs South Africa Women, India Women tour of South Africa, 20",
+      "views": 3
+    },
+    {
+      "id": "255297287672610_122266670876254288",
+      "ist": "2026-12-22 21:00",
+      "hour": 21,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266669754254288",
+      "ist": "2026-12-22 20:50",
+      "hour": 20,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Rohit Sharma declines captaincy role",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266669532254288",
+      "ist": "2026-12-22 20:50",
+      "hour": 20,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Nicholas Pooran leads LSG",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266669352254288",
+      "ist": "2026-12-22 20:50",
+      "hour": 20,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266663526254288",
+      "ist": "2026-12-22 20:01",
+      "hour": 20,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ स्टीव स्मिथ पाकिस्तान की PSL में",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266663358254288",
+      "ist": "2026-12-22 20:01",
+      "hour": 20,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 5
+    },
+    {
+      "id": "255297287672610_122266659014254288",
+      "ist": "2026-12-22 19:34",
+      "hour": 19,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "Vaibhav Sooryavanshi debuts at home",
+      "views": 92
+    },
+    {
+      "id": "255297287672610_122266658396254288",
+      "ist": "2026-12-22 19:32",
+      "hour": 19,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 4,
+      "shares": 0,
+      "score": 8,
+      "text": "🔥 वैभव सूर्यवंशी ने भारत में अंतरराष्ट्रीय क्रिकेट में अपनी शुरुआत में रिकॉर्ड तोड़ दिया ह",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122266657856254288",
+      "ist": "2026-12-22 19:31",
+      "hour": 19,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 Vaibhav Sooryavanshi debuts at home",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266657676254288",
+      "ist": "2026-12-22 19:31",
+      "hour": 19,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266652888254288",
+      "ist": "2026-12-22 18:31",
+      "hour": 18,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Rohit Sharma named captain",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266650656254288",
+      "ist": "2026-12-22 18:01",
+      "hour": 18,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Ben Stokes takes charge",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266650362254288",
+      "ist": "2026-12-22 18:01",
+      "hour": 18,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 Shubman Gill and Virat Kohli dominate",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266650104254288",
+      "ist": "2026-12-22 18:01",
+      "hour": 18,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 13
+    },
+    {
+      "id": "255297287672610_122266628678254288",
+      "ist": "2026-12-22 17:01",
+      "hour": 17,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 कप्तान कमिंस वापसी कर रहे हैं",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266617908254288",
+      "ist": "2026-12-22 16:34",
+      "hour": 16,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "Gautam Gambhir criticizes Indian media coverage of cricket, sparking debate among fans",
+      "views": 283
+    },
+    {
+      "id": "255297287672610_122266615364254288",
+      "ist": "2026-12-22 16:32",
+      "hour": 16,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ Smriti Mandhana's impressive form has earned her the top spot in ODI batting rankings",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122266614860254288",
+      "ist": "2026-12-22 16:31",
+      "hour": 16,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ Gautam Gambhir criticizes Indian media coverage of cricket, sparking debate among fans",
+      "views": 0
+    },
+    {
+      "id": "255297287672610_122266599536254288",
+      "ist": "2026-12-22 15:31",
+      "hour": 15,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 3,
+      "shares": 0,
+      "score": 7,
+      "text": "📋 Rohit Sharma finds partner",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266596566254288",
+      "ist": "2026-12-22 15:01",
+      "hour": 15,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 अभिषेक शर्मा श्रीलंका के खिलाफ अपनी पहली अंतरराष्ट्रीय पारी में शानदार प्रदर्शन कर रहे ह",
+      "views": 9
+    },
+    {
+      "id": "255297287672610_122266596290254288",
+      "ist": "2026-12-22 15:01",
+      "hour": 15,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 3,
+      "shares": 0,
+      "score": 6,
+      "text": "⚡ स्मृति मंधाना ने वनडे रैंकिंग में टॉप स्थान हासिल किया",
+      "views": 3
+    },
+    {
+      "id": "255297287672610_122266591424254288",
+      "ist": "2026-12-22 14:01",
+      "hour": 14,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 2,
+      "shares": 0,
+      "score": 4,
+      "text": "⚡ Virat Kohli fans clash with Gautam Gambhir supporters",
+      "views": 3
+    },
+    {
+      "id": "255297287672610_122266591190254288",
+      "ist": "2026-12-22 14:00",
+      "hour": 14,
+      "kind": "scorecard",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266589534254288",
+      "ist": "2026-12-22 13:43",
+      "hour": 13,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "Rohit Sharma's India captaincy hopes are impacted by team selection ahead of a series",
+      "views": 214
+    },
+    {
+      "id": "255297287672610_122266589006254288",
+      "ist": "2026-12-22 13:41",
+      "hour": 13,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Ishan Kishan leads India",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266588874254288",
+      "ist": "2026-12-22 13:40",
+      "hour": 13,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 2,
+      "shares": 0,
+      "score": 4,
+      "text": "📋 Rohit Sharma's India captaincy hopes are impacted by team selection ahead of a series",
+      "views": 1
+    },
+    {
+      "id": "255297287672610_122266581878254288",
+      "ist": "2026-12-22 12:31",
+      "hour": 12,
+      "kind": "scorecard",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 3
+    },
+    {
+      "id": "255297287672610_122266570466254288",
+      "ist": "2026-12-22 10:01",
+      "hour": 10,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 21
+    },
+    {
+      "id": "255297287672610_122266561478254288",
+      "ist": "2026-12-22 08:01",
+      "hour": 8,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 2,
+      "comments": 0,
+      "shares": 0,
+      "score": 2,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 16
+    },
+    {
+      "id": "255297287672610_122266501136254288",
+      "ist": "2026-12-21 20:02",
+      "hour": 20,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "score": 1,
+      "text": "🏏 Today's top 3 cricket stories",
+      "views": 258
+    },
+    {
+      "id": "255297287672610_122266501184254288",
+      "ist": "2026-12-21 20:02",
+      "hour": 20,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "⚔️ 𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞",
+      "views": 13
+    },
+    {
+      "id": "255297287672610_122266490618254288",
+      "ist": "2026-12-21 18:31",
+      "hour": 18,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🤔 𝗙𝗔𝗡 𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡",
+      "views": 18
+    },
+    {
+      "id": "255297287672610_122266478600254288",
+      "ist": "2026-12-21 16:31",
+      "hour": 16,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ Rohit Sharma tops run scorers",
+      "views": 24
+    },
+    {
+      "id": "255297287672610_122266476038254288",
+      "ist": "2026-12-21 16:01",
+      "hour": 16,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 2,
+      "comments": 1,
+      "shares": 0,
+      "score": 4,
+      "text": "🚨 Starc misses first test in years",
+      "views": 24
+    },
+    {
+      "id": "255297287672610_122266475918254288",
+      "ist": "2026-12-21 16:01",
+      "hour": 16,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 4,
+      "comments": 1,
+      "shares": 0,
+      "score": 6,
+      "text": "🏆 सूर्यकुमार की कप्तानी में भारत ने जीत हासिल की",
+      "views": 28
+    },
+    {
+      "id": "255297287672610_122266469648254288",
+      "ist": "2026-12-21 15:01",
+      "hour": 15,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 PBKS coach Paras Mhambrey speaks",
+      "views": 9
+    },
+    {
+      "id": "255297287672610_122266467200254288",
+      "ist": "2026-12-21 14:33",
+      "hour": 14,
+      "kind": "reel/video",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "साई सुदर्शन का शानदार प्रदर्शन जारी",
+      "views": 274
+    },
+    {
+      "id": "255297287672610_122266466888254288",
+      "ist": "2026-12-21 14:31",
+      "hour": 14,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ अन्वय द्रविड़ ने कर्नाटक के लिए डेब्यू किया",
+      "views": 10
+    },
+    {
+      "id": "255297287672610_122266466720254288",
+      "ist": "2026-12-21 14:31",
+      "hour": 14,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 साई सुदर्शन का शानदार प्रदर्शन जारी",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266464242254288",
+      "ist": "2026-12-21 14:01",
+      "hour": 14,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Australia vs New Zealand, New Zealand tour of Australia, 2026-27",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266458884254288",
+      "ist": "2026-12-21 13:01",
+      "hour": 13,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 1,
+      "shares": 0,
+      "score": 3,
+      "text": "⚡ Mohammed Shami enters politics",
+      "views": 9
+    },
+    {
+      "id": "255297287672610_122266458674254288",
+      "ist": "2026-12-21 13:01",
+      "hour": 13,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 MS Dhoni saves pro gamer",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122266456358254288",
+      "ist": "2026-12-21 12:39",
+      "hour": 12,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ MS Dhoni attends grand finale",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122266452326254288",
+      "ist": "2026-12-21 12:01",
+      "hour": 12,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 3,
+      "shares": 0,
+      "score": 6,
+      "text": "🔥 विराट कोहली रिकॉर्ड तोड़ने की दौड में",
+      "views": 12
+    },
+    {
+      "id": "255297287672610_122266449662254288",
+      "ist": "2026-12-21 11:33",
+      "hour": 11,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "Shardul Thakur suffers hamstring injury",
+      "views": 15
+    },
+    {
+      "id": "255297287672610_122266449338254288",
+      "ist": "2026-12-21 11:31",
+      "hour": 11,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 Virat Kohli sold in auction",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122266449200254288",
+      "ist": "2026-12-21 11:31",
+      "hour": 11,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 3,
+      "shares": 0,
+      "score": 6,
+      "text": "🚨 Shardul Thakur suffers hamstring injury",
+      "views": 12
+    },
+    {
+      "id": "255297287672610_122266446596254288",
+      "ist": "2026-12-21 11:00",
+      "hour": 11,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zealand 202",
+      "views": 13
+    },
+    {
+      "id": "255297287672610_122266444046254288",
+      "ist": "2026-12-21 10:31",
+      "hour": 10,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 गौतम गंभीर की कुर्सी पर खतरा",
+      "views": 7
+    },
+    {
+      "id": "255297287672610_122266440722254288",
+      "ist": "2026-12-21 10:01",
+      "hour": 10,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 3,
+      "shares": 0,
+      "score": 6,
+      "text": "⚡ Team India learns from Gill and Kohli",
+      "views": 13
+    },
+    {
+      "id": "255297287672610_122266440602254288",
+      "ist": "2026-12-21 10:01",
+      "hour": 10,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 4,
+      "shares": 0,
+      "score": 8,
+      "text": "🏆 Virat Kohli nearing milestone",
+      "views": 16
+    },
+    {
+      "id": "255297287672610_122266436498254288",
+      "ist": "2026-12-21 09:02",
+      "hour": 9,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "score": 1,
+      "text": "Mohammed Siraj faces uncertainty",
+      "views": 197
+    },
+    {
+      "id": "255297287672610_122266436300254288",
+      "ist": "2026-12-21 09:01",
+      "hour": 9,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 1,
+      "shares": 0,
+      "score": 3,
+      "text": "⚡ Mohammed Siraj faces uncertainty",
+      "views": 12
+    },
+    {
+      "id": "255297287672610_122266433906254288",
+      "ist": "2026-12-21 08:31",
       "hour": 8,
       "kind": "news",
       "hindi": false,
@@ -136,47 +1380,113 @@
       "comments": 4,
       "shares": 0,
       "score": 8,
-      "text": "🔥 Rohit Sharma approaches milestone"
+      "text": "⚡ Ex-Pak star criticizes Kohli",
+      "views": 11
     },
     {
-      "id": "255297287672610_122266315436254288",
-      "ist": "2026-12-20 11:01",
-      "hour": 11,
+      "id": "255297287672610_122266433732254288",
+      "ist": "2026-12-21 08:31",
+      "hour": 8,
       "kind": "news",
       "hindi": false,
-      "reactions": 2,
-      "comments": 2,
+      "reactions": 1,
+      "comments": 1,
       "shares": 0,
-      "score": 6,
-      "text": "⚡ Mandhana praises teammates"
+      "score": 3,
+      "text": "📋 Ravi Shastri demands stricter regulations",
+      "views": 6
     },
     {
-      "id": "255297287672610_122266169036254288",
-      "ist": "2026-12-19 10:01",
-      "hour": 10,
-      "kind": "news",
-      "hindi": true,
+      "id": "255297287672610_122266433606254288",
+      "ist": "2026-12-21 08:31",
+      "hour": 8,
+      "kind": "scorecard",
+      "hindi": false,
       "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zea",
+      "views": 12
+    },
+    {
+      "id": "255297287672610_122266429268254288",
+      "ist": "2026-12-21 07:31",
+      "hour": 7,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
       "comments": 3,
       "shares": 0,
-      "score": 6,
-      "text": "🔥 शोएब अख़्तर विराट कोहली से अपील करते हैं"
+      "score": 7,
+      "text": "⚡ Sunil Gavaskar gives batting tips",
+      "views": 10
     },
     {
-      "id": "255297287672610_122266334060254288",
-      "ist": "2026-12-20 14:31",
-      "hour": 14,
+      "id": "255297287672610_122266425758254288",
+      "ist": "2026-12-21 07:01",
+      "hour": 7,
       "kind": "news",
-      "hindi": true,
-      "reactions": 1,
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 Suryakumar Yadav praises young team",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122266425602254288",
+      "ist": "2026-12-21 07:01",
+      "hour": 7,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
       "comments": 2,
       "shares": 0,
-      "score": 5,
-      "text": "🏆 गौतम गंभीर और BCCI सचिव में तकरार"
-    }
-  ],
-  "zero_engagement_share": 0.16,
-  "rows": [
+      "score": 4,
+      "text": "🔥 Joe Root achieves milestone",
+      "views": 3
+    },
+    {
+      "id": "255297287672610_122266422866254288",
+      "ist": "2026-12-21 06:31",
+      "hour": 6,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies, 2026",
+      "views": 3
+    },
+    {
+      "id": "255297287672610_122266418480254288",
+      "ist": "2026-12-21 05:31",
+      "hour": 5,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies",
+      "views": 3
+    },
+    {
+      "id": "255297287672610_122266376846254288",
+      "ist": "2026-12-20 21:31",
+      "hour": 21,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ India's physio talks about Virat Kohli",
+      "views": 6
+    },
     {
       "id": "255297287672610_122266371470254288",
       "ist": "2026-12-20 20:31",
@@ -187,7 +1497,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ भारतीय महिला U-19 टीम ने ट्रॉफी लेने से इनकार किया"
+      "text": "⚡ भारतीय महिला U-19 टीम ने ट्रॉफी लेने से इनकार किया",
+      "views": 4
     },
     {
       "id": "255297287672610_122266371380254288",
@@ -199,7 +1510,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | England vs South Africa, England tour of South Africa, 2026-27"
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | England vs South Africa, England tour of South Africa, 2026-27",
+      "views": 9
     },
     {
       "id": "255297287672610_122266364240254288",
@@ -211,7 +1523,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 India retain title"
+      "text": "🏆 India retain title",
+      "views": 5
     },
     {
       "id": "255297287672610_122266364030254288",
@@ -223,7 +1536,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 India women's team celebrate victory"
+      "text": "🏆 India women's team celebrate victory",
+      "views": 4
     },
     {
       "id": "255297287672610_122266357058254288",
@@ -235,7 +1549,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🏆 Rohit Sharma and Virat Kohli shine"
+      "text": "🏆 Rohit Sharma and Virat Kohli shine",
+      "views": 6
     },
     {
       "id": "255297287672610_122266355804254288",
@@ -247,7 +1562,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Virat Kohli impresses with ton"
+      "text": "⚡ Virat Kohli impresses with ton",
+      "views": 7
     },
     {
       "id": "255297287672610_122266355690254288",
@@ -259,7 +1575,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🔥 भारत ने श्रीलंका को फाइनल में हराया"
+      "text": "🔥 भारत ने श्रीलंका को फाइनल में हराया",
+      "views": 4
     },
     {
       "id": "255297287672610_122266348190254288",
@@ -271,7 +1588,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Dhoni and Rahane leave cricket"
+      "text": "⚡ Dhoni and Rahane leave cricket",
+      "views": 4
     },
     {
       "id": "255297287672610_122266345166254288",
@@ -283,7 +1601,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Virat Kohli wins award"
+      "text": "⚡ Virat Kohli wins award",
+      "views": 4
     },
     {
       "id": "255297287672610_122266345058254288",
@@ -295,7 +1614,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🔥 Virat Kohli scores unbeaten century"
+      "text": "🔥 Virat Kohli scores unbeaten century",
+      "views": 5
     },
     {
       "id": "255297287672610_122266342178254288",
@@ -307,7 +1627,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?"
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 216
     },
     {
       "id": "255297287672610_122266339070254288",
@@ -319,7 +1640,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "Ishan Kishan gets batting position"
+      "text": "Ishan Kishan gets batting position",
+      "views": 262
     },
     {
       "id": "255297287672610_122266338788254288",
@@ -331,7 +1653,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "📋 Ishan Kishan gets batting position"
+      "text": "📋 Ishan Kishan gets batting position",
+      "views": 9
     },
     {
       "id": "255297287672610_122266334198254288",
@@ -343,7 +1666,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🔥 Team India superstar hits ton"
+      "text": "🔥 Team India superstar hits ton",
+      "views": 5
     },
     {
       "id": "255297287672610_122266334060254288",
@@ -355,7 +1679,8 @@
       "comments": 2,
       "shares": 0,
       "score": 5,
-      "text": "🏆 गौतम गंभीर और BCCI सचिव में तकरार"
+      "text": "🏆 गौतम गंभीर और BCCI सचिव में तकरार",
+      "views": 15
     },
     {
       "id": "255297287672610_122266331114254288",
@@ -367,7 +1692,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ वैभव सूर्यवंशी की बारी आ गई"
+      "text": "⚡ वैभव सूर्यवंशी की बारी आ गई",
+      "views": 5
     },
     {
       "id": "255297287672610_122266325438254288",
@@ -379,7 +1705,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "📋 भारतीय कप्तान श्री शुभमन गिल ने टीम इंडिया के लिए 20 खिलाड़ियों का चयन करने का ऐलान किया"
+      "text": "📋 भारतीय कप्तान श्री शुभमन गिल ने टीम इंडिया के लिए 20 खिलाड़ियों का चयन करने का ऐलान किया",
+      "views": 6
     },
     {
       "id": "255297287672610_122266325294254288",
@@ -391,7 +1718,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🔥 विराट कोहली ने फिर से शतक बनाया"
+      "text": "🔥 विराट कोहली ने फिर से शतक बनाया",
+      "views": 4
     },
     {
       "id": "255297287672610_122266323116254288",
@@ -403,7 +1731,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "Rohit Sharma achieves unique feat"
+      "text": "Rohit Sharma achieves unique feat",
+      "views": 217
     },
     {
       "id": "255297287672610_122266322852254288",
@@ -415,7 +1744,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🔥 Rohit Sharma achieves unique feat"
+      "text": "🔥 Rohit Sharma achieves unique feat",
+      "views": 2
     },
     {
       "id": "255297287672610_122266319132254288",
@@ -427,7 +1757,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🔥 कोहली ने बनाया नया रिकॉर्ड"
+      "text": "🔥 कोहली ने बनाया नया रिकॉर्ड",
+      "views": 5
     },
     {
       "id": "255297287672610_122266318904254288",
@@ -439,7 +1770,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "📋 India captain confident after ensuring team's dominant performance against Australia"
+      "text": "📋 India captain confident after ensuring team's dominant performance against Australia",
+      "views": 6
     },
     {
       "id": "255297287672610_122266315436254288",
@@ -447,11 +1779,12 @@
       "hour": 11,
       "kind": "news",
       "hindi": false,
-      "reactions": 2,
+      "reactions": 3,
       "comments": 2,
       "shares": 0,
-      "score": 6,
-      "text": "⚡ Mandhana praises teammates"
+      "score": 7,
+      "text": "⚡ Mandhana praises teammates",
+      "views": 17
     },
     {
       "id": "255297287672610_122266311770254288",
@@ -463,7 +1796,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🔥 Virat Kohli sets new record"
+      "text": "🔥 Virat Kohli sets new record",
+      "views": 6
     },
     {
       "id": "255297287672610_122266311644254288",
@@ -475,7 +1809,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Rohit Sharma stays focused"
+      "text": "⚡ Rohit Sharma stays focused",
+      "views": 5
     },
     {
       "id": "255297287672610_122266309028254288",
@@ -487,7 +1822,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "Shubman Gill reveals India plans"
+      "text": "Shubman Gill reveals India plans",
+      "views": 120
     },
     {
       "id": "255297287672610_122266308830254288",
@@ -499,7 +1835,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Shubman Gill reveals India plans"
+      "text": "⚡ Shubman Gill reveals India plans",
+      "views": 8
     },
     {
       "id": "255297287672610_122266304288254288",
@@ -511,7 +1848,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ जो रूट का धमाकेदार प्रदर्शन"
+      "text": "⚡ जो रूट का धमाकेदार प्रदर्शन",
+      "views": 4
     },
     {
       "id": "255297287672610_122266304138254288",
@@ -523,7 +1861,8 @@
       "comments": 7,
       "shares": 0,
       "score": 16,
-      "text": "⚡ Gautam Gambhir loses temper"
+      "text": "⚡ Gautam Gambhir loses temper",
+      "views": 17
     },
     {
       "id": "255297287672610_122266299902254288",
@@ -535,7 +1874,8 @@
       "comments": 11,
       "shares": 0,
       "score": 23,
-      "text": "🔥 Shubman Gill celebrates century"
+      "text": "🔥 Shubman Gill celebrates century",
+      "views": 16
     },
     {
       "id": "255297287672610_122266296554254288",
@@ -547,7 +1887,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Shubman Gill sets new record"
+      "text": "⚡ Shubman Gill sets new record",
+      "views": 3
     },
     {
       "id": "255297287672610_122266296440254288",
@@ -559,7 +1900,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🏏 ट्रेविस हेड फ्रेंचाइजी क्रिकेट से दूर"
+      "text": "🏏 ट्रेविस हेड फ्रेंचाइजी क्रिकेट से दूर",
+      "views": 8
     },
     {
       "id": "255297287672610_122266271744254288",
@@ -571,7 +1913,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India Women vs South Africa Women, India Women tour of South Africa, 2026"
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 8
     },
     {
       "id": "255297287672610_122266269380254288",
@@ -583,7 +1926,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India Women vs South Africa Women, India Women tour of South Africa, 20"
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India Women vs South Africa Women, India Women tour of South Africa, 20",
+      "views": 5
     },
     {
       "id": "255297287672610_122266266650254288",
@@ -595,7 +1939,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 3
     },
     {
       "id": "255297287672610_122266231388254288",
@@ -607,7 +1952,8 @@
       "comments": 2,
       "shares": 0,
       "score": 5,
-      "text": "⚡ रोहित शर्मा ने बड़ा मुकाम हासिल किया"
+      "text": "⚡ रोहित शर्मा ने बड़ा मुकाम हासिल किया",
+      "views": 16
     },
     {
       "id": "255297287672610_122266227248254288",
@@ -619,7 +1965,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ मोहम्मद अजहरुद्दीन वैभव सूर्यवंशी को वर्ल्ड कप में देखना चाहते हैं"
+      "text": "⚡ मोहम्मद अजहरुद्दीन वैभव सूर्यवंशी को वर्ल्ड कप में देखना चाहते हैं",
+      "views": 12
     },
     {
       "id": "255297287672610_122266227050254288",
@@ -631,7 +1978,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🔥 जो रूट ने नया रिकॉर्ड बनाया"
+      "text": "🔥 जो रूट ने नया रिकॉर्ड बनाया",
+      "views": 11
     },
     {
       "id": "255297287672610_122266226942254288",
@@ -643,7 +1991,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🔴 𝗟𝗜𝗩𝗘 | India Women vs South Africa Women, India Women tour of South Africa, 2026"
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 8
     },
     {
       "id": "255297287672610_122266218464254288",
@@ -655,7 +2004,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Josh Hazlewood shares his thoughts"
+      "text": "⚡ Josh Hazlewood shares his thoughts",
+      "views": 5
     },
     {
       "id": "255297287672610_122266218374254288",
@@ -667,7 +2017,8 @@
       "comments": 1,
       "shares": 0,
       "score": 4,
-      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 7
     },
     {
       "id": "255297287672610_122266214978254288",
@@ -679,7 +2030,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Irfan Pathan praises Bumrah"
+      "text": "⚡ Irfan Pathan praises Bumrah",
+      "views": 4
     },
     {
       "id": "255297287672610_122266214768254288",
@@ -691,7 +2043,8 @@
       "comments": 1,
       "shares": 0,
       "score": 4,
-      "text": "🏏 Virat Kohli clashes with Gautam Gambhir"
+      "text": "🏏 Virat Kohli clashes with Gautam Gambhir",
+      "views": 8
     },
     {
       "id": "255297287672610_122266214666254288",
@@ -703,7 +2056,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "🔴 𝗟𝗜𝗩𝗘 | India Women vs South Africa Women, India Women tour of South Africa, 2026"
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 3
     },
     {
       "id": "255297287672610_122266209440254288",
@@ -715,7 +2069,8 @@
       "comments": 0,
       "shares": 0,
       "score": 2,
-      "text": "Mohammed Siraj impresses India coach"
+      "text": "Mohammed Siraj impresses India coach",
+      "views": 259
     },
     {
       "id": "255297287672610_122266209158254288",
@@ -727,7 +2082,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Mohammed Siraj impresses India coach"
+      "text": "⚡ Mohammed Siraj impresses India coach",
+      "views": 5
     },
     {
       "id": "255297287672610_122266203920254288",
@@ -739,7 +2095,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Virat Kohli bowls uniquely"
+      "text": "⚡ Virat Kohli bowls uniquely",
+      "views": 6
     },
     {
       "id": "255297287672610_122266203722254288",
@@ -751,7 +2108,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🏏 Rohit Sharma sold to new team"
+      "text": "🏏 Rohit Sharma sold to new team",
+      "views": 6
     },
     {
       "id": "255297287672610_122266203632254288",
@@ -763,7 +2121,8 @@
       "comments": 0,
       "shares": 0,
       "score": 2,
-      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 7
     },
     {
       "id": "255297287672610_122266201412254288",
@@ -775,7 +2134,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Pat Cummins backs Mitchell Marsh"
+      "text": "⚡ Pat Cummins backs Mitchell Marsh",
+      "views": 3
     },
     {
       "id": "255297287672610_122266199024254288",
@@ -787,7 +2147,8 @@
       "comments": 0,
       "shares": 0,
       "score": 2,
-      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 4
     },
     {
       "id": "255297287672610_122266195850254288",
@@ -799,7 +2160,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🏏 SRH ने ट्रेविस हेड की जगह लेने के लिए नया दांव चला"
+      "text": "🏏 SRH ने ट्रेविस हेड की जगह लेने के लिए नया दांव चला",
+      "views": 6
     },
     {
       "id": "255297287672610_122266195736254288",
@@ -811,7 +2173,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ वैभव सूर्यवंशी ने बड़ा कीर्तिमान हासिल किया"
+      "text": "⚡ वैभव सूर्यवंशी ने बड़ा कीर्तिमान हासिल किया",
+      "views": 9
     },
     {
       "id": "255297287672610_122266193600254288",
@@ -823,7 +2186,8 @@
       "comments": 0,
       "shares": 0,
       "score": 2,
-      "text": "Sanju Samson's foundation aids athlete"
+      "text": "Sanju Samson's foundation aids athlete",
+      "views": 183
     },
     {
       "id": "255297287672610_122266193294254288",
@@ -835,7 +2199,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🚨 Sanju Samson's foundation aids athlete"
+      "text": "🚨 Sanju Samson's foundation aids athlete",
+      "views": 5
     },
     {
       "id": "255297287672610_122266193180254288",
@@ -847,7 +2212,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 3
     },
     {
       "id": "255297287672610_122266186904254288",
@@ -859,7 +2225,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ India take on Sri Lanka"
+      "text": "⚡ India take on Sri Lanka",
+      "views": 1
     },
     {
       "id": "255297287672610_122266186778254288",
@@ -871,7 +2238,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 Rishabh Pant hits century"
+      "text": "🏆 Rishabh Pant hits century",
+      "views": 2
     },
     {
       "id": "255297287672610_122266184510254288",
@@ -883,7 +2251,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 हरभजन सिंह ने PSL की तुलना खारिज की"
+      "text": "🏏 हरभजन सिंह ने PSL की तुलना खारिज की",
+      "views": 2
     },
     {
       "id": "255297287672610_122266182044254288",
@@ -895,7 +2264,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | India Women vs South Africa Women, India Women tour of South Africa, 2026"
+      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 4
     },
     {
       "id": "255297287672610_122266179740254288",
@@ -907,7 +2277,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Virat Kohli receives large offer"
+      "text": "🏏 Virat Kohli receives large offer",
+      "views": 4
     },
     {
       "id": "255297287672610_122266179590254288",
@@ -919,7 +2290,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ स्मृति मंधाना और प्रतिका रावल ओपनर होंगी"
+      "text": "⚡ स्मृति मंधाना और प्रतिका रावल ओपनर होंगी",
+      "views": 8
     },
     {
       "id": "255297287672610_122266176836254288",
@@ -931,7 +2303,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "Travis Head makes history"
+      "text": "Travis Head makes history",
+      "views": 80
     },
     {
       "id": "255297287672610_122266176488254288",
@@ -943,7 +2316,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Travis Head makes history"
+      "text": "⚡ Travis Head makes history",
+      "views": 3
     },
     {
       "id": "255297287672610_122266171418254288",
@@ -955,7 +2329,8 @@
       "comments": 7,
       "shares": 0,
       "score": 14,
-      "text": "🏏 Virat Kohli gets massive offer"
+      "text": "🏏 Virat Kohli gets massive offer",
+      "views": 14
     },
     {
       "id": "255297287672610_122266169036254288",
@@ -967,7 +2342,8 @@
       "comments": 3,
       "shares": 0,
       "score": 6,
-      "text": "🔥 शोएब अख़्तर विराट कोहली से अपील करते हैं"
+      "text": "🔥 शोएब अख़्तर विराट कोहली से अपील करते हैं",
+      "views": 16
     },
     {
       "id": "255297287672610_122266168898254288",
@@ -979,7 +2355,8 @@
       "comments": 7,
       "shares": 0,
       "score": 15,
-      "text": "⚡ Rohit Sharma leads India"
+      "text": "⚡ Rohit Sharma leads India",
+      "views": 9
     },
     {
       "id": "255297287672610_122266164668254288",
@@ -991,7 +2368,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "ट्रेविस हेड ने एडिलेड में लगातार पांच टेस्ट शतक जड़ने का अद्वितीय रिकॉर्ड बनाया है।"
+      "text": "ट्रेविस हेड ने एडिलेड में लगातार पांच टेस्ट शतक जड़ने का अद्वितीय रिकॉर्ड बनाया है।",
+      "views": 35
     },
     {
       "id": "255297287672610_122266164230254288",
@@ -1003,7 +2381,8 @@
       "comments": 2,
       "shares": 0,
       "score": 4,
-      "text": "🔥 ट्रेविस हेड ने एडिलेड में लगातार पांच टेस्ट शतक जड़ने का अद्वितीय रिकॉर्ड बनाया है।"
+      "text": "🔥 ट्रेविस हेड ने एडिलेड में लगातार पांच टेस्ट शतक जड़ने का अद्वितीय रिकॉर्ड बनाया है।",
+      "views": 7
     },
     {
       "id": "255297287672610_122266164026254288",
@@ -1015,7 +2394,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 7
     },
     {
       "id": "255297287672610_122266161188254288",
@@ -1027,7 +2407,8 @@
       "comments": 4,
       "shares": 0,
       "score": 8,
-      "text": "🔥 Rohit Sharma approaches milestone"
+      "text": "🔥 Rohit Sharma approaches milestone",
+      "views": 4
     },
     {
       "id": "255297287672610_122266161068254288",
@@ -1039,7 +2420,8 @@
       "comments": 2,
       "shares": 0,
       "score": 4,
-      "text": "🔥 रोहित शर्मा वर्ल्ड रिकॉर्ड की ओर बढ़ रहे हैं"
+      "text": "🔥 रोहित शर्मा वर्ल्ड रिकॉर्ड की ओर बढ़ रहे हैं",
+      "views": 3
     },
     {
       "id": "255297287672610_122266156304254288",
@@ -1051,7 +2433,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Shreyas Iyer faces uncertainty"
+      "text": "⚡ Shreyas Iyer faces uncertainty",
+      "views": 8
     },
     {
       "id": "255297287672610_122266153448254288",
@@ -1063,7 +2446,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Cricket Australia CEO defends Mitchell Marsh"
+      "text": "🏏 Cricket Australia CEO defends Mitchell Marsh",
+      "views": 1
     },
     {
       "id": "255297287672610_122266153334254288",
@@ -1075,7 +2459,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ PAKU19 takes on INDU19"
+      "text": "⚡ PAKU19 takes on INDU19",
+      "views": 9
     },
     {
       "id": "255297287672610_122266094324254288",
@@ -1087,7 +2472,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "I got over 50 reactions on my posts last week! Thanks everyone for your support! 🎉"
+      "text": "I got over 50 reactions on my posts last week! Thanks everyone for your support! 🎉",
+      "views": 3
     },
     {
       "id": "255297287672610_122266084358254288",
@@ -1099,7 +2485,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": ""
+      "text": "",
+      "views": 2
     },
     {
       "id": "255297287672610_122266079756254288",
@@ -1111,7 +2498,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Sair backs Shreyas Iyer"
+      "text": "⚡ Sair backs Shreyas Iyer",
+      "views": 3
     },
     {
       "id": "255297287672610_122266071758254288",
@@ -1123,7 +2511,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Ben Stokes explains player exits"
+      "text": "🏏 Ben Stokes explains player exits",
+      "views": 6
     },
     {
       "id": "255297287672610_122266071626254288",
@@ -1135,7 +2524,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 Rohit Sharma leads India to victory"
+      "text": "🏆 Rohit Sharma leads India to victory",
+      "views": 5
     },
     {
       "id": "255297287672610_122266068026254288",
@@ -1147,7 +2537,8 @@
       "comments": 2,
       "shares": 0,
       "score": 4,
-      "text": "⚡ Rohit Sharma scores big"
+      "text": "⚡ Rohit Sharma scores big",
+      "views": 9
     },
     {
       "id": "255297287672610_122266065080254288",
@@ -1159,7 +2550,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 Rohit Sharma and Rahul Dravid make history with 'Player of the Match' awards"
+      "text": "🏆 Rohit Sharma and Rahul Dravid make history with 'Player of the Match' awards",
+      "views": 7
     },
     {
       "id": "255297287672610_122266062002254288",
@@ -1171,7 +2563,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "📋 रोहित की अगुआई में मुंबई"
+      "text": "📋 रोहित की अगुआई में मुंबई",
+      "views": 10
     },
     {
       "id": "255297287672610_122266061888254288",
@@ -1183,7 +2576,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Australia Women vs Sri Lanka Women, Australia Women tour of Sri Lanka, 2026"
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Australia Women vs Sri Lanka Women, Australia Women tour of Sri Lanka, 2026",
+      "views": 8
     },
     {
       "id": "255297287672610_122266059560254288",
@@ -1195,7 +2589,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🔥 Indian captains score quickly"
+      "text": "🔥 Indian captains score quickly",
+      "views": 7
     },
     {
       "id": "255297287672610_122266056452254288",
@@ -1207,7 +2602,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ BCCI ने तारीख की घोषणा की"
+      "text": "⚡ BCCI ने तारीख की घोषणा की",
+      "views": 13
     },
     {
       "id": "255297287672610_122266056350254288",
@@ -1219,7 +2615,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Australia Women vs Sri Lanka Women, Australia Women tour of Sri Lanka, "
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Australia Women vs Sri Lanka Women, Australia Women tour of Sri Lanka, ",
+      "views": 9
     },
     {
       "id": "255297287672610_122266053590254288",
@@ -1231,7 +2628,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🔥 Sunil Gavaskar backs Rohit Sharma"
+      "text": "🔥 Sunil Gavaskar backs Rohit Sharma",
+      "views": 8
     },
     {
       "id": "255297287672610_122266051376254288",
@@ -1243,7 +2641,8 @@
       "comments": 0,
       "shares": 0,
       "score": 2,
-      "text": "Travis Head picks India"
+      "text": "Travis Head picks India",
+      "views": 253
     },
     {
       "id": "255297287672610_122266051004254288",
@@ -1255,7 +2654,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Travis Head picks India"
+      "text": "⚡ Travis Head picks India",
+      "views": 7
     },
     {
       "id": "255297287672610_122266048754254288",
@@ -1267,7 +2667,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🔥 शोएब अख्तर विराट कोहली से अपील करते हैं"
+      "text": "🔥 शोएब अख्तर विराट कोहली से अपील करते हैं",
+      "views": 11
     },
     {
       "id": "255297287672610_122266046606254288",
@@ -1279,7 +2680,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Ben Stokes warns BCCI about IPL"
+      "text": "🏏 Ben Stokes warns BCCI about IPL",
+      "views": 6
     },
     {
       "id": "255297287672610_122266044152254288",
@@ -1291,7 +2693,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 Ashwin picks Rinku Singh"
+      "text": "🏆 Ashwin picks Rinku Singh",
+      "views": 6
     },
     {
       "id": "255297287672610_122266039292254288",
@@ -1303,7 +2706,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Akhtar slams current player behaviour"
+      "text": "⚡ Akhtar slams current player behaviour",
+      "views": 8
     },
     {
       "id": "255297287672610_122266036610254288",
@@ -1315,7 +2719,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ शोएब अख्तर ने कड़ी नाराजगी जताई"
+      "text": "⚡ शोएब अख्तर ने कड़ी नाराजगी जताई",
+      "views": 9
     },
     {
       "id": "255297287672610_122266034234254288",
@@ -1327,7 +2732,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "India Women U19 Team plays"
+      "text": "India Women U19 Team plays",
+      "views": 227
     },
     {
       "id": "255297287672610_122266033946254288",
@@ -1339,7 +2745,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ India Women U19 Team plays"
+      "text": "⚡ India Women U19 Team plays",
+      "views": 5
     },
     {
       "id": "255297287672610_122266033622254288",
@@ -1351,7 +2758,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "सुनील गावस्कर ने सिराज की तारीफ की"
+      "text": "सुनील गावस्कर ने सिराज की तारीफ की",
+      "views": 252
     },
     {
       "id": "255297287672610_122266033412254288",
@@ -1363,7 +2771,8 @@
       "comments": 2,
       "shares": 0,
       "score": 5,
-      "text": "🏆 सुनील गावस्कर ने सिराज की तारीफ की"
+      "text": "🏆 सुनील गावस्कर ने सिराज की तारीफ की",
+      "views": 10
     },
     {
       "id": "255297287672610_122266028396254288",
@@ -1375,7 +2784,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "📋 Rohit Sharma relishes life"
+      "text": "📋 Rohit Sharma relishes life",
+      "views": 9
     },
     {
       "id": "255297287672610_122266028258254288",
@@ -1387,7 +2797,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Raju gets supportive words"
+      "text": "🏏 Raju gets supportive words",
+      "views": 9
     },
     {
       "id": "255297287672610_122266028084254288",
@@ -1396,10 +2807,11 @@
       "kind": "scorecard",
       "hindi": false,
       "reactions": 0,
-      "comments": 0,
+      "comments": 1,
       "shares": 0,
-      "score": 0,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zealand 202"
+      "score": 2,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zealand 202",
+      "views": 9
     },
     {
       "id": "255297287672610_122266025114254288",
@@ -1411,7 +2823,8 @@
       "comments": 2,
       "shares": 0,
       "score": 4,
-      "text": "🏏 Rohit Sharma purchased by team"
+      "text": "🏏 Rohit Sharma purchased by team",
+      "views": 6
     },
     {
       "id": "255297287672610_122266023146254288",
@@ -1423,7 +2836,8 @@
       "comments": 6,
       "shares": 0,
       "score": 13,
-      "text": "🏏 Virat Kohli auctioned to team"
+      "text": "🏏 Virat Kohli auctioned to team",
+      "views": 5
     },
     {
       "id": "255297287672610_122266020986254288",
@@ -1435,7 +2849,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Suryakumar Yadav learns from ISPL player"
+      "text": "⚡ Suryakumar Yadav learns from ISPL player",
+      "views": 1
     },
     {
       "id": "255297287672610_122266018292254288",
@@ -1447,7 +2862,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "Parth Jindal supports BCCI"
+      "text": "Parth Jindal supports BCCI",
+      "views": 114
     },
     {
       "id": "255297287672610_122266018076254288",
@@ -1459,7 +2875,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Parth Jindal supports BCCI"
+      "text": "🏏 Parth Jindal supports BCCI",
+      "views": 4
     },
     {
       "id": "255297287672610_122266015448254288",
@@ -1471,7 +2888,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 SRH impresses with auction strategy"
+      "text": "🏏 SRH impresses with auction strategy",
+      "views": 4
     },
     {
       "id": "255297287672610_122266015304254288",
@@ -1483,7 +2901,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zea"
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Bangladesh Women vs New Zealand Women, Bangladesh Women tour of New Zea",
+      "views": 28
     },
     {
       "id": "255297287672610_122266011878254288",
@@ -1495,7 +2914,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 India reach milestone"
+      "text": "🏆 India reach milestone",
+      "views": 3
     },
     {
       "id": "255297287672610_122266011740254288",
@@ -1504,10 +2924,11 @@
       "kind": "scorecard",
       "hindi": false,
       "reactions": 0,
-      "comments": 0,
+      "comments": 1,
       "shares": 0,
-      "score": 0,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies, 2026"
+      "score": 2,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies, 2026",
+      "views": 4
     },
     {
       "id": "255297287672610_122266009244254288",
@@ -1519,7 +2940,8 @@
       "comments": 5,
       "shares": 0,
       "score": 10,
-      "text": "⚡ Shoaib Akhtar speaks to India"
+      "text": "⚡ Shoaib Akhtar speaks to India",
+      "views": 8
     },
     {
       "id": "255297287672610_122266005074254288",
@@ -1531,7 +2953,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Harbhajan Singh praises IPL"
+      "text": "🏏 Harbhajan Singh praises IPL",
+      "views": 6
     },
     {
       "id": "255297287672610_122266004900254288",
@@ -1543,7 +2966,8 @@
       "comments": 2,
       "shares": 0,
       "score": 5,
-      "text": "⚡ Sunil Gavaskar speaks out"
+      "text": "⚡ Sunil Gavaskar speaks out",
+      "views": 5
     },
     {
       "id": "255297287672610_122265967532254288",
@@ -1555,7 +2979,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ मोहम्मद सिराज के प्रति ईशान किशन की प्रतिक्रिया"
+      "text": "⚡ मोहम्मद सिराज के प्रति ईशान किशन की प्रतिक्रिया",
+      "views": 6
     },
     {
       "id": "255297287672610_122265965750254288",
@@ -1567,7 +2992,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "📋 Rohit Sharma stakes claim"
+      "text": "📋 Rohit Sharma stakes claim",
+      "views": 6
     },
     {
       "id": "255297287672610_122265965618254288",
@@ -1579,7 +3005,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Rohit Sharma bats well"
+      "text": "⚡ Rohit Sharma bats well",
+      "views": 7
     },
     {
       "id": "255297287672610_122265958952254288",
@@ -1591,7 +3018,8 @@
       "comments": 2,
       "shares": 0,
       "score": 4,
-      "text": "⚡ Rohit Sharma's actions sparked controversy after the ODI match against Gautam Gambhir's "
+      "text": "⚡ Rohit Sharma's actions sparked controversy after the ODI match against Gautam Gambhir's ",
+      "views": 8
     },
     {
       "id": "255297287672610_122265957206254288",
@@ -1603,7 +3031,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Ben Stokes ने KKR कप्तानी की दौड़ को रोमांचक बना दिया"
+      "text": "⚡ Ben Stokes ने KKR कप्तानी की दौड़ को रोमांचक बना दिया",
+      "views": 13
     },
     {
       "id": "255297287672610_122265957092254288",
@@ -1615,7 +3044,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 RCB targets key players"
+      "text": "🏏 RCB targets key players",
+      "views": 14
     },
     {
       "id": "255297287672610_122265955514254288",
@@ -1627,7 +3057,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🌙 𝗦𝗧𝗨𝗠𝗣𝗦 | England vs South Africa, England tour of South Africa, 2026-27"
+      "text": "🌙 𝗦𝗧𝗨𝗠𝗣𝗦 | England vs South Africa, England tour of South Africa, 2026-27",
+      "views": 10
     },
     {
       "id": "255297287672610_122265941918254288",
@@ -1639,7 +3070,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "🏏 Today's top 3 cricket stories"
+      "text": "🏏 Today's top 3 cricket stories",
+      "views": 215
     },
     {
       "id": "255297287672610_122265941576254288",
@@ -1651,7 +3083,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏏 Today's top 3 cricket stories"
+      "text": "🏏 Today's top 3 cricket stories",
+      "views": 312
     },
     {
       "id": "255297287672610_122265932030254288",
@@ -1663,7 +3096,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies, 20"
+      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies, 20",
+      "views": 6
     },
     {
       "id": "255297287672610_122265926000254288",
@@ -1675,7 +3109,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?"
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 7
     },
     {
       "id": "255297287672610_122265917390254288",
@@ -1687,7 +3122,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "⚔️ 𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞"
+      "text": "⚔️ 𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞",
+      "views": 8
     },
     {
       "id": "255297287672610_122265905306254288",
@@ -1696,10 +3132,11 @@
       "kind": "scorecard",
       "hindi": false,
       "reactions": 0,
-      "comments": 0,
+      "comments": 1,
       "shares": 0,
-      "score": 0,
-      "text": "🌙 𝗦𝗧𝗨𝗠𝗣𝗦 | Australia vs New Zealand, New Zealand tour of Australia, 2026-27"
+      "score": 2,
+      "text": "🌙 𝗦𝗧𝗨𝗠𝗣𝗦 | Australia vs New Zealand, New Zealand tour of Australia, 2026-27",
+      "views": 10
     },
     {
       "id": "255297287672610_122265902648254288",
@@ -1711,7 +3148,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?"
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 13
     },
     {
       "id": "255297287672610_122265895622254288",
@@ -1723,7 +3161,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "⚔️ 𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞"
+      "text": "⚔️ 𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞",
+      "views": 8
     },
     {
       "id": "255297287672610_122265885500254288",
@@ -1735,7 +3174,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "🏆 Virat Kohli ignores Gautam Gambhir"
+      "text": "🏆 Virat Kohli ignores Gautam Gambhir",
+      "views": 15
     },
     {
       "id": "255297287672610_122265885380254288",
@@ -1747,7 +3187,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Virat Kohli meets Gautam Gambhir"
+      "text": "⚡ Virat Kohli meets Gautam Gambhir",
+      "views": 11
     },
     {
       "id": "255297287672610_122265882818254288",
@@ -1759,7 +3200,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Rohit Sharma leads the team"
+      "text": "⚡ Rohit Sharma leads the team",
+      "views": 8
     },
     {
       "id": "255297287672610_122265882626254288",
@@ -1771,7 +3213,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Rohit and Virat ignore Gautam Gambhir"
+      "text": "⚡ Rohit and Virat ignore Gautam Gambhir",
+      "views": 12
     },
     {
       "id": "255297287672610_122265879812254288",
@@ -1783,7 +3226,8 @@
       "comments": 0,
       "shares": 0,
       "score": 1,
-      "text": "विराट कोहली और गौतम गंभीर के बीच तनाव"
+      "text": "विराट कोहली और गौतम गंभीर के बीच तनाव",
+      "views": 124
     },
     {
       "id": "255297287672610_122265879578254288",
@@ -1795,7 +3239,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏆 Virat Kohli skips handshake with coach"
+      "text": "🏆 Virat Kohli skips handshake with coach",
+      "views": 6
     },
     {
       "id": "255297287672610_122265879464254288",
@@ -1807,7 +3252,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🚨 विराट कोहली और गौतम गंभीर के बीच तनाव"
+      "text": "🚨 विराट कोहली और गौतम गंभीर के बीच तनाव",
+      "views": 5
     },
     {
       "id": "255297287672610_122265877418254288",
@@ -1819,7 +3265,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Rohit Sharma speaks out"
+      "text": "⚡ Rohit Sharma speaks out",
+      "views": 1
     },
     {
       "id": "255297287672610_122265877052254288",
@@ -1831,7 +3278,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "📋 Rohit Sharma scores big"
+      "text": "📋 Rohit Sharma scores big",
+      "views": 4
     },
     {
       "id": "255297287672610_122265876962254288",
@@ -1843,7 +3291,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | England vs South Africa, England tour of South Africa, 2026-27"
+      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | England vs South Africa, England tour of South Africa, 2026-27",
+      "views": 2
     },
     {
       "id": "255297287672610_122265874952254288",
@@ -1855,7 +3304,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "⚡ Virat Kohli shares heartfelt moment"
+      "text": "⚡ Virat Kohli shares heartfelt moment",
+      "views": 2
     },
     {
       "id": "255297287672610_122265874760254288",
@@ -1867,7 +3317,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Zaheer Khan backs Prashant Veer"
+      "text": "🏏 Zaheer Khan backs Prashant Veer",
+      "views": 2
     },
     {
       "id": "255297287672610_122265871196254288",
@@ -1879,7 +3330,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🚨 IPL 2027 auction spends millions"
+      "text": "🚨 IPL 2027 auction spends millions",
+      "views": 9
     },
     {
       "id": "255297287672610_122265871040254288",
@@ -1891,7 +3343,8 @@
       "comments": 1,
       "shares": 0,
       "score": 3,
-      "text": "⚡ Virat Kohli shakes hands with Rohit Sharma"
+      "text": "⚡ Virat Kohli shakes hands with Rohit Sharma",
+      "views": 7
     },
     {
       "id": "255297287672610_122265868178254288",
@@ -1903,7 +3356,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "📋 Mia Barwick joins Australia"
+      "text": "📋 Mia Barwick joins Australia",
+      "views": 2
     },
     {
       "id": "255297287672610_122265867992254288",
@@ -1915,7 +3369,8 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 BCCI Secretary reveals rival"
+      "text": "🏏 BCCI Secretary reveals rival",
+      "views": 4
     },
     {
       "id": "255297287672610_122265843398254288",
@@ -1927,7 +3382,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | Australia vs New Zealand, New Zealand tour of Australia, 2026-27"
+      "text": "🏟️ 𝗠𝗔𝗧𝗖𝗛 𝗗𝗔𝗬 | Australia vs New Zealand, New Zealand tour of Australia, 2026-27",
+      "views": 3
     },
     {
       "id": "255297287672610_122265838016254288",
@@ -1939,7 +3395,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 1
     },
     {
       "id": "255297287672610_122265822212254288",
@@ -1951,7 +3408,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India Women vs South Africa Women, India Women tour of South Africa, 2026"
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 7
     },
     {
       "id": "255297287672610_122265818798254288",
@@ -1963,7 +3421,8 @@
       "comments": 0,
       "shares": 0,
       "score": 0,
-      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026"
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 12
     },
     {
       "id": "255297287672610_122265812156254288",
@@ -1975,19 +3434,887 @@
       "comments": 1,
       "shares": 0,
       "score": 2,
-      "text": "🏏 Aaryavir Sehwag faces setback"
+      "text": "🏏 Aaryavir Sehwag faces setback",
+      "views": 20
+    },
+    {
+      "id": "255297287672610_122265810338254288",
+      "ist": "2026-12-16 19:10",
+      "hour": 19,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 Matheesha Pathirana and Siddharth Joon shatter IPL auction records with massive contract",
+      "views": 18
+    },
+    {
+      "id": "255297287672610_122265810236254288",
+      "ist": "2026-12-16 19:10",
+      "hour": 19,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "score": 1,
+      "text": "🔴 𝗟𝗜𝗩𝗘 | India Women vs South Africa Women, India Women tour of South Africa, 2026",
+      "views": 15
+    },
+    {
+      "id": "255297287672610_122265809876254288",
+      "ist": "2026-12-16 19:09",
+      "hour": 19,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 7
+    },
+    {
+      "id": "255297287672610_122265809480254288",
+      "ist": "2026-12-16 19:07",
+      "hour": 19,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India Women vs South Africa Women, India Women tour of South Africa, 20",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122265809186254288",
+      "ist": "2026-12-16 19:06",
+      "hour": 19,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | India vs Sri Lanka, Sri Lanka tour of India, 2026",
+      "views": 12
+    },
+    {
+      "id": "255297287672610_122265808202254288",
+      "ist": "2026-12-16 19:01",
+      "hour": 19,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 𝗥𝗘𝗦𝗨𝗟𝗧 | Pakistan Women vs West Indies Women, Pakistan Women tour of West Indies, 2026",
+      "views": 15
+    },
+    {
+      "id": "255297287672610_122265800648254288",
+      "ist": "2026-12-16 17:46",
+      "hour": 17,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 MI buys Pathirana",
+      "views": 16
+    },
+    {
+      "id": "255297287672610_122265793982254288",
+      "ist": "2026-12-16 16:33",
+      "hour": 16,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "Kolkata Knight Riders land Ben Stokes at IPL auction for Rs 14 crore, sparking team talk",
+      "views": 261
+    },
+    {
+      "id": "255297287672610_122265793724254288",
+      "ist": "2026-12-16 16:30",
+      "hour": 16,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Kolkata Knight Riders land Ben Stokes at IPL auction for Rs 14 crore, sparking team talk",
+      "views": 5
+    },
+    {
+      "id": "255297287672610_122265787562254288",
+      "ist": "2026-12-16 15:00",
+      "hour": 15,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "⚔️ 𝗬𝗢𝗨𝗥 𝗣𝗜𝗖𝗞",
+      "views": 7
+    },
+    {
+      "id": "255297287672610_122265781046254288",
+      "ist": "2026-12-16 13:47",
+      "hour": 13,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 1,
+      "shares": 0,
+      "score": 3,
+      "text": "📋 Mumbai Indians strengthen squad",
+      "views": 10
+    },
+    {
+      "id": "255297287672610_122265780584254288",
+      "ist": "2026-12-16 13:45",
+      "hour": 13,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "score": 1,
+      "text": "Punjab Kings strengthen squad",
+      "views": 196
+    },
+    {
+      "id": "255297287672610_122265780296254288",
+      "ist": "2026-12-16 13:43",
+      "hour": 13,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "📋 Punjab Kings strengthen squad",
+      "views": 10
+    },
+    {
+      "id": "255297287672610_122265765890254288",
+      "ist": "2026-12-16 11:00",
+      "hour": 11,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 10
+    },
+    {
+      "id": "255297287672610_122265761672254288",
+      "ist": "2026-12-16 10:02",
+      "hour": 10,
+      "kind": "reel/video",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "आईपीएल 2027 में कौन सबसे महंगा होगा",
+      "views": 198
+    },
+    {
+      "id": "255297287672610_122265761540254288",
+      "ist": "2026-12-16 10:00",
+      "hour": 10,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🔥 आईपीएल 2027 में कौन सबसे महंगा होगा",
+      "views": 12
+    },
+    {
+      "id": "255297287672610_122265754994254288",
+      "ist": "2026-12-16 08:31",
+      "hour": 8,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 कैमरन ग्रीन और ऋषभ पंत के आंकड़े बताते हैं",
+      "views": 12
+    },
+    {
+      "id": "255297287672610_122265752918254288",
+      "ist": "2026-12-16 08:00",
+      "hour": 8,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🤔 𝗙𝗔𝗡 𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡",
+      "views": 7
+    },
+    {
+      "id": "255297287672610_122265750998254288",
+      "ist": "2026-12-16 07:31",
+      "hour": 7,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🚨 Cummins suffers injury",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122265748358254288",
+      "ist": "2026-12-16 07:00",
+      "hour": 7,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 आईपीएल फ्रेंचाइजी बोली लगाएंगी",
+      "views": 7
+    },
+    {
+      "id": "255297287672610_122265687170254288",
+      "ist": "2026-12-15 19:03",
+      "hour": 19,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 3,
+      "comments": 0,
+      "shares": 0,
+      "score": 3,
+      "text": "Daryl Mitchell signs big PSL deal",
+      "views": 258
+    },
+    {
+      "id": "255297287672610_122265686726254288",
+      "ist": "2026-12-15 19:01",
+      "hour": 19,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 Daryl Mitchell signs big PSL deal",
+      "views": 16
+    },
+    {
+      "id": "255297287672610_122265678272254288",
+      "ist": "2026-12-15 18:00",
+      "hour": 18,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 15
+    },
+    {
+      "id": "255297287672610_122265670088254288",
+      "ist": "2026-12-15 16:31",
+      "hour": 16,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 Bracewell joins PSL team",
+      "views": 23
+    },
+    {
+      "id": "255297287672610_122265661766254288",
+      "ist": "2026-12-15 15:02",
+      "hour": 15,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 0,
+      "shares": 0,
+      "score": 1,
+      "text": "India face Sri Lanka challenge",
+      "views": 240
+    },
+    {
+      "id": "255297287672610_122265661568254288",
+      "ist": "2026-12-15 15:00",
+      "hour": 15,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🚨 India face Sri Lanka challenge",
+      "views": 22
+    },
+    {
+      "id": "255297287672610_122265656588254288",
+      "ist": "2026-12-15 14:00",
+      "hour": 14,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🤔 𝗙𝗔𝗡 𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122265649232254288",
+      "ist": "2026-12-15 12:30",
+      "hour": 12,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 BCCI secretary criticizes Marsh",
+      "views": 5
+    },
+    {
+      "id": "255297287672610_122265639536254288",
+      "ist": "2026-12-15 11:02",
+      "hour": 11,
+      "kind": "reel/video",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "बीसीसीआई रिटेन खिलाड़ियों को रोकने के लिए बड़ा कदम",
+      "views": 134
+    },
+    {
+      "id": "255297287672610_122265639380254288",
+      "ist": "2026-12-15 11:01",
+      "hour": 11,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🚨 बीसीसीआई रिटेन खिलाड़ियों को रोकने के लिए बड़ा कदम",
+      "views": 8
+    },
+    {
+      "id": "255297287672610_122265635312254288",
+      "ist": "2026-12-15 10:00",
+      "hour": 10,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 5
+    },
+    {
+      "id": "255297287672610_122265630176254288",
+      "ist": "2026-12-15 09:00",
+      "hour": 9,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 IPL star rejects substantial money offer",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122265627194254288",
+      "ist": "2026-12-15 08:31",
+      "hour": 8,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏆 Rohit Sharma and Virat Kohli's centuries weren't enough to save India from a six-wicket ",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122265624494254288",
+      "ist": "2026-12-15 08:00",
+      "hour": 8,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🤔 𝗙𝗔𝗡 𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122265622796254288",
+      "ist": "2026-12-15 07:31",
+      "hour": 7,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 1,
+      "comments": 1,
+      "shares": 0,
+      "score": 3,
+      "text": "🏏 Sunil Gavaskar demands BCCI action",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122265577520254288",
+      "ist": "2026-12-14 21:30",
+      "hour": 21,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 2,
+      "comments": 1,
+      "shares": 0,
+      "score": 4,
+      "text": "🚨 Mitchell Marsh leaves IPL",
+      "views": 816
+    },
+    {
+      "id": "255297287672610_122265574040254288",
+      "ist": "2026-12-14 21:00",
+      "hour": 21,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "⚡ BCCI secretary Devajit Saikia responds",
+      "views": 17
+    },
+    {
+      "id": "255297287672610_122265571334254288",
+      "ist": "2026-12-14 20:33",
+      "hour": 20,
+      "kind": "reel/video",
+      "hindi": false,
+      "reactions": 2,
+      "comments": 0,
+      "shares": 0,
+      "score": 2,
+      "text": "Zimbabwe captain Sikandar Raza declines BCCI's last-minute IPL auction request.",
+      "views": 218
+    },
+    {
+      "id": "255297287672610_122265570902254288",
+      "ist": "2026-12-14 20:31",
+      "hour": 20,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "score": 2,
+      "text": "🏏 Zimbabwe captain Sikandar Raza declines BCCI's last-minute IPL auction request.",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122265566996254288",
+      "ist": "2026-12-14 20:00",
+      "hour": 20,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 2
+    },
+    {
+      "id": "255297287672610_122265526466254288",
+      "ist": "2026-12-14 14:33",
+      "hour": 14,
+      "kind": "reel/video",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 256
+    },
+    {
+      "id": "255297287672610_122265526226254288",
+      "ist": "2026-12-14 14:31",
+      "hour": 14,
+      "kind": "scorecard",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "⏸️ 𝗜𝗡𝗡𝗜𝗡𝗚𝗦 𝗕𝗥𝗘𝗔𝗞 | Jammu and Kashmir vs Gujarat, Group B, Vijay Hazare Trophy Elite 2026-2",
+      "views": 4
+    },
+    {
+      "id": "255297287672610_122265516146254288",
+      "ist": "2026-12-14 13:00",
+      "hour": 13,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "⚡ विराट कोहली ने दो कोचों के प्रति अलग-अलग अंदाज दिखाया",
+      "views": 5
+    },
+    {
+      "id": "255297287672610_122265513404254288",
+      "ist": "2026-12-14 12:31",
+      "hour": 12,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "📋 वैभव सूर्यवंशी ने विजय हजारे ट्रॉफी में इतिहास रच दिया, बने सबसे युवा कप्तान",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122265511478254288",
+      "ist": "2026-12-14 12:00",
+      "hour": 12,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🤔 𝗙𝗔𝗡 𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122265506810254288",
+      "ist": "2026-12-14 09:31",
+      "hour": 9,
+      "kind": "news",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🔥 विराट कोहली और रोहित शर्मा की साझेदारी के बाद टीम इंडिया चूकी",
+      "views": 9
+    },
+    {
+      "id": "255297287672610_122265503852254288",
+      "ist": "2026-12-14 09:00",
+      "hour": 9,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "📋 Gautam Gambhir faces backlash",
+      "views": 5
+    },
+    {
+      "id": "255297287672610_122265500714254288",
+      "ist": "2026-12-14 08:30",
+      "hour": 8,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 Virat Kohli's impressive 230-run stand with Rohit Sharma couldn't save India from defeat",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122265497348254288",
+      "ist": "2026-12-14 08:00",
+      "hour": 8,
+      "kind": "fan post",
+      "hindi": true,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "💡 𝗗𝗜𝗗 𝗬𝗢𝗨 𝗞𝗡𝗢𝗪?",
+      "views": 6
+    },
+    {
+      "id": "255297287672610_122265494708254288",
+      "ist": "2026-12-14 07:30",
+      "hour": 7,
+      "kind": "news",
+      "hindi": false,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "score": 0,
+      "text": "🏆 Virat Kohli celebrated his ton",
+      "views": 7
     }
   ],
-  "history": [
-    {
-      "week": "2026-W51",
-      "followers": 788,
-      "totals": {
-        "reactions": 65,
-        "comments": 163,
-        "shares": 0
+  "insights": {
+    "page": {
+      "page_media_view": {
+        "2026-11-27": 0,
+        "2026-11-28": 0,
+        "2026-11-29": 0,
+        "2026-11-30": 0,
+        "2026-12-01": 0,
+        "2026-12-02": 0,
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 300,
+        "2026-12-08": 424,
+        "2026-12-09": 432,
+        "2026-12-10": 313,
+        "2026-12-11": 354,
+        "2026-12-12": 208,
+        "2026-12-13": 206,
+        "2026-12-14": 154,
+        "2026-12-15": 741,
+        "2026-12-16": 1638,
+        "2026-12-17": 773,
+        "2026-12-18": 1104,
+        "2026-12-19": 875,
+        "2026-12-20": 877,
+        "2026-12-21": 989,
+        "2026-12-22": 934
       },
-      "zero_engagement_share": 0.16
-    }
-  ]
+      "page_total_media_view_unique": {
+        "2026-11-27": 0,
+        "2026-11-28": 0,
+        "2026-11-29": 0,
+        "2026-11-30": 0,
+        "2026-12-01": 0,
+        "2026-12-02": 0,
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 2,
+        "2026-12-08": 4,
+        "2026-12-09": 29,
+        "2026-12-10": 37,
+        "2026-12-11": 24,
+        "2026-12-12": 25,
+        "2026-12-13": 23,
+        "2026-12-14": 29,
+        "2026-12-15": 527,
+        "2026-12-16": 1258,
+        "2026-12-17": 484,
+        "2026-12-18": 832,
+        "2026-12-19": 557,
+        "2026-12-20": 607,
+        "2026-12-21": 728,
+        "2026-12-22": 658
+      },
+      "page_post_engagements": {
+        "2026-11-27": 0,
+        "2026-11-28": 0,
+        "2026-11-29": 0,
+        "2026-11-30": 0,
+        "2026-12-01": 0,
+        "2026-12-02": 0,
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 6,
+        "2026-12-08": 3,
+        "2026-12-09": 18,
+        "2026-12-10": 23,
+        "2026-12-11": 20,
+        "2026-12-12": 11,
+        "2026-12-13": 12,
+        "2026-12-14": 3,
+        "2026-12-15": 19,
+        "2026-12-16": 19,
+        "2026-12-17": 25,
+        "2026-12-18": 45,
+        "2026-12-19": 68,
+        "2026-12-20": 103,
+        "2026-12-21": 57,
+        "2026-12-22": 26
+      },
+      "page_daily_follows_unique": {
+        "2026-11-27": 0,
+        "2026-11-28": 0,
+        "2026-11-29": 0,
+        "2026-11-30": 0,
+        "2026-12-01": 0,
+        "2026-12-02": 0,
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 1,
+        "2026-12-08": 3,
+        "2026-12-09": 1,
+        "2026-12-10": 2,
+        "2026-12-11": 1,
+        "2026-12-12": 0,
+        "2026-12-13": 1,
+        "2026-12-14": 0,
+        "2026-12-15": 1,
+        "2026-12-16": 1,
+        "2026-12-17": 0,
+        "2026-12-18": 0,
+        "2026-12-19": 2,
+        "2026-12-20": 1,
+        "2026-12-21": 0,
+        "2026-12-22": 2
+      },
+      "page_daily_unfollows_unique": {
+        "2026-11-27": 0,
+        "2026-11-28": 0,
+        "2026-11-29": 0,
+        "2026-11-30": 0,
+        "2026-12-01": 1,
+        "2026-12-02": 1,
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 0,
+        "2026-12-08": 0,
+        "2026-12-09": 0,
+        "2026-12-10": 0,
+        "2026-12-11": 1,
+        "2026-12-12": 0,
+        "2026-12-13": 0,
+        "2026-12-14": 0,
+        "2026-12-15": 1,
+        "2026-12-16": 0,
+        "2026-12-17": 0,
+        "2026-12-18": 0,
+        "2026-12-19": 0,
+        "2026-12-20": 0,
+        "2026-12-21": 0,
+        "2026-12-22": 0
+      },
+      "page_follows": {
+        "2026-11-27": 778,
+        "2026-11-28": 778,
+        "2026-11-29": 778,
+        "2026-11-30": 778,
+        "2026-12-01": 777,
+        "2026-12-02": 776,
+        "2026-12-03": 776,
+        "2026-12-04": 776,
+        "2026-12-05": 776,
+        "2026-12-06": 776,
+        "2026-12-07": 777,
+        "2026-12-08": 780,
+        "2026-12-09": 781,
+        "2026-12-10": 783,
+        "2026-12-11": 783,
+        "2026-12-12": 783,
+        "2026-12-13": 784,
+        "2026-12-14": 784,
+        "2026-12-15": 784,
+        "2026-12-16": 785,
+        "2026-12-17": 785,
+        "2026-12-18": 785,
+        "2026-12-19": 787,
+        "2026-12-20": 788,
+        "2026-12-21": 788,
+        "2026-12-22": 790
+      },
+      "page_views_total": {
+        "2026-11-27": 0,
+        "2026-11-28": 0,
+        "2026-11-29": 0,
+        "2026-11-30": 0,
+        "2026-12-01": 0,
+        "2026-12-02": 0,
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 0,
+        "2026-12-08": 49,
+        "2026-12-09": 30,
+        "2026-12-10": 4,
+        "2026-12-11": 0,
+        "2026-12-12": 1,
+        "2026-12-13": 3,
+        "2026-12-14": 1,
+        "2026-12-15": 10,
+        "2026-12-16": 4,
+        "2026-12-17": 0,
+        "2026-12-18": 5,
+        "2026-12-19": 15,
+        "2026-12-20": 2,
+        "2026-12-21": 3,
+        "2026-12-22": 13
+      },
+      "page_video_views": {
+        "2026-11-27": 0,
+        "2026-11-28": 0,
+        "2026-11-29": 0,
+        "2026-11-30": 0,
+        "2026-12-01": 0,
+        "2026-12-02": 0,
+        "2026-12-03": 0,
+        "2026-12-04": 0,
+        "2026-12-05": 0,
+        "2026-12-06": 0,
+        "2026-12-07": 0,
+        "2026-12-08": 0,
+        "2026-12-09": 0,
+        "2026-12-10": 0,
+        "2026-12-11": 0,
+        "2026-12-12": 0,
+        "2026-12-13": 0,
+        "2026-12-14": 0,
+        "2026-12-15": 148,
+        "2026-12-16": 124,
+        "2026-12-17": 125,
+        "2026-12-18": 78,
+        "2026-12-19": 99,
+        "2026-12-20": 119,
+        "2026-12-21": 106,
+        "2026-12-22": 92
+      }
+    },
+    "posts": {}
+  }
 }
