@@ -81,3 +81,39 @@ def summarise(page, rows):
         "zero_engagement_share": round(sum(1 for r in rows if r["score"] == 0) / max(1, len(rows)), 2),
         "rows": rows,
     }
+
+
+PAGE_METRICS = ["page_media_view", "page_total_media_view_unique", "page_impressions", "page_impressions_unique",
+                "page_post_engagements", "page_daily_follows_unique", "page_daily_unfollows_unique", "page_follows",
+                "page_views_total", "page_video_views"]
+POST_METRICS = ["post_media_view", "post_total_media_view_unique", "post_impressions", "post_impressions_unique",
+                "post_clicks", "post_video_views"]
+
+
+def insights(graph, page_id, token, rows, days=28, log=print):
+    """Views per day for the Page and views per post (tries new and old metric names)."""
+    out = {"page": {}, "posts": {}}
+    since = int((datetime.now(timezone.utc) - timedelta(days=days)).timestamp())
+    for m in PAGE_METRICS:
+        try:
+            d = _get(f"{graph}/{page_id}/insights?" + urllib.parse.urlencode(
+                {"metric": m, "period": "day", "since": since, "access_token": token}))
+            vals = (d.get("data") or [{}])[0].get("values", [])
+            out["page"][m] = {v["end_time"][:10]: v.get("value") for v in vals}
+            log(f"   page {m}: ok ({len(vals)} days)")
+        except Exception as e:  # noqa: BLE001
+            log(f"   page {m}: not available ({str(e)[:60]})")
+    ok_post = None
+    for r in rows:
+        for m in ([ok_post] if ok_post else POST_METRICS):
+            try:
+                d = _get(f"{graph}/{r['id']}/insights?" + urllib.parse.urlencode({"metric": m, "access_token": token}))
+                v = (d.get("data") or [{}])[0].get("values", [{}])[0].get("value")
+                if v is not None:
+                    r["views"] = v if isinstance(v, (int, float)) else sum(v.values()) if isinstance(v, dict) else 0
+                    ok_post = m
+                    break
+            except Exception:  # noqa: BLE001
+                continue
+    log(f"   post views metric: {ok_post or 'none available'}")
+    return out

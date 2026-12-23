@@ -1179,8 +1179,11 @@ def main():
         sys.exit(1 if bad else 0)
     if a.analytics:
         import analytics
-        page, rows = analytics.collect(graph(cfg), page_id, token, load_json(STATE_PATH, {}), log=log)
+        page, rows = analytics.collect(graph(cfg), page_id, token, load_json(STATE_PATH, {}), limit=300, log=log)
+        ins = analytics.insights(graph(cfg), page_id, token, rows, log=log)
         rep = analytics.summarise(page, rows)
+        rep["insights"] = ins
+        rep["rows"] = rows
         save_json(os.path.join(HERE, "analytics.json"), rep)
         log(json.dumps({k: v for k, v in rep.items() if k not in ("rows",)}, ensure_ascii=False, indent=1))
         sys.exit(0)
