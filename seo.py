@@ -227,4 +227,9 @@ def viral_score(text):
         s += 2
     if re.search(r"record|century|शतक|रिकॉर्ड|retire|संन्यास|ruled out|captain|कप्तान|final|फाइनल", low):
         s += 1
+    # stories about what India is searching / what every site is writing about right now go first
+    if trending_for(text):
+        s += 4
+    elif set(_find(text, STARS) + _find(text, TOPICS)) & set(TRENDING["buzz"]):
+        s += 2
     return s
