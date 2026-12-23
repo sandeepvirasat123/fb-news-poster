@@ -308,6 +308,12 @@ def build_message(cfg, it):
                                        extra=seo.valid_ai_tags(story.get("tags"), title + " " + summary + " " + desc),
                                        hindi=hindi)),
     )
+    if story.get("question") and cfg.get("fan_question", True):
+        head, sep, tags = msg.rpartition("\n\n")
+        if "#" in tags:
+            msg = f"{head}\n\n💬 {story['question']}\n\n{tags}"
+        else:
+            msg = f"{msg}\n\n💬 {story['question']}"
     return re.sub(r"\n{3,}", "\n\n", msg).strip()
 
 
@@ -735,7 +741,9 @@ def extras_for_news(cfg, page_id, token, state, dry, it, msg):
     import reels
     beats, voice = reels.news_beats(story, label)
     tags = msg.rsplit("\n\n", 1)[-1] if "#" in msg.rsplit("\n\n", 1)[-1] else ""
-    desc = f"{story.get('hook') or story['headline']}\n\n{story['summary']}\n\n{tags}".strip()
+    q = f"\n\n💬 {story['question']}" if story.get("question") else ""
+    desc = (f"{story.get('hook') or story['headline']}\n\n{story['summary']}{q}\n\n"
+            f"👉 Follow CricketFeverZone for every big cricket update\n\n{tags}").strip()
     if v >= cfg.get("reels", {}).get("min_viral", 4):
         maybe_reel(cfg, page_id, token, state, dry, beats, voice, it.get("_bg"), desc, why=f"top story (score {v})")
     if v >= cfg.get("stories", {}).get("min_viral", 2):

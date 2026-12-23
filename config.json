@@ -91,7 +91,7 @@
   "link_placement": "comment",
   "skip_google_links": false,
   "fetch_article_description": true,
-  "max_posts_per_day": 22,
+  "max_posts_per_day": 14,
   "engagement": {
     "enabled": true,
     "after_minutes_without_post": 90,
@@ -170,13 +170,13 @@
   "pacing_buffer": 3,
   "reels": {
     "enabled": true,
-    "max_per_day": 4,
-    "min_gap_minutes": 150,
+    "max_per_day": 10,
+    "min_gap_minutes": 60,
     "hours_ist": [
       9,
       23
     ],
-    "min_viral": 4,
+    "min_viral": 2,
     "voiceover": true,
     "roundup": true,
     "roundup_hour_ist": 20,
@@ -194,12 +194,13 @@
     "max_per_day": 6,
     "min_viral": 2
   },
-  "hard_max_posts_per_day": 28,
+  "hard_max_posts_per_day": 18,
   "breaking_viral_score": 4,
-  "max_posts_per_hour": 3,
+  "max_posts_per_hour": 2,
   "same_story_hours": 8,
   "update_comments": {
     "enabled": true,
     "max_per_day": 20
-  }
+  },
+  "fan_question": true
 }

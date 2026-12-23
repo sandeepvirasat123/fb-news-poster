@@ -45,6 +45,10 @@ def _parse(text):
     out = {k: re.sub(r"\s+", " ", d[k]).strip() for k in ("headline", "summary", "why")}
     out["hook"] = re.sub(r"\s+", " ", str(d.get("hook") or "")).strip()
     out["tags"] = d.get("tags") if isinstance(d.get("tags"), list) else []
+    q = re.sub(r"\s+", " ", str(d.get("question") or "")).strip()
+    # an honest opinion question only - no "comment YES / type 1 / tag a friend" bait (Meta demotes that)
+    bait = r"\b(comment|type|tag|share|like)\b.{0,15}\b(yes|no|if|below|friend|\d)\b|कमेंट|टाइप|शेयर"
+    out["question"] = q if q.endswith("?") and 12 <= len(q) <= 110 and not re.search(bait, q, re.I) else ""
     return out
 
 
@@ -66,13 +70,15 @@ def write_story(title, summary, desc, source, cf_run, log=print):
         '"why": "1 sentence on why this matters for cricket fans, no new facts", '
         '"hook": "a punchy first line, max 14 words, that starts with the main player or team name and makes '
         'fans want to read on - factual, no question marks, no clickbait words like SHOCKING", '
+        '"question": "one short opinion question for fans about this story, max 14 words, ending with ?, '
+        'e.g. Should Rohit open in the next ODI? - never ask fans to comment/type/tag/share", '
         '"tags": ["2 hashtags of the main player/team/series names in the input, e.g. #ShubmanGill"]}'
     )
     user = f"Source: {source}\nORIGINAL HEADLINE: {title}\nOther facts:\n{(summary + chr(10) + desc).strip()[:1400]}"
     for model in MODELS:
         try:
             res = cf_run(model, {"messages": [{"role": "system", "content": system},
-                                              {"role": "user", "content": user}], "max_tokens": 300})
+                                              {"role": "user", "content": user}], "max_tokens": 380})
         except Exception as e:  # noqa: BLE001
             if "401" in str(e) or "Authentication error" in str(e):
                 AUTH_FAILED["yes"] = True
