@@ -481,7 +481,13 @@
   "79cc041374a78d73",
   "7e9aacd3ff3369c4",
   "f38c7fcf665ed1f6",
-  "aeef03fdf00c2fd0"
+  "aeef03fdf00c2fd0",
+  "ba6ea3b18c0bebc2",
+  "5adccfa0a2903342",
+  "1a8367ee096dd888",
+  "af3d1c1cab524881",
+  "82675c39f7e74ec1",
+  "750bef44fb7b1c6a"
  ],
  "log": [
   {
@@ -3153,6 +3159,12 @@
    "title": "जिम्बाब्वे के खिलाफ वनडे सीरीज के लिए भारतीय टीम घोषित: बीसीसीआई ने चौंकाया, किसे बनाया कप्तान और उप-कप्तान?",
    "post_id": "255297287672610_122266755446254288",
    "hook": "श्रेयस अय्यर को कप्तानी सौंपी गई"
+  },
+  {
+   "t": "2026-12-23T06:31:16+00:00",
+   "title": "IND vs SL 2026 1st T20I: Axar Patel surpasses Jasprit Bumrah, Hardik Pandya to move close to Virat Kohli on elite list - Dailyhunt",
+   "post_id": "255297287672610_122266758920254288",
+   "hook": "Axar Patel makes history"
   }
  ],
  "replied": [
@@ -3805,7 +3817,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-23T05:31:00+00:00",
+  "fetched": "2026-12-23T06:31:04+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3829,7 +3841,7 @@
  },
  "comments_day": {
   "d": "2026-12-23",
-  "n": 14
+  "n": 19
  },
  "_hot": true,
  "analytics_week": "2026-W51",
