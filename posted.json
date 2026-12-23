@@ -508,7 +508,13 @@
   "f4ad684c13d5f5aa",
   "f350a78500e676b0",
   "5be117d7ba65e980",
-  "9744c1123b091171"
+  "9744c1123b091171",
+  "196a454b6e54da82",
+  "d6fc770044fb5feb",
+  "d704ec0d2d9201d1",
+  "36d3c11e572270e1",
+  "de8f4c26cdad7038",
+  "9c15030ca78ad486"
  ],
  "log": [
   {
@@ -3216,6 +3222,18 @@
    "title": "'Mohammed Siraj Should Play Every Match': Ex-India Captain Gives Blunt Verdict",
    "post_id": "255297287672610_122266770380254288",
    "hook": "Mohammed Siraj impresses Mohammad Azharuddin"
+  },
+  {
+   "t": "2026-12-23T10:01:21+00:00",
+   "title": "Rohit Sharma makes big jump in ICC ODI rankings, Shubman Gill retains top spot - India.com",
+   "post_id": "255297287672610_122266777376254288",
+   "hook": "Rohit Sharma rises quickly"
+  },
+  {
+   "t": "2026-12-23T10:01:38+00:00",
+   "title": "ICC Rankings| Root and Robinson do a rare double for England in Tests; Gill and Kohli stay on top in ODIs - Deccan Herald",
+   "post_id": "255297287672610_122266777592254288",
+   "hook": "England's Root and Robinson make history"
   }
  ],
  "replied": [
@@ -3622,6 +3640,11 @@
    "t": "2026-12-23T06:01:30+00:00",
    "video_id": "1785399149821477",
    "why": "top story (score 11)"
+  },
+  {
+   "t": "2026-12-23T10:01:38+00:00",
+   "video_id": "3640330256143812",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -3868,7 +3891,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-23T09:01:04+00:00",
+  "fetched": "2026-12-23T10:01:12+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3897,7 +3920,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-23T07:30:58+00:00",
+  "t": "2026-12-23T10:01:10+00:00",
   "google": [
    [
     "rinku singh",
@@ -4003,6 +4026,11 @@
     "new zealand cricket team",
     "#NZCricketTeam",
     "200+"
+   ],
+   [
+    "अश्विनी कुमार मिश्रा",
+    "#Ashwin",
+    "200+"
    ]
   ],
   "buzz": [
@@ -4031,7 +4059,8 @@
    "#AxarPatel",
    "#AbhishekSharma",
    "#INDvSA",
-   "#ShafaliVerma"
+   "#ShafaliVerma",
+   "#ShubmanGill"
   ]
  }
 }
