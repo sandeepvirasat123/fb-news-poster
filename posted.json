@@ -3788,7 +3788,7 @@
  ],
  "roundup_day": "2026-12-22",
  "score_sched": {
-  "fetched": "2026-12-23T04:01:12+00:00",
+  "fetched": "2026-12-23T05:31:00+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -3817,7 +3817,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-23T03:01:11+00:00",
+  "t": "2026-12-23T05:30:56+00:00",
   "google": [
    [
     "rinku singh",
@@ -3918,6 +3918,11 @@
     "banw vs nz-w",
     "#BanwvsNZW",
     "200+"
+   ],
+   [
+    "new zealand cricket team",
+    "#NZCricketTeam",
+    "200+"
    ]
   ],
   "buzz": [
@@ -3945,7 +3950,8 @@
    "#PatCummins",
    "#AxarPatel",
    "#AbhishekSharma",
-   "#INDvSA"
+   "#INDvSA",
+   "#ShafaliVerma"
   ]
  }
 }
