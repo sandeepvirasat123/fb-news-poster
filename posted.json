@@ -545,7 +545,9 @@
   "1c81b3c989999672",
   "458cb67640c1d8f1",
   "ce19cd919cd137d6",
-  "ae6b7d9ac6829f48"
+  "ae6b7d9ac6829f48",
+  "08eebb7177187f0d",
+  "36cf0ce38b8e9a7f"
  ],
  "log": [
   {
@@ -3349,6 +3351,18 @@
    "title": "India vs Sri Lanka 2nd T20I Likely Playing XI: Will Gautam Gambhir Put Trust In Mohammed Siraj?",
    "post_id": "255297287672610_122266884872254288",
    "hook": "Gautam Gambhir considers Mohammed Siraj"
+  },
+  {
+   "t": "2026-12-24T07:20:24+00:00",
+   "title": "Sourav Ganguly Confident DC Have Plugged Starc Void With Beardman, Baker",
+   "post_id": "255297287672610_122266892792254288",
+   "hook": "Sourav Ganguly confident in new signings"
+  },
+  {
+   "t": "2026-12-24T07:20:40+00:00",
+   "title": "बाबा बैद्यनाथ के दरबार में पहुंचे सुरेश रैना, वैभव सूर्यवंशी को बताया भारतीय क्रिकेट का भविष्य - ETV Bharat",
+   "post_id": "255297287672610_122266892900254288",
+   "hook": "सुरेश रैना ने वैभव सूर्यवंशी की प्रशंसा की"
   }
  ],
  "replied": [
@@ -3780,6 +3794,11 @@
    "t": "2026-12-24T06:01:48+00:00",
    "video_id": "1624320549453511",
    "why": "top story (score 12)"
+  },
+  {
+   "t": "2026-12-24T07:20:40+00:00",
+   "video_id": "1489691716682956",
+   "why": "top story (score 10)"
   }
  ],
  "stories": [
