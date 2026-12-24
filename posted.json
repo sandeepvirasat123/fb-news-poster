@@ -547,7 +547,9 @@
   "ce19cd919cd137d6",
   "ae6b7d9ac6829f48",
   "08eebb7177187f0d",
-  "36cf0ce38b8e9a7f"
+  "36cf0ce38b8e9a7f",
+  "9079a35a6d4e76bd",
+  "5a1baa2253b24ad0"
  ],
  "log": [
   {
@@ -3363,6 +3365,24 @@
    "title": "बाबा बैद्यनाथ के दरबार में पहुंचे सुरेश रैना, वैभव सूर्यवंशी को बताया भारतीय क्रिकेट का भविष्य - ETV Bharat",
    "post_id": "255297287672610_122266892900254288",
    "hook": "सुरेश रैना ने वैभव सूर्यवंशी की प्रशंसा की"
+  },
+  {
+   "t": "2026-12-24T08:31:01+00:00",
+   "title": "MATCH DAY: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122266900022254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-24T08:31:20+00:00",
+   "title": "After Match-Winning Spell vs Sri Lanka, Axar Patel Gets Backing For ODI World Cup Spot",
+   "post_id": "255297287672610_122266900118254288",
+   "hook": "Axar Patel's impressive four-wicket haul in the T20I has earned him praise from former opener Aakash Chopra"
+  },
+  {
+   "t": "2026-12-24T08:31:35+00:00",
+   "title": "Rohit Sharma and Virat Kohli reunite against Zimbabwe after 13 years - Mathrubhumi English",
+   "post_id": "255297287672610_122266900262254288",
+   "hook": "Rohit Sharma and Virat Kohli team up"
   }
  ],
  "replied": [
@@ -3607,6 +3627,9 @@
    "break": true,
    "live_t": "2026-12-23T02:01:25+00:00",
    "result": true
+  },
+  "4378018d-3ba6-4874-b018-1f089118577c": {
+   "preview": true
   }
  },
  "reels": [
@@ -3799,6 +3822,11 @@
    "t": "2026-12-24T07:20:40+00:00",
    "video_id": "1489691716682956",
    "why": "top story (score 10)"
+  },
+  {
+   "t": "2026-12-24T08:31:35+00:00",
+   "video_id": "1062336716200954",
+   "why": "top story (score 11)"
   }
  ],
  "stories": [
@@ -4069,7 +4097,7 @@
  ],
  "roundup_day": "2026-12-23",
  "score_sched": {
-  "fetched": "2026-12-24T07:01:04+00:00",
+  "fetched": "2026-12-24T08:30:57+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
