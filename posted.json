@@ -562,7 +562,9 @@
   "284ce2059bdbb597",
   "ca2460e17042674a",
   "8e9d92a9eab84409",
-  "68ed12d26884447c"
+  "68ed12d26884447c",
+  "16dd411e663895c1",
+  "eae03dac03d64152"
  ],
  "log": [
   {
@@ -3420,6 +3422,12 @@
    "title": "\"Insecure With His Skillset\": Major Concern Expressed Over India Star Despite Impressive Showing In 1st T20I vs SL",
    "post_id": "255297287672610_122266918574254288",
    "hook": "Varun Chakravarthy's impressive first T20I performance has raised some eyebrows in the cricket world"
+  },
+  {
+   "t": "2026-12-24T13:02:01+00:00",
+   "title": "वैभव सूर्यवंशी का खुलासा: सचिन-विराट के वनडे रिकॉर्ड तोड़ना लक्ष्य, तेंदुलकर को चुना अपना ड्रीम ओपनिंग पार्टनर - Amar Ujala",
+   "post_id": "255297287672610_122266925150254288",
+   "hook": "वैभव सूर्यवंशी ने सचिन को चुना"
   }
  ],
  "replied": [
@@ -3874,6 +3882,11 @@
    "t": "2026-12-24T11:31:31+00:00",
    "video_id": "1678102867445411",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2026-12-24T13:02:02+00:00",
+   "video_id": "1164824703272012",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -4144,7 +4157,7 @@
  ],
  "roundup_day": "2026-12-23",
  "score_sched": {
-  "fetched": "2026-12-24T12:31:00+00:00",
+  "fetched": "2026-12-24T13:01:41+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4169,7 +4182,7 @@
  },
  "comments_day": {
   "d": "2026-12-24",
-  "n": 10
+  "n": 11
  },
  "_hot": true,
  "analytics_week": "2026-W51",
