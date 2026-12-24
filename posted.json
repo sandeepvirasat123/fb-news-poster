@@ -549,7 +549,11 @@
   "08eebb7177187f0d",
   "36cf0ce38b8e9a7f",
   "9079a35a6d4e76bd",
-  "5a1baa2253b24ad0"
+  "5a1baa2253b24ad0",
+  "3001cca3ddb761b3",
+  "f1a95017403bac45",
+  "cd2417c31da7e133",
+  "30140235b8e4039b"
  ],
  "log": [
   {
@@ -3383,6 +3387,12 @@
    "title": "Rohit Sharma and Virat Kohli reunite against Zimbabwe after 13 years - Mathrubhumi English",
    "post_id": "255297287672610_122266900262254288",
    "hook": "Rohit Sharma and Virat Kohli team up"
+  },
+  {
+   "t": "2026-12-24T10:01:48+00:00",
+   "title": "ICC Under-19 Women’s T20 World Cup 2027 launched - ICC",
+   "post_id": "255297287672610_122266907900254288",
+   "hook": "ICC launches new tournament"
   }
  ],
  "replied": [
@@ -3827,6 +3837,11 @@
    "t": "2026-12-24T08:31:35+00:00",
    "video_id": "1062336716200954",
    "why": "top story (score 11)"
+  },
+  {
+   "t": "2026-12-24T10:01:56+00:00",
+   "video_id": "2494108664330952",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -4097,7 +4112,7 @@
  ],
  "roundup_day": "2026-12-23",
  "score_sched": {
-  "fetched": "2026-12-24T09:31:10+00:00",
+  "fetched": "2026-12-24T10:01:13+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4122,7 +4137,7 @@
  },
  "comments_day": {
   "d": "2026-12-24",
-  "n": 1
+  "n": 4
  },
  "_hot": true,
  "analytics_week": "2026-W51",
