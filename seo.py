@@ -14,7 +14,7 @@ BRAND = "#CricketFeverZone"
 
 # (words to look for in the story, hashtag). Hindi spellings included.
 STARS = [
-    (("virat", "kohli", "कोहली"), "#ViratKohli"),
+    (("virat", "kohli", "कोहली", "विराट"), "#ViratKohli"),
     (("rohit sharma", "रोहित शर्मा", "hitman"), "#RohitSharma"),
     (("bumrah", "बुमराह"), "#JaspritBumrah"),
     (("shubman", "gill", "गिल"), "#ShubmanGill"),
@@ -41,7 +41,7 @@ STARS = [
     (("smriti", "mandhana", "स्मृति"), "#SmritiMandhana"),
     (("harmanpreet", "हरमनप्रीत"), "#HarmanpreetKaur"),
     (("gambhir", "गंभीर"), "#GautamGambhir"),
-    (("vaibhav suryavanshi", "suryavanshi", "सूर्यवंशी"), "#VaibhavSuryavanshi"),
+    (("vaibhav suryavanshi", "suryavanshi", "sooryavanshi", "सूर्यवंशी"), "#VaibhavSuryavanshi"),
     # --- more India men
     (("nitish kumar reddy", "nitish reddy", "नीतीश कुमार रेड्डी", "नीतीश रेड्डी"), "#NitishKumarReddy"),
     (("washington sundar", "वॉशिंगटन सुंदर"), "#WashingtonSundar"),

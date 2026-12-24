@@ -399,6 +399,31 @@ def topic_words(title):
     return {w for w in re.findall(r"[a-z]{4,}|[\u0900-\u097f]{3,}", t) if w not in _STOP}
 
 
+def _ai_same_story(it, recent, log=print):
+    """Ask the AI whether the new headline reports the same news as one already posted (any language)."""
+    import poster
+    if not recent or not os.environ.get("CF_API_TOKEN"):
+        return None
+    clean = [re.sub(r"\s+-\s+[^-]{2,60}$", "", e["title"])[:140] for e in recent]
+    lines = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(clean))
+    sys_msg = ("You check a cricket news Facebook page for repeated stories. Headlines can be in English or Hindi. "
+               "Answer with the NUMBER of the already-posted headline that reports the SAME news event as the new "
+               "headline (same announcement, same quote/interview, same record, same match result, same squad or "
+               "captaincy decision, same injury) - even if worded differently or in another language. "
+               "Same player but a DIFFERENT event is NOT the same. Answer 0 if none. Reply with the number only.")
+    user = f"Already posted:\n{lines}\n\nNew headline: {it['title'][:200]}\n{(it.get('summary') or '')[:200]}"
+    try:
+        res = poster._cf_run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+            "messages": [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}],
+            "max_tokens": 5, "temperature": 0})
+        m = re.search(r"\d+", str(res.get("response", "")))
+        n = int(m.group(0)) if m else 0
+        return recent[n - 1] if 1 <= n <= len(recent) else None
+    except Exception as e:  # noqa: BLE001
+        log(f"   (same-story AI check skipped: {str(e)[:80]})")
+        return None
+
+
 def same_story(cfg, state, it):
     """An earlier post (last N hours) about the same story, or None."""
     import seo
@@ -424,7 +449,10 @@ def same_story(cfg, state, it):
         hi2 = bool(re.search(r"[\u0900-\u097f]", e.get("title", "")))
         if len(common) >= 2 and (shared or hi != hi2):
             return e
-    return None
+    # the words don't match (other language / new wording): let the AI judge against the last day's news posts
+    day = [e for e in state.get("log", []) if not e.get("score") and not e.get("filler") and e.get("post_id")
+           and (now - datetime.fromisoformat(e["t"])).total_seconds() < cfg.get("same_story_ai_hours", 30) * 3600]
+    return _ai_same_story(it, day[-30:])
 
 
 def post_to_facebook(cfg, page_id, token, it, message, jpeg=None):
