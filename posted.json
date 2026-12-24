@@ -4199,7 +4199,7 @@
  ],
  "roundup_day": "2026-12-24",
  "score_sched": {
-  "fetched": "2026-12-24T21:31:01+00:00",
+  "fetched": "2026-12-24T22:31:10+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4229,7 +4229,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-24T20:30:56+00:00",
+  "t": "2026-12-24T22:31:08+00:00",
   "google": [
    [
     "rinku singh",
@@ -4415,7 +4415,8 @@
    "#SachinTendulkar",
    "#ArshdeepSingh",
    "#AjitAgarkar",
-   "#SuryakumarYadav"
+   "#SuryakumarYadav",
+   "#YashasviJaiswal"
   ]
  }
 }
