@@ -541,7 +541,9 @@
   "61947214021b2fdf",
   "da115f39e18dacd1",
   "b89d5addb1060672",
-  "1b87db7abb32393e"
+  "1b87db7abb32393e",
+  "1c81b3c989999672",
+  "458cb67640c1d8f1"
  ],
  "log": [
   {
@@ -3321,6 +3323,18 @@
    "title": "\"When Sunil Gavaskar Was There, He Was The Dictator\": Under-Fire Gautam Gambhir Gets Support From Legend's Ex-Teammate",
    "post_id": "255297287672610_122266870232254288",
    "hook": "Gautam Gambhir gets backing"
+  },
+  {
+   "t": "2026-12-24T04:31:12+00:00",
+   "title": "‘He’s silky smooth’: Shane Watson on Devdutt Padikkal - The Indian Express",
+   "post_id": "255297287672610_122266877408254288",
+   "hook": "Shane Watson praises Devdutt Padikkal"
+  },
+  {
+   "t": "2026-12-24T04:31:37+00:00",
+   "title": "'गावस्कर तानाशाह थे, जो चाहते थे करते थे': गंभीर के समर्थन में उतरे पूर्व भारतीय क्रिकेटर ने क्यों कही यह बात?",
+   "post_id": "255297287672610_122266877666254288",
+   "hook": "मल्होत्रा ने गावस्कर को तानाशाह बताया"
   }
  ],
  "replied": [
@@ -3742,6 +3756,11 @@
    "t": "2026-12-23T14:30:57+00:00",
    "video_id": "1910575326964882",
    "why": "evening top-3 roundup"
+  },
+  {
+   "t": "2026-12-24T04:31:37+00:00",
+   "video_id": "1423507946313438",
+   "why": "top story (score 7)"
   }
  ],
  "stories": [
@@ -4000,11 +4019,19 @@
   {
    "t": "2026-12-24T03:02:04+00:00",
    "id": "1511380994524301"
+  },
+  {
+   "t": "2026-12-24T04:33:05+00:00",
+   "id": "1716281316670107"
+  },
+  {
+   "t": "2026-12-24T04:33:10+00:00",
+   "id": "2529257071219143"
   }
  ],
  "roundup_day": "2026-12-23",
  "score_sched": {
-  "fetched": "2026-12-24T03:30:57+00:00",
+  "fetched": "2026-12-24T04:31:00+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4034,7 +4061,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-24T02:01:19+00:00",
+  "t": "2026-12-24T04:30:58+00:00",
   "google": [
    [
     "rinku singh",
@@ -4155,6 +4182,11 @@
     "steve smith cricket",
     "#SteveSmith",
     "100+"
+   ],
+   [
+    "devdutt padikkal",
+    "#DevduttPadikkal",
+    "200+"
    ]
   ],
   "buzz": [
