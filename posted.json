@@ -536,7 +536,9 @@
   "d46c954756c760a5",
   "2ae02ab16ed02aa7",
   "1d82c9325f82705f",
-  "ecd470f3a66c690a"
+  "ecd470f3a66c690a",
+  "46f368546066cbea",
+  "61947214021b2fdf"
  ],
  "log": [
   {
@@ -3292,6 +3294,18 @@
    "title": "BCCI Announces 15-Member Squad for Zimbabwe ODIs, Shreyas Iyer to Lead - The Sentinel - of this Land, for its People",
    "post_id": "255297287672610_122266800104254288",
    "hook": "BCCI names squad"
+  },
+  {
+   "t": "2026-12-24T01:31:04+00:00",
+   "title": "Cummins and Hazlewood near return but injury clouds linger over Boxing Day Test - The Guardian",
+   "post_id": "255297287672610_122266861082254288",
+   "hook": "Cummins and Hazlewood recovering"
+  },
+  {
+   "t": "2026-12-24T01:31:33+00:00",
+   "title": "Ollie Robinson says England are a stronger team without Stokes in bowling lineup - The Guardian",
+   "post_id": "255297287672610_122266861268254288",
+   "hook": "Ollie Robinson claims England improvement"
   }
  ],
  "replied": [
@@ -3955,6 +3969,14 @@
   {
    "t": "2026-12-23T02:01:58+00:00",
    "id": "1212419164627891"
+  },
+  {
+   "t": "2026-12-24T01:31:40+00:00",
+   "id": "1856643348952688"
+  },
+  {
+   "t": "2026-12-24T01:31:44+00:00",
+   "id": "1173374745473500"
   }
  ],
  "roundup_day": "2026-12-23",
