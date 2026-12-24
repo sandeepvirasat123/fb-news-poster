@@ -538,7 +538,10 @@
   "1d82c9325f82705f",
   "ecd470f3a66c690a",
   "46f368546066cbea",
-  "61947214021b2fdf"
+  "61947214021b2fdf",
+  "da115f39e18dacd1",
+  "b89d5addb1060672",
+  "1b87db7abb32393e"
  ],
  "log": [
   {
@@ -3306,6 +3309,18 @@
    "title": "Ollie Robinson says England are a stronger team without Stokes in bowling lineup - The Guardian",
    "post_id": "255297287672610_122266861268254288",
    "hook": "Ollie Robinson claims England improvement"
+  },
+  {
+   "t": "2026-12-24T03:01:29+00:00",
+   "title": "Shreyas Iyer gets captaincy lifeline as India announce Zimbabwe ODI squad - The Times of India",
+   "post_id": "255297287672610_122266870118254288",
+   "hook": "Shreyas Iyer leads India"
+  },
+  {
+   "t": "2026-12-24T03:01:53+00:00",
+   "title": "\"When Sunil Gavaskar Was There, He Was The Dictator\": Under-Fire Gautam Gambhir Gets Support From Legend's Ex-Teammate",
+   "post_id": "255297287672610_122266870232254288",
+   "hook": "Gautam Gambhir gets backing"
   }
  ],
  "replied": [
@@ -3977,6 +3992,14 @@
   {
    "t": "2026-12-24T01:31:44+00:00",
    "id": "1173374745473500"
+  },
+  {
+   "t": "2026-12-24T03:01:58+00:00",
+   "id": "1168271096023629"
+  },
+  {
+   "t": "2026-12-24T03:02:04+00:00",
+   "id": "1511380994524301"
   }
  ],
  "roundup_day": "2026-12-23",
@@ -4005,8 +4028,8 @@
   ]
  },
  "comments_day": {
-  "d": "2026-12-23",
-  "n": 20
+  "d": "2026-12-24",
+  "n": 1
  },
  "_hot": true,
  "analytics_week": "2026-W51",
