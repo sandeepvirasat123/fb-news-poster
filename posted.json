@@ -623,7 +623,12 @@
   "c0280fbc13154546",
   "9669b6fdd290e3c2",
   "9dd6d548afef652e",
-  "880d62e4be2aafc0"
+  "880d62e4be2aafc0",
+  "d1d3a0027d98fe28",
+  "2331986c75476099",
+  "682d11f0523ad62e",
+  "2df5e6e085acb888",
+  "fccbdb41b728c237"
  ],
  "log": [
   {
@@ -3613,6 +3618,12 @@
    "title": "India is adapting to Ishan Kishan's new reality | Cricket - Hindustan Times",
    "post_id": "255297287672610_122267054132254288",
    "hook": "Ishan Kishan changes India"
+  },
+  {
+   "t": "2026-12-25T14:38:14+00:00",
+   "title": "Ajit Agarkar Wants India To Make Big Changes For 3rd T20I vs Sri Lanka, Names 3 Players",
+   "post_id": "255297287672610_122267065232254288",
+   "hook": "Ajit Agarkar thinks India should give Mohammed Siraj a chance in the final T20I against Sri Lanka"
   }
  ],
  "replied": [
@@ -4408,7 +4419,7 @@
    "id": "1031475059480902"
   }
  ],
- "roundup_day": "2026-12-24",
+ "roundup_day": "2026-12-25",
  "score_sched": {
   "fetched": "2026-12-25T14:00:59+00:00",
   "live": 0,
@@ -4440,7 +4451,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-25T12:01:18+00:00",
+  "t": "2026-12-25T14:31:02+00:00",
   "google": [
    [
     "rinku singh",
