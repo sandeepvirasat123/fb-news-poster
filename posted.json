@@ -593,7 +593,8 @@
   "3c4a2e9457ffb48c",
   "1d630366d64050bf",
   "b0890fcaec576e10",
-  "bbd88b16a87f6a8e"
+  "bbd88b16a87f6a8e",
+  "bedff73a4d9f2a8f"
  ],
  "log": [
   {
@@ -3523,6 +3524,12 @@
    "title": "'I'll start by being honest': Mitchell Marsh breaks silence on ditching IPL for record-breaking PSL deal - The Times of India",
    "post_id": "255297287672610_122267013968254288",
    "hook": "Mitchell Marsh breaks silence"
+  },
+  {
+   "t": "2026-12-25T06:31:16+00:00",
+   "title": "The Boss Baby Rises: Why 2026 Was The Year Of Vaibhav Sooryavanshi",
+   "post_id": "255297287672610_122267018888254288",
+   "hook": "Vaibhav Sooryavanshi shines brightly with exceptional cricket skills in 2026."
   }
  ],
  "replied": [
@@ -4295,7 +4302,7 @@
  ],
  "roundup_day": "2026-12-24",
  "score_sched": {
-  "fetched": "2026-12-25T05:01:25+00:00",
+  "fetched": "2026-12-25T06:30:58+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
