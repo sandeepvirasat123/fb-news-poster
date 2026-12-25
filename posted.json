@@ -628,7 +628,11 @@
   "2331986c75476099",
   "682d11f0523ad62e",
   "2df5e6e085acb888",
-  "fccbdb41b728c237"
+  "fccbdb41b728c237",
+  "5ed17ad5d1ddab85",
+  "9b14aaa4b62751e2",
+  "31e8fa99d5eed217",
+  "6293f415e4c69d04"
  ],
  "log": [
   {
@@ -3624,6 +3628,12 @@
    "title": "Ajit Agarkar Wants India To Make Big Changes For 3rd T20I vs Sri Lanka, Names 3 Players",
    "post_id": "255297287672610_122267065232254288",
    "hook": "Ajit Agarkar thinks India should give Mohammed Siraj a chance in the final T20I against Sri Lanka"
+  },
+  {
+   "t": "2026-12-25T15:01:22+00:00",
+   "title": "South Africa bank on T20I pedigree to challenge strong India",
+   "post_id": "255297287672610_122267067404254288",
+   "hook": "South Africa take on India"
   }
  ],
  "replied": [
@@ -4127,6 +4137,11 @@
    "t": "2026-12-25T12:31:25+00:00",
    "video_id": "4251684788465154",
    "why": "top story (score 10)"
+  },
+  {
+   "t": "2026-12-25T15:01:23+00:00",
+   "video_id": "2476799809795873",
+   "why": "top story (score 7)"
   }
  ],
  "stories": [
@@ -4421,7 +4436,7 @@
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-25T14:00:59+00:00",
+  "fetched": "2026-12-25T15:01:05+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
