@@ -607,7 +607,11 @@
   "7db360e8708a165b",
   "b30dc8ba98eee925",
   "220e50cf6f3863da",
-  "d544c7747bbb2ba0"
+  "d544c7747bbb2ba0",
+  "4e994f5b390e110a",
+  "8e3e601fd0d68991",
+  "27a1382adeb1f937",
+  "dab88e529d5780e4"
  ],
  "log": [
   {
@@ -3561,6 +3565,12 @@
    "title": "'Heart is always under that tree', Gambhir leads Christmas wishes: Ishan Kishan writes, 'Santa said be good... - Bhaskar English",
    "post_id": "255297287672610_122267029928254288",
    "hook": "Gambhir spreads festive cheer"
+  },
+  {
+   "t": "2026-12-25T09:31:13+00:00",
+   "title": "Smriti Mandhana-Led India Face South Africa In Final T20I Test Before Champions Trophy",
+   "post_id": "255297287672610_122267036138254288",
+   "hook": "India faces South Africa"
   }
  ],
  "replied": [
@@ -4049,6 +4059,11 @@
    "t": "2026-12-25T08:01:39+00:00",
    "video_id": "29013939724950437",
    "why": "top story (score 7)"
+  },
+  {
+   "t": "2026-12-25T09:31:13+00:00",
+   "video_id": "3442056972664183",
+   "why": "top story (score 10)"
   }
  ],
  "stories": [
