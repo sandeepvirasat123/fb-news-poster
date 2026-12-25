@@ -594,7 +594,11 @@
   "1d630366d64050bf",
   "b0890fcaec576e10",
   "bbd88b16a87f6a8e",
-  "bedff73a4d9f2a8f"
+  "bedff73a4d9f2a8f",
+  "42852bf9a86ec8f6",
+  "326e1ea4ff576f00",
+  "1c8d17aed6305934",
+  "ef8130e310affc57"
  ],
  "log": [
   {
@@ -3530,6 +3534,12 @@
    "title": "The Boss Baby Rises: Why 2026 Was The Year Of Vaibhav Sooryavanshi",
    "post_id": "255297287672610_122267018888254288",
    "hook": "Vaibhav Sooryavanshi shines brightly with exceptional cricket skills in 2026."
+  },
+  {
+   "t": "2026-12-25T07:01:26+00:00",
+   "title": "IND vs SL: अर्शदीप सिंह बने पावरप्ले के बादशाह, दिग्गज टिम साउदी और शाहीन अफरीदी का रिकॉर्ड किया ध्वस्त - Nai Dunia",
+   "post_id": "255297287672610_122267021468254288",
+   "hook": "अर्शदीप सिंह पावरप्ले में अव्वल"
   }
  ],
  "replied": [
@@ -4008,6 +4018,11 @@
    "t": "2026-12-25T05:31:47+00:00",
    "video_id": "1216530887721193",
    "why": "top story (score 7)"
+  },
+  {
+   "t": "2026-12-25T07:01:26+00:00",
+   "video_id": "1161531520059834",
+   "why": "top story (score 6)"
   }
  ],
  "stories": [
