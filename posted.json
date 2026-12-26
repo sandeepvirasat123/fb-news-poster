@@ -635,7 +635,11 @@
   "6293f415e4c69d04",
   "eefd867791c09efb",
   "492d58a737fbd0c1",
-  "0af4cd4bc7f3e008"
+  "0af4cd4bc7f3e008",
+  "e0458485f12b35f0",
+  "84c87aecf53b318e",
+  "0692459088c5d001",
+  "08b6e86d3295f88d"
  ],
  "log": [
   {
@@ -3649,6 +3653,18 @@
    "title": "Jamieson, Henry return as New Zealand opt to bowl on green tinged MCG pitch",
    "post_id": "255297287672610_122267122280254288",
    "hook": "New Zealand start strongly"
+  },
+  {
+   "t": "2026-12-26T03:01:29+00:00",
+   "title": "'We Don't Have Better Option': CSK Bowling Coach Wants Rohit Sharma As India Opener At World Cup 2027 - News18",
+   "post_id": "255297287672610_122267130362254288",
+   "hook": "CSK coach backs Rohit Sharma"
+  },
+  {
+   "t": "2026-12-26T03:01:47+00:00",
+   "title": "Women’s Cricket: India lift U-19 T20 Asia Cup, defeating Sri Lanka by 65 runs in final - News On AIR",
+   "post_id": "255297287672610_122267130470254288",
+   "hook": "India lift U-19 T20 Asia Cup"
   }
  ],
  "replied": [
@@ -3900,6 +3916,9 @@
    "live_t": "2026-12-24T16:01:16+00:00",
    "break": true,
    "result": true
+  },
+  "549686c8-e049-479d-8832-a253a3438830": {
+   "preview": true
   }
  },
  "reels": [
@@ -4455,11 +4474,19 @@
   {
    "t": "2026-12-26T01:31:51+00:00",
    "id": "4560210517529084"
+  },
+  {
+   "t": "2026-12-26T03:01:51+00:00",
+   "id": "1501429495439566"
+  },
+  {
+   "t": "2026-12-26T03:01:57+00:00",
+   "id": "2268184100803191"
   }
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-26T02:01:06+00:00",
+  "fetched": "2026-12-26T03:01:11+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4484,7 +4511,7 @@
  },
  "comments_day": {
   "d": "2026-12-26",
-  "n": 1
+  "n": 3
  },
  "_hot": true,
  "analytics_week": "2026-W51",
