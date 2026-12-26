@@ -673,7 +673,8 @@
   "edb59cf55dec10a3",
   "ee83ff92c99b2ca8",
   "9a649ad1c42d5dbe",
-  "e92627a441c44690"
+  "e92627a441c44690",
+  "ad8cda1412f7c7d2"
  ],
  "log": [
   {
@@ -3783,6 +3784,12 @@
    "title": "India Vice-Captain Tilak Varma Addresses Media Ahead of Third T20I Against Sri Lanka - Cricket World",
    "post_id": "255297287672610_122267189816254288",
    "hook": "Tilak Varma prepares India for crucial third T20I against Sri Lanka with media address"
+  },
+  {
+   "t": "2026-12-26T14:21:07+00:00",
+   "title": "Rohit, Rahul, Shreyas Iyer To Ben Stokes: Meet All 10 IPL 2027 Captains - Times Now",
+   "post_id": "255297287672610_122267195258254288",
+   "hook": "Rohit, Rahul, and Iyer to lead their teams in the highly anticipated IPL 2027"
   }
  ],
  "replied": [
@@ -4654,7 +4661,7 @@
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-26T14:00:59+00:00",
+  "fetched": "2026-12-26T14:20:50+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
