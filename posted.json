@@ -647,7 +647,10 @@
   "fc3adf23cbb6d57d",
   "6698727c703c5fc9",
   "952640cdb0fa518f",
-  "75b8ea8b8c0abc15"
+  "75b8ea8b8c0abc15",
+  "f6e60071f99ef9de",
+  "3e9b29b58eb87619",
+  "4f6e085d6be16445"
  ],
  "log": [
   {
@@ -3697,6 +3700,18 @@
    "title": "India’s men cricket review 2026: T20 World Cup glory, Under-19 titles and Test concerns - Telangana Today",
    "post_id": "255297287672610_122267145890254288",
    "hook": "India claims T20 World Cup"
+  },
+  {
+   "t": "2026-12-26T07:43:40+00:00",
+   "title": "\"He's fierce and a really nice guy off the field': Travis Head opens up on fiery on-field battles with Mohammed Siraj ahead of BGT - ANI News",
+   "post_id": "255297287672610_122267153696254288",
+   "hook": "Travis Head praises Mohammed Siraj"
+  },
+  {
+   "t": "2026-12-26T07:43:56+00:00",
+   "title": "इंग्लैंड के जो रूट, सचिन का यह रिकॉर्ड कब तोड़ सकते हैं? - BBC",
+   "post_id": "255297287672610_122267153834254288",
+   "hook": "इंग्लैंड के जो रूट रिकॉर्ड तोड़ने के करीब"
   }
  ],
  "replied": [
@@ -4221,6 +4236,11 @@
    "t": "2026-12-26T06:02:00+00:00",
    "video_id": "2354103205381675",
    "why": "top story (score 11)"
+  },
+  {
+   "t": "2026-12-26T07:43:57+00:00",
+   "video_id": "1210070904694703",
+   "why": "top story (score 10)"
   }
  ],
  "stories": [
@@ -4539,7 +4559,7 @@
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-26T06:30:59+00:00",
+  "fetched": "2026-12-26T07:43:28+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4564,7 +4584,7 @@
  },
  "comments_day": {
   "d": "2026-12-26",
-  "n": 7
+  "n": 8
  },
  "_hot": true,
  "analytics_week": "2026-W51",
