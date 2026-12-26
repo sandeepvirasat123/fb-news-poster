@@ -644,7 +644,10 @@
   "8ffdf4d4fcc4c307",
   "a94300b354d12da7",
   "1828af8644fb0a3c",
-  "fc3adf23cbb6d57d"
+  "fc3adf23cbb6d57d",
+  "6698727c703c5fc9",
+  "952640cdb0fa518f",
+  "75b8ea8b8c0abc15"
  ],
  "log": [
   {
@@ -3682,6 +3685,18 @@
    "title": "'Players purse must go up with rise in media rights value': Parth Jindal on IPL, WPL pay debate - The Times of India",
    "post_id": "255297287672610_122267138492254288",
    "hook": "Parth Jindal demands higher pay"
+  },
+  {
+   "t": "2026-12-26T06:01:25+00:00",
+   "title": "India's most important player for 2027 World Cup: Coach and selectors banking on Hardik Pandya's return to fitness for IPL - Yahoo Sports",
+   "post_id": "255297287672610_122267145770254288",
+   "hook": "Hardik Pandya is key to India's plans"
+  },
+  {
+   "t": "2026-12-26T06:02:00+00:00",
+   "title": "India’s men cricket review 2026: T20 World Cup glory, Under-19 titles and Test concerns - Telangana Today",
+   "post_id": "255297287672610_122267145890254288",
+   "hook": "India claims T20 World Cup"
   }
  ],
  "replied": [
@@ -4198,6 +4213,11 @@
    "t": "2026-12-26T04:31:55+00:00",
    "video_id": "1524425562868412",
    "why": "top story (score 15)"
+  },
+  {
+   "t": "2026-12-26T06:02:00+00:00",
+   "video_id": "2354103205381675",
+   "why": "top story (score 11)"
   }
  ],
  "stories": [
@@ -4516,7 +4536,7 @@
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-26T05:31:08+00:00",
+  "fetched": "2026-12-26T06:01:11+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4541,7 +4561,7 @@
  },
  "comments_day": {
   "d": "2026-12-26",
-  "n": 6
+  "n": 7
  },
  "_hot": true,
  "analytics_week": "2026-W51",
