@@ -3745,6 +3745,12 @@
    "title": "Jason Gillespie asks Steve Smith to ‘step up’ and bat at No.3: ‘Throwing new players to the wolves’ | Cricket - Hindustan Times",
    "post_id": "255297287672610_122267171060254288",
    "hook": "Jason Gillespie demands change"
+  },
+  {
+   "t": "2026-12-26T11:01:20+00:00",
+   "title": "MATCH DAY: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+   "post_id": "255297287672610_122267174558254288",
+   "score": true
   }
  ],
  "replied": [
@@ -4001,6 +4007,9 @@
    "preview": true
   },
   "5a984dfc-39ac-4833-9d0b-5b080533c12e": {
+   "preview": true
+  },
+  "14ffd1f6-8ad7-4ff1-b3d5-5b56040e13f2": {
    "preview": true
   }
  },
@@ -4602,7 +4611,7 @@
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-26T10:30:59+00:00",
+  "fetched": "2026-12-26T11:01:15+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4632,7 +4641,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-26T09:01:01+00:00",
+  "t": "2026-12-26T11:01:13+00:00",
   "google": [
    [
     "rinku singh",
@@ -4798,6 +4807,11 @@
     "भारतीय महिला राष्ट्रीय क्रिकेट टीम",
     "#WomenInBlue",
     "200+"
+   ],
+   [
+    "शेफाली वर्मा",
+    "#ShafaliVerma",
+    "1000+"
    ]
   ],
   "buzz": [
@@ -4838,7 +4852,8 @@
    "#AsiaCup",
    "#ENGvSA",
    "#SAvENG",
-   "#MSDhoni"
+   "#MSDhoni",
+   "#MitchellStarc"
   ]
  }
 }
