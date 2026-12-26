@@ -4043,7 +4043,8 @@
    "result": true
   },
   "549686c8-e049-479d-8832-a253a3438830": {
-   "preview": true
+   "preview": true,
+   "stumps": "2026-12-26"
   },
   "5a984dfc-39ac-4833-9d0b-5b080533c12e": {
    "preview": true,
@@ -4661,8 +4662,8 @@
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-26T15:30:56+00:00",
-  "live": 2,
+  "fetched": "2026-12-26T16:01:29+00:00",
+  "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -4691,7 +4692,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-26T13:31:01+00:00",
+  "t": "2026-12-26T16:01:27+00:00",
   "google": [
    [
     "rinku singh",
@@ -4862,6 +4863,11 @@
     "शेफाली वर्मा",
     "#ShafaliVerma",
     "1000+"
+   ],
+   [
+    "south africa women&apos;s national cricket team vs india women&apos;s national cricket team match scorecard",
+    "#WomenInBlue",
+    "50000+"
    ]
   ],
   "buzz": [
@@ -4904,7 +4910,8 @@
    "#SAvENG",
    "#MSDhoni",
    "#MitchellStarc",
-   "#TilakVarma"
+   "#TilakVarma",
+   "#JoeRoot"
   ]
  }
 }
