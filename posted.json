@@ -654,7 +654,12 @@
   "b8cbe077d182bedf",
   "c63c79e05cbef39f",
   "11baf0a2bae98f12",
-  "7f6dd48707f07b0f"
+  "7f6dd48707f07b0f",
+  "0d63e817ff40f545",
+  "6f6459135c10aef0",
+  "e0ed047bcb62b02e",
+  "ea5a466c6c86dbf7",
+  "57ebdd16cd8f31e9"
  ],
  "log": [
   {
@@ -3728,6 +3733,18 @@
    "title": "Virat Kohli dropped! Surprising all-time India Test XI revealed - Cricket Addictor",
    "post_id": "255297287672610_122267162696254288",
    "hook": "Virat Kohli misses out"
+  },
+  {
+   "t": "2026-12-26T10:31:27+00:00",
+   "title": "Gautam Gambhir receives big endorsement from Irfan Pathan: 'Undisputed best white-ball coach in the world' | Cricket - Hindustan Times",
+   "post_id": "255297287672610_122267170856254288",
+   "hook": "Gautam Gambhir receives big endorsement"
+  },
+  {
+   "t": "2026-12-26T10:31:46+00:00",
+   "title": "Jason Gillespie asks Steve Smith to ‘step up’ and bat at No.3: ‘Throwing new players to the wolves’ | Cricket - Hindustan Times",
+   "post_id": "255297287672610_122267171060254288",
+   "hook": "Jason Gillespie demands change"
   }
  ],
  "replied": [
@@ -4262,6 +4279,11 @@
    "t": "2026-12-26T09:01:49+00:00",
    "video_id": "1124548307287855",
    "why": "top story (score 11)"
+  },
+  {
+   "t": "2026-12-26T10:31:46+00:00",
+   "video_id": "1891882891826464",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -4580,7 +4602,7 @@
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-26T10:01:13+00:00",
+  "fetched": "2026-12-26T10:30:59+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4605,7 +4627,7 @@
  },
  "comments_day": {
   "d": "2026-12-26",
-  "n": 10
+  "n": 13
  },
  "_hot": true,
  "analytics_week": "2026-W51",
