@@ -4062,11 +4062,11 @@
   },
   "549686c8-e049-479d-8832-a253a3438830": {
    "preview": true,
-   "stumps": "2026-12-26"
+   "stumps": "2026-12-27"
   },
   "5a984dfc-39ac-4833-9d0b-5b080533c12e": {
    "preview": true,
-   "stumps": "2026-12-26"
+   "stumps": "2026-12-27"
   },
   "14ffd1f6-8ad7-4ff1-b3d5-5b56040e13f2": {
    "preview": true,
@@ -4683,7 +4683,7 @@
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-26T18:01:05+00:00",
+  "fetched": "2026-12-26T18:31:09+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4713,7 +4713,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-26T16:01:27+00:00",
+  "t": "2026-12-26T18:31:07+00:00",
   "google": [
    [
     "rinku singh",
@@ -4889,6 +4889,11 @@
     "south africa women&apos;s national cricket team vs india women&apos;s national cricket team match scorecard",
     "#WomenInBlue",
     "50000+"
+   ],
+   [
+    "live cricket match sri lanka",
+    "#LiveCricketMatchSRILanka",
+    "1000+"
    ]
   ],
   "buzz": [
