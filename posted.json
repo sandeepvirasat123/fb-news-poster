@@ -663,7 +663,13 @@
   "ac5c3eb4cfb53cd0",
   "1773b098c1a75b7d",
   "e16db85e6185984b",
-  "7314db7c97eaf44f"
+  "7314db7c97eaf44f",
+  "010050aa948e4577",
+  "c2453a531694c5ae",
+  "502c28c215c749e8",
+  "a9d9c9a04e95f69a",
+  "a0530e01939a2a1a",
+  "26ccc17ab71cae7d"
  ],
  "log": [
   {
@@ -3767,6 +3773,12 @@
    "title": "IND vs SL: Will Ishan Kishan play in 3rd T20I after experiencing back spasms in second match? - Khel Now",
    "post_id": "255297287672610_122267180288254288",
    "hook": "Ishan Kishan faces injury concerns"
+  },
+  {
+   "t": "2026-12-26T13:31:18+00:00",
+   "title": "India Vice-Captain Tilak Varma Addresses Media Ahead of Third T20I Against Sri Lanka - Cricket World",
+   "post_id": "255297287672610_122267189816254288",
+   "hook": "Tilak Varma prepares India for crucial third T20I against Sri Lanka with media address"
   }
  ],
  "replied": [
@@ -4315,6 +4327,11 @@
    "t": "2026-12-26T12:01:36+00:00",
    "video_id": "1521445476717014",
    "why": "top story (score 7)"
+  },
+  {
+   "t": "2026-12-26T13:31:33+00:00",
+   "video_id": "2969174216790658",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -4633,7 +4650,7 @@
  ],
  "roundup_day": "2026-12-25",
  "score_sched": {
-  "fetched": "2026-12-26T13:01:10+00:00",
+  "fetched": "2026-12-26T13:31:03+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4658,12 +4675,12 @@
  },
  "comments_day": {
   "d": "2026-12-26",
-  "n": 15
+  "n": 20
  },
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-26T11:01:13+00:00",
+  "t": "2026-12-26T13:31:01+00:00",
   "google": [
    [
     "rinku singh",
@@ -4875,7 +4892,8 @@
    "#ENGvSA",
    "#SAvENG",
    "#MSDhoni",
-   "#MitchellStarc"
+   "#MitchellStarc",
+   "#TilakVarma"
   ]
  }
 }
