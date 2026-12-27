@@ -706,7 +706,9 @@
   "ebf87aa73332eee7",
   "f12064d6c251ba0d",
   "a2272fc83ca0894f",
-  "d2cf0885e7e7bc2f"
+  "d2cf0885e7e7bc2f",
+  "b40a7419578fe86f",
+  "dd9e4980b78a5d5b"
  ],
  "log": [
   {
@@ -3906,6 +3908,18 @@
    "title": "Virat Kohli raises safety concerns after fans surround family car in India - samaa tv",
    "post_id": "255297287672610_122267287184254288",
    "hook": "Virat Kohli voices safety concerns"
+  },
+  {
+   "t": "2026-12-27T08:30:58+00:00",
+   "title": "MATCH DAY: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122267289386254288",
+   "score": true
+  },
+  {
+   "t": "2026-12-27T08:31:22+00:00",
+   "title": "Injured Chameera and Fernando ruled out of final T20I against India",
+   "post_id": "255297287672610_122267289518254288",
+   "hook": "Chameera and Fernando injured"
   }
  ],
  "replied": [
@@ -4172,6 +4186,9 @@
    "live_t": "2026-12-26T18:01:05+00:00",
    "break": true,
    "result": true
+  },
+  "f39855ec-4746-4f00-9de8-f6623a4ee5e6": {
+   "preview": true
   }
  },
  "reels": [
@@ -4479,6 +4496,11 @@
    "t": "2026-12-27T07:02:57+00:00",
    "video_id": "1700863751779254",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2026-12-27T08:31:22+00:00",
+   "video_id": "1156688887240514",
+   "why": "top story (score 7)"
   }
  ],
  "stories": [
@@ -4821,8 +4843,8 @@
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-27T07:01:18+00:00",
-  "live": 0,
+  "fetched": "2026-12-27T08:30:54+00:00",
+  "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
