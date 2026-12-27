@@ -708,7 +708,11 @@
   "a2272fc83ca0894f",
   "d2cf0885e7e7bc2f",
   "b40a7419578fe86f",
-  "dd9e4980b78a5d5b"
+  "dd9e4980b78a5d5b",
+  "ea572780acc0a8ae",
+  "d9393945f559b47a",
+  "60336bd5c9dd801f",
+  "c6b6c685baf4428d"
  ],
  "log": [
   {
@@ -3920,6 +3924,12 @@
    "title": "Injured Chameera and Fernando ruled out of final T20I against India",
    "post_id": "255297287672610_122267289518254288",
    "hook": "Chameera and Fernando injured"
+  },
+  {
+   "t": "2026-12-27T09:31:04+00:00",
+   "title": "\"WTC final qualification on our mind\": Yashavi Jaiswal eyes strong show against Australia in BGT - ANI News",
+   "post_id": "255297287672610_122267295026254288",
+   "hook": "Yashavi Jaiswal targets strong performance"
   }
  ],
  "replied": [
@@ -4843,7 +4853,7 @@
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-27T09:01:15+00:00",
+  "fetched": "2026-12-27T09:30:54+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
