@@ -676,7 +676,10 @@
   "e92627a441c44690",
   "ad8cda1412f7c7d2",
   "cb0640d59b1bb181",
-  "5064c4b7bed128bc"
+  "5064c4b7bed128bc",
+  "00d71290f0d0ec2d",
+  "73b103cd21f586dd",
+  "32240aa1376dd119"
  ],
  "log": [
   {
@@ -3828,6 +3831,18 @@
    "title": "22 साल की शैफाली ने रचा इतिहास, महिला T20I में बनाया ऐसा रिकॉर्ड, जो पहले किसी ने नहीं किया - India TV Hindi",
    "post_id": "255297287672610_122267252090254288",
    "hook": "शैफाली ने इतिहास रच दिया"
+  },
+  {
+   "t": "2026-12-27T03:01:21+00:00",
+   "title": "India Women vs South Africa Women 1st T20I Highlights: Shafali Verma's Top Knock Propels India To Big Win vs South Africa",
+   "post_id": "255297287672610_122267260448254288",
+   "hook": "India Women dominate with strong batting"
+  },
+  {
+   "t": "2026-12-27T03:01:53+00:00",
+   "title": "Who Should Take A Step Back After Gautam Gambhir Row? Kapil Dev Gives His Verdict",
+   "post_id": "255297287672610_122267260748254288",
+   "hook": "Kapil Dev reacts to Gambhir"
   }
  ],
  "replied": [
@@ -4712,11 +4727,19 @@
   {
    "t": "2026-12-27T01:32:07+00:00",
    "id": "1823996768827655"
+  },
+  {
+   "t": "2026-12-27T03:01:59+00:00",
+   "id": "2466973397376873"
+  },
+  {
+   "t": "2026-12-27T03:02:03+00:00",
+   "id": "1548134544085447"
   }
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-27T02:30:57+00:00",
+  "fetched": "2026-12-27T03:00:57+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4741,7 +4764,7 @@
  },
  "comments_day": {
   "d": "2026-12-27",
-  "n": 1
+  "n": 2
  },
  "_hot": true,
  "analytics_week": "2026-W51",
