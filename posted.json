@@ -698,7 +698,12 @@
   "85e08b7066a9b078",
   "a59d443cea0fb72a",
   "ed97fe412e6a3552",
-  "d3016dccd57cf0b3"
+  "d3016dccd57cf0b3",
+  "838cf0f8821920b3",
+  "019f833875145052",
+  "db0c8568921d5fb9",
+  "bd2d4bf9ea422beb",
+  "ebf87aa73332eee7"
  ],
  "log": [
   {
@@ -3886,6 +3891,12 @@
    "title": "पैट कमिंस की ऐतिहासिक फिफ्टी, ऐसा करने वाले बने दुनिया के दूसरे क्रिकेटर - ABP News",
    "post_id": "255297287672610_122267278706254288",
    "hook": "पैट कमिंस ने इतिहास रचा"
+  },
+  {
+   "t": "2026-12-27T07:02:57+00:00",
+   "title": "Sai Sudharsan injury update: India batter doubtful for BGT 2027 after suffering back injury - Cricket Addictor",
+   "post_id": "255297287672610_122267281580254288",
+   "hook": "Sai Sudharsan faces injury setback"
   }
  ],
  "replied": [
@@ -4454,6 +4465,11 @@
    "t": "2026-12-27T06:01:48+00:00",
    "video_id": "1889506082206177",
    "why": "top story (score 8)"
+  },
+  {
+   "t": "2026-12-27T07:02:57+00:00",
+   "video_id": "1700863751779254",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -4821,7 +4837,7 @@
  },
  "comments_day": {
   "d": "2026-12-27",
-  "n": 17
+  "n": 20
  },
  "_hot": true,
  "analytics_week": "2026-W51",
