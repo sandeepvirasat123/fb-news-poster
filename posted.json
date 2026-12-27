@@ -3994,6 +3994,12 @@
    "title": "LIVE: India vs Sri Lanka, Sri Lanka tour of India, 2026",
    "post_id": "255297287672610_122267335526254288",
    "score": true
+  },
+  {
+   "t": "2026-12-27T17:30:53+00:00",
+   "title": "RESULT: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122267341472254288",
+   "score": true
   }
  ],
  "replied": [
@@ -4265,7 +4271,8 @@
    "preview": true,
    "live_n": 2,
    "live_t": "2026-12-27T16:31:20+00:00",
-   "break": true
+   "break": true,
+   "result": true
   }
  },
  "reels": [
@@ -4945,8 +4952,8 @@
  ],
  "roundup_day": "2026-12-27",
  "score_sched": {
-  "fetched": "2026-12-27T17:01:13+00:00",
-  "live": 3,
+  "fetched": "2026-12-27T17:30:53+00:00",
+  "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
