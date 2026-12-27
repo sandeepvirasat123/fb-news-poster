@@ -679,7 +679,10 @@
   "5064c4b7bed128bc",
   "00d71290f0d0ec2d",
   "73b103cd21f586dd",
-  "32240aa1376dd119"
+  "32240aa1376dd119",
+  "12f55364b702d216",
+  "e9bb53aa6c8a367e",
+  "a9bcf1d3820e91a0"
  ],
  "log": [
   {
@@ -3843,6 +3846,12 @@
    "title": "Who Should Take A Step Back After Gautam Gambhir Row? Kapil Dev Gives His Verdict",
    "post_id": "255297287672610_122267260748254288",
    "hook": "Kapil Dev reacts to Gambhir"
+  },
+  {
+   "t": "2026-12-27T04:02:22+00:00",
+   "title": "Mitchell Starc Explains Injury Situation Ahead Of India Test Series",
+   "post_id": "255297287672610_122267266364254288",
+   "hook": "Mitchell Starc explains injury"
   }
  ],
  "replied": [
@@ -4401,6 +4410,11 @@
    "t": "2026-12-26T13:31:33+00:00",
    "video_id": "2969174216790658",
    "why": "top story (score 8)"
+  },
+  {
+   "t": "2026-12-27T04:02:22+00:00",
+   "video_id": "1180214198112143",
+   "why": "top story (score 5)"
   }
  ],
  "stories": [
@@ -4735,11 +4749,15 @@
   {
    "t": "2026-12-27T03:02:03+00:00",
    "id": "1548134544085447"
+  },
+  {
+   "t": "2026-12-27T04:03:13+00:00",
+   "id": "1504591711802078"
   }
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-27T03:30:57+00:00",
+  "fetched": "2026-12-27T04:01:48+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4764,12 +4782,12 @@
  },
  "comments_day": {
   "d": "2026-12-27",
-  "n": 2
+  "n": 4
  },
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-27T01:30:55+00:00",
+  "t": "2026-12-27T04:01:47+00:00",
   "google": [
    [
     "rinku singh",
