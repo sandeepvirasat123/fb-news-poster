@@ -713,7 +713,12 @@
   "d9393945f559b47a",
   "60336bd5c9dd801f",
   "c6b6c685baf4428d",
-  "0c25e1cc031a47dc"
+  "0c25e1cc031a47dc",
+  "84bcf8918d08549c",
+  "618d4ed4cfe3a2cc",
+  "174939b82501492b",
+  "99273e48cf0cecaa",
+  "1321db9141048311"
  ],
  "log": [
   {
@@ -3937,6 +3942,18 @@
    "title": "‘Played for 15 years, talked for 50’: Kapil Dev on his respect for Sunil Gavaskar, Ravi Shastri as commentators - The Indian Express",
    "post_id": "255297287672610_122267297486254288",
    "hook": "Kapil Dev praises fellow legends"
+  },
+  {
+   "t": "2026-12-27T11:01:33+00:00",
+   "title": "Virat Kohli Auction Price & Team - IPL 2008 - Cricbuzz",
+   "post_id": "255297287672610_122267301818254288",
+   "hook": "Virat Kohli auctioned in IPL"
+  },
+  {
+   "t": "2026-12-27T11:01:50+00:00",
+   "title": "केंद्रीय मंत्री जयंत चौधरी अब राजनीतिक मैदान के बाद क्रिकेट पिच पर भी नजर आएंगे। वह भारतीय तेज गेंदबाज मोहम्मद शमी के साथ क्रिकेट खेलेंगे। दोनों को एक साथ क्रिकेट खेलते देखने के लिए खेल प्रेमियों में उत्सुकता है। #dynamitenews #mohammedshami #cricket #rld #sportsnews - Facebook",
+   "post_id": "255297287672610_122267301962254288",
+   "hook": "जयंत चौधरी क्रिकेट पिच पर उतरेंगे"
   }
  ],
  "replied": [
@@ -4523,6 +4540,11 @@
    "t": "2026-12-27T10:01:16+00:00",
    "video_id": "2119181228792756",
    "why": "top story (score 8)"
+  },
+  {
+   "t": "2026-12-27T11:01:51+00:00",
+   "video_id": "1729819381885940",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -4865,7 +4887,7 @@
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-27T10:30:56+00:00",
+  "fetched": "2026-12-27T11:01:21+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4896,7 +4918,7 @@
  "_hot": true,
  "analytics_week": "2026-W51",
  "trending": {
-  "t": "2026-12-27T09:01:12+00:00",
+  "t": "2026-12-27T11:01:19+00:00",
   "google": [
    [
     "rinku singh",
@@ -5092,6 +5114,11 @@
     "तिलक वर्मा",
     "#TilakVarma",
     "2000+"
+   ],
+   [
+    "india vs sri lanka (dec 27, 2026) international cricket council pre match breakdown and analysis",
+    "#INDvSL",
+    "1000+"
    ]
   ],
   "buzz": [
@@ -5138,7 +5165,8 @@
    "#JoeRoot",
    "#WomenInBlue",
    "#RichaGhosh",
-   "#KapilDev"
+   "#KapilDev",
+   "#INDvAUS"
   ]
  }
 }
