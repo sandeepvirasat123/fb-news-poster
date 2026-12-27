@@ -3982,6 +3982,12 @@
    "title": "Vaibhav Sooryavanshi hits 100th six in T20s during India's third T20I against Sri Lanka at Pune - CricTracker",
    "post_id": "255297287672610_122267321714254288",
    "hook": "Vaibhav Sooryavanshi hits milestone six"
+  },
+  {
+   "t": "2026-12-27T15:31:13+00:00",
+   "title": "INNINGS BREAK: India vs Sri Lanka, Sri Lanka tour of India, 2026",
+   "post_id": "255297287672610_122267330252254288",
+   "score": true
   }
  ],
  "replied": [
@@ -4252,7 +4258,8 @@
   "f39855ec-4746-4f00-9de8-f6623a4ee5e6": {
    "preview": true,
    "live_n": 1,
-   "live_t": "2026-12-27T14:01:16+00:00"
+   "live_t": "2026-12-27T15:31:13+00:00",
+   "break": true
   }
  },
  "reels": [
@@ -4585,6 +4592,11 @@
    "t": "2026-12-27T14:01:33+00:00",
    "video_id": "1097075466738545",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2026-12-27T15:31:22+00:00",
+   "video_id": "1200317639238814",
+   "why": "INNINGS BREAK India vs Sri Lanka, Sri Lanka tour of In"
   }
  ],
  "stories": [
@@ -4927,7 +4939,7 @@
  ],
  "roundup_day": "2026-12-27",
  "score_sched": {
-  "fetched": "2026-12-27T15:01:02+00:00",
+  "fetched": "2026-12-27T15:31:13+00:00",
   "live": 3,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4956,9 +4968,9 @@
   "n": 20
  },
  "_hot": true,
- "analytics_week": "2026-W51",
+ "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-27T13:30:55+00:00",
+  "t": "2026-12-27T15:31:09+00:00",
   "google": [
    [
     "rinku singh",
@@ -5164,6 +5176,21 @@
     "india national cricket team vs sri lanka national cricket team match scorecard",
     "#INDvSL",
     "200000+"
+   ],
+   [
+    "india national cricket team vs zimbabwe national cricket team players",
+    "#TeamIndia",
+    "200+"
+   ],
+   [
+    "south africa national cricket team vs england cricket team",
+    "#SAvENG",
+    "50000+"
+   ],
+   [
+    "highest score in t20i",
+    "#HighestScoreINT20i",
+    "500+"
    ]
   ],
   "buzz": [
