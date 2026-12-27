@@ -718,7 +718,10 @@
   "618d4ed4cfe3a2cc",
   "174939b82501492b",
   "99273e48cf0cecaa",
-  "1321db9141048311"
+  "1321db9141048311",
+  "0bf0614ef68cabc1",
+  "5d5efbde7156ac91",
+  "7dfed61b40996e14"
  ],
  "log": [
   {
@@ -3954,6 +3957,18 @@
    "title": "केंद्रीय मंत्री जयंत चौधरी अब राजनीतिक मैदान के बाद क्रिकेट पिच पर भी नजर आएंगे। वह भारतीय तेज गेंदबाज मोहम्मद शमी के साथ क्रिकेट खेलेंगे। दोनों को एक साथ क्रिकेट खेलते देखने के लिए खेल प्रेमियों में उत्सुकता है। #dynamitenews #mohammedshami #cricket #rld #sportsnews - Facebook",
    "post_id": "255297287672610_122267301962254288",
    "hook": "जयंत चौधरी क्रिकेट पिच पर उतरेंगे"
+  },
+  {
+   "t": "2026-12-27T12:31:13+00:00",
+   "title": "Why has Rishabh Pant left Delhi’s Vijay Hazare Trophy squad midway? Here’s all you need to know - Livemint",
+   "post_id": "255297287672610_122267311112254288",
+   "hook": "Rishabh Pant suddenly leaves Delhi Vijay Hazare Trophy squad due to personal reasons"
+  },
+  {
+   "t": "2026-12-27T12:31:38+00:00",
+   "title": "अकादमी ने ठुकराया तो पिता ने किताबें पढ़कर घर में बनाया क्रिकेटर, अब रोहित-विराट संग खेलेंगे जमशेदपुर के कुमार कुशाग्र - jamshedpurs kumar kushagra joins india odi squad for zimbabwe tour - Jagran",
+   "post_id": "255297287672610_122267311238254288",
+   "hook": "कुमार कुशाग्र को बड़ा मौका मिला"
   }
  ],
  "replied": [
@@ -4545,6 +4560,11 @@
    "t": "2026-12-27T11:01:51+00:00",
    "video_id": "1729819381885940",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2026-12-27T12:31:38+00:00",
+   "video_id": "1866750320927199",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -4887,7 +4907,7 @@
  ],
  "roundup_day": "2026-12-26",
  "score_sched": {
-  "fetched": "2026-12-27T12:01:01+00:00",
+  "fetched": "2026-12-27T12:30:57+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
