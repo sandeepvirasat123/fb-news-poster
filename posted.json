@@ -725,7 +725,12 @@
   "76efec04f9651005",
   "a34ad22d921271ac",
   "b94151f7751f0b19",
-  "bcbc9b321febe206"
+  "bcbc9b321febe206",
+  "fe016d0b5779e442",
+  "92c03cd37dd637ac",
+  "e899649c07ad3d89",
+  "f6176e5511e460d6",
+  "a7d0ef61b538fae2"
  ],
  "log": [
   {
@@ -4015,6 +4020,18 @@
    "title": "\"Got Death Threats For 3 Years\": Australia Star's Shocking Virat Kohli Revelation",
    "post_id": "255297287672610_122267381402254288",
    "hook": "Australia batter faced threats"
+  },
+  {
+   "t": "2026-12-28T03:01:24+00:00",
+   "title": "टीम इंडिया अब कब से खेलेगी इंटरनेशनल मुकाबला, रोहित शर्मा और विराट कोहली भी आएंगे नजर - India TV Hindi",
+   "post_id": "255297287672610_122267390336254288",
+   "hook": "टीम इंडिया अब मैदान पर उतरेगी"
+  },
+  {
+   "t": "2026-12-28T03:01:51+00:00",
+   "title": "Virat Kohli's Kabini Visit: Karnataka Minister Questions India's Obsession With Cricket Stars - Outlook India",
+   "post_id": "255297287672610_122267390612254288",
+   "hook": "Kohli sparks controversy"
   }
  ],
  "replied": [
@@ -4971,11 +4988,19 @@
   {
    "t": "2026-12-28T01:31:46+00:00",
    "id": "1487624090148038"
+  },
+  {
+   "t": "2026-12-28T03:01:57+00:00",
+   "id": "1760153329053575"
+  },
+  {
+   "t": "2026-12-28T03:02:01+00:00",
+   "id": "2251670889102059"
   }
  ],
  "roundup_day": "2026-12-27",
  "score_sched": {
-  "fetched": "2026-12-28T02:31:04+00:00",
+  "fetched": "2026-12-28T03:01:03+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5001,12 +5026,12 @@
  },
  "comments_day": {
   "d": "2026-12-28",
-  "n": 1
+  "n": 4
  },
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-28T00:31:57+00:00",
+  "t": "2026-12-28T03:01:01+00:00",
   "google": [
    [
     "rinku singh",
