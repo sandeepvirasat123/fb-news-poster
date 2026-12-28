@@ -750,7 +750,9 @@
   "72ef924739aa0108",
   "73a1192cc8cd8f1f",
   "c8877f424a758b86",
-  "12975600e49b16a0"
+  "12975600e49b16a0",
+  "8583dae4eb86e874",
+  "f2e4c463170854ed"
  ],
  "log": [
   {
@@ -4064,6 +4066,18 @@
    "title": "\"Scoreboard records the victory\": Head coach Gambhir praises India’s character after 3-0 T20I series whitewash against Sri Lanka - ANI News",
    "post_id": "255297287672610_122267401586254288",
    "hook": "Gautam Gambhir hails India's character after series win against Sri Lanka"
+  },
+  {
+   "t": "2026-12-28T07:01:36+00:00",
+   "title": "Shreyas Iyer breaks Babar Azam's record for most T20 runs by an Asian captain in a calendar year - Livemint",
+   "post_id": "255297287672610_122267409464254288",
+   "hook": "Shreyas Iyer has surpassed Babar Azam's T20 record for Asian captains in a calendar year with his impressive runs."
+  },
+  {
+   "t": "2026-12-28T07:01:54+00:00",
+   "title": "'He doesn't care who you are': What Dasun Shanaka witnessed while sharing IPL dressing room with Vaibhav Sooryavanshi - The Times of India",
+   "post_id": "255297287672610_122267409596254288",
+   "hook": "Dasun Shanaka shares dressing room story"
   }
  ],
  "replied": [
@@ -4679,6 +4693,11 @@
    "t": "2026-12-28T04:31:42+00:00",
    "video_id": "1485912813666579",
    "why": "top story (score 12)"
+  },
+  {
+   "t": "2026-12-28T07:01:55+00:00",
+   "video_id": "1856284588829632",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -5045,7 +5064,7 @@
  ],
  "roundup_day": "2026-12-27",
  "score_sched": {
-  "fetched": "2026-12-28T06:31:00+00:00",
+  "fetched": "2026-12-28T07:01:17+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5076,7 +5095,7 @@
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-28T05:01:11+00:00",
+  "t": "2026-12-28T07:01:16+00:00",
   "google": [
    [
     "rinku singh",
