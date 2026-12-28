@@ -789,7 +789,8 @@
   "2646d800fa970278",
   "fb4882d44989e181",
   "292265ea606842b8",
-  "55fe3a8bb4c950f0"
+  "55fe3a8bb4c950f0",
+  "f41056705ef384f9"
  ],
  "log": [
   {
@@ -4157,6 +4158,12 @@
    "title": "ICC Women’s U19 T20 World Cup 2027 gets a grand launch in Dhaka - ICC",
    "post_id": "255297287672610_122267445680254288",
    "hook": "ICC launches big event"
+  },
+  {
+   "t": "2026-12-28T14:01:39+00:00",
+   "title": "Steve Smith likely to retire from Tests ahead of Border-Gavaskar Trophy 2027 - Reports - Khel Now",
+   "post_id": "255297287672610_122267449082254288",
+   "hook": "Steve Smith may step away from Test cricket before the highly anticipated Border-Gavaskar Trophy"
   }
  ],
  "replied": [
@@ -4797,6 +4804,11 @@
    "t": "2026-12-28T13:01:28+00:00",
    "video_id": "2655391834927446",
    "why": "top story (score 7)"
+  },
+  {
+   "t": "2026-12-28T14:01:40+00:00",
+   "video_id": "1711248193729548",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -5163,7 +5175,7 @@
  ],
  "roundup_day": "2026-12-27",
  "score_sched": {
-  "fetched": "2026-12-28T13:31:00+00:00",
+  "fetched": "2026-12-28T14:01:22+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5194,7 +5206,7 @@
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-28T12:01:16+00:00",
+  "t": "2026-12-28T14:01:20+00:00",
   "google": [
    [
     "rinku singh",
