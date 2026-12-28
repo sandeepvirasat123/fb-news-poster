@@ -26,6 +26,7 @@ import poster
 W, H = 1080, 1920
 SAFE_TOP, SAFE_BOTTOM = 330, 1480   # keep text clear of Facebook's Reels buttons and caption
 VOICES = {"hi": "hi-IN-MadhurNeural", "en": "en-IN-PrabhatNeural"}
+THEME = {}  # this week's look (set by themes.apply)
 HINDI = re.compile(r"[ऀ-ॿ]")
 
 
@@ -62,7 +63,10 @@ def _beat_layer(label, big, small, accent, label_color):
     d = ImageDraw.Draw(layer)
     maxw = W - 2 * 90
     hindi_big = bool(HINDI.search(big))
-    bf, blines, bsize = poster._fit(d, big, "Poppins-Bold.ttf" if hindi_big else "FiraSans-BlackItalic.ttf",
+    fen = THEME.get("font_en", "FiraSans-BlackItalic.ttf")
+    if not hindi_big and fen.startswith("Anton"):
+        big = big.upper()
+    bf, blines, bsize = poster._fit(d, big, "Poppins-Bold.ttf" if hindi_big else fen,
                                     maxw, 5, 104 if not hindi_big else 86, 54)
     blh = int(bsize * (1.4 if hindi_big else 1.12))
     sl, sf, slh = [], None, 0
@@ -72,11 +76,13 @@ def _beat_layer(label, big, small, accent, label_color):
         slh = int(ssize * (1.45 if hs else 1.25))
     lf = poster._font("FiraSans-BlackItalic.ttf", 42)
     total = (90 if label else 0) + blh * len(blines) + (30 + slh * len(sl) if sl else 0)
-    y = SAFE_TOP + 60 + max(0, (SAFE_BOTTOM - SAFE_TOP - 60 - total) // 2)
+    room = max(0, SAFE_BOTTOM - SAFE_TOP - 60 - total)
+    layout = THEME.get("layout", "center")
+    y = SAFE_TOP + 60 + (room if layout == "bottom" else int(room * 0.12) if layout == "top" else room // 2)
     # soft dark panel behind the text
     pad = 46
     panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(panel).rounded_rectangle([50, y - pad, W - 50, y + total + pad], radius=40, fill=(6, 10, 24, 165))
+    ImageDraw.Draw(panel).rounded_rectangle([50, y - pad, W - 50, y + total + pad], radius=40, fill=tuple(THEME.get("panel", (6, 10, 24))) + (170,))
     layer = Image.alpha_composite(layer, panel)
     d = ImageDraw.Draw(layer)
     if label:
@@ -120,7 +126,7 @@ def make_voice(text, path, lang):
         return 0.0
     try:
         async def go():
-            await edge_tts.Communicate(text, VOICES[lang], rate="+6%").save(path)
+            await edge_tts.Communicate(text, VOICES[lang], rate=THEME.get("rate", "+6%")).save(path)
         asyncio.run(go())
         out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", path],
                              capture_output=True, text=True, timeout=30)
@@ -316,8 +322,14 @@ def publish_photo_story(graph_url, page_id, token, jpeg, upload_photo):
 
 # ------------------------------------------------------------------ beat builders
 HI_LABELS = {"BREAKING NEWS": "ब्रेकिंग न्यूज़", "RECORD ALERT": "रिकॉर्ड अलर्ट", "MATCH RESULT": "मैच रिजल्ट",
-             "SQUAD UPDATE": "टीम अपडेट", "IPL UPDATE": "आईपीएल अपडेट", "BIG UPDATE": "बड़ी खबर"}
+             "SQUAD UPDATE": "टीम अपडेट", "IPL UPDATE": "आईपीएल अपडेट", "BIG UPDATE": "बड़ी खबर",
+             "RETIREMENT NEWS": "संन्यास की खबर", "INJURY UPDATE": "इंजरी अपडेट", "BIG CONTROVERSY": "बड़ा विवाद",
+             "CAPTAINCY NEWS": "कप्तानी पर बड़ी खबर", "BIG STATEMENT": "बड़ा बयान"}
 RED, GOLD, GREEN = (226, 29, 45), (255, 196, 0), (29, 185, 84)
+
+
+def _banner():
+    return poster._hex(THEME["banner"]) if THEME.get("banner") else RED
 
 
 def _cta(hindi):
@@ -329,7 +341,7 @@ def news_beats(story, label):
     import writer
     hindi = bool(HINDI.search(story["headline"] + story["summary"]))
     sents = writer.sentences(story["summary"])
-    beats = [((HI_LABELS.get(label, label) if hindi else label), story.get("hook") or story["headline"], "", RED)]
+    beats = [((HI_LABELS.get(label, label) if hindi else label), story.get("hook") or story["headline"], "", _banner())]
     if sents:
         beats.append(("", sents[0], " ".join(sents[1:3]), GOLD))
     beats.append((("यह क्यों अहम है" if hindi else "WHY IT MATTERS"), story["why"], "", GOLD))

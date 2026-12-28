@@ -283,6 +283,8 @@ def get_background(item, cfg, log=print):
 
 
 # ------------------------------------------------------------------ text plan
+THEME = {}  # this week's look (set by themes.apply)
+
 LABELS = [  # (words in headline/summary, banner text)
     (("ruled out", "injur", "चोट", "बाहर", "retire", "संन्यास", "banned", "suspend", "breaking"), "BREAKING NEWS"),
     (("record", "रिकॉर्ड", "century", "शतक", "hat-trick", "हैट्रिक", "fastest", "sixes", "छक्के"), "RECORD ALERT"),
@@ -615,8 +617,10 @@ def make_poster_clean(item, cfg, bg=None, ai_bg=False):
         hf, lines, size = _fit(d, title, "Poppins-Bold.ttf", maxw, 4, 76, 50)
         lh = int(size * 1.42)
     else:
-        hf, lines, size = _fit(d, title, "FiraSans-BlackItalic.ttf", maxw, 4, 98, 52)
-        lh = int(size * 1.12)
+        fen = THEME.get("font_en", "FiraSans-BlackItalic.ttf")
+        hf, lines, size = _fit(d, title.upper() if fen.startswith("Anton") else title, fen, maxw, 4,
+                               104 if fen.startswith("Anton") else 98, 52)
+        lh = int(size * (1.16 if fen.startswith("Anton") else 1.12))
     if len(_wrap(d, title, hf, maxw)) > len(lines):
         lines[-1] = lines[-1].rstrip(".,;:") + "…"
     footer_y = H - 92
@@ -624,7 +628,7 @@ def make_poster_clean(item, cfg, bg=None, ai_bg=False):
     y0 = y_end - lh * len(lines)
 
     # label pill
-    lf = _font("FiraSans-BlackItalic.ttf", 36)
+    lf = _font("Poppins-Bold.ttf", 34) if has_hindi(label) else _font("FiraSans-BlackItalic.ttf", 36)
     lw = d.textlength(label, font=lf)
     py = y0 - 84
     d.rounded_rectangle([64, py, 64 + lw + 44, py + 58], radius=10, fill=red)

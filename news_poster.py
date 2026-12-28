@@ -237,31 +237,45 @@ def article_description(link):
     return best
 
 
-LABELS = [
-    (("ruled out", "injur", "चोट", "बाहर", "retire", "संन्यास", "banned", "suspend", "breaking"), "🚨", "BREAKING NEWS"),
-    (("record", "रिकॉर्ड", "century", "शतक", "hat-trick", "हैट्रिक", "fastest", "sixes", "छक्के"), "🔥", "RECORD ALERT"),
-    (("beat", "won ", "win ", "हराया", "जीत", "thrash", "clinch", "victory", "defeat", " title", "खिताब", "trophy", "champion"), "🏆", "MATCH RESULT"),
-    (("squad", "announce", "टीम का ऐलान", "named", "captain", "कप्तान", "selected"), "📋", "SQUAD UPDATE"),
-    (("ipl", "auction", "नीलामी", "retain"), "🏏", "IPL UPDATE"),
+# Viral label = the short punchy tag on top of every post, poster and Reel (matches the story's content)
+LABELS = [  # (words in headline/summary, emoji, English label, Hindi label) - first match wins
+    (("retire", "retirement", "संन्यास"), "👋", "RETIREMENT NEWS", "संन्यास की खबर"),
+    (("ruled out", "injur", "चोट", "fitness", "फिटनेस"), "🚑", "INJURY UPDATE", "इंजरी अपडेट"),
+    (("banned", "suspend", "fined", "controvers", "विवाद", "slams", "hits out", "lashes out", "blasts", "फटकार"),
+     "💥", "BIG CONTROVERSY", "बड़ा विवाद"),
+    (("record", "रिकॉर्ड", "century", "शतक", "hat-trick", "हैट्रिक", "fastest", "sixes", "छक्के", "milestone"),
+     "🔥", "RECORD ALERT", "रिकॉर्ड अलर्ट"),
+    (("beat", "won ", "win ", "हराया", "जीत", "thrash", "clinch", "victory", "defeat", " title", "खिताब",
+      "trophy", "champion"), "🏆", "MATCH RESULT", "मैच रिजल्ट"),
+    (("captain", "captaincy", "कप्तान", "कप्तानी", "skipper"), "👑", "CAPTAINCY NEWS", "कप्तानी पर बड़ी खबर"),
+    (("squad", "announce", "टीम का ऐलान", "named", "selected", "dropped", "recall", "चयन"), "📋", "SQUAD UPDATE",
+     "टीम अपडेट"),
+    (("ipl", "auction", "नीलामी", "retain", "wpl"), "🏏", "IPL UPDATE", "आईपीएल अपडेट"),
+    (("says", "said", "reveals", "opens up", "statement", "बयान", "खुलासा", "कहा", "बोले", "advice", "praises"),
+     "🎙️", "BIG STATEMENT", "बड़ा बयान"),
+    (("breaking",), "🚨", "BREAKING NEWS", "ब्रेकिंग न्यूज़"),
 ]
+VIRAL_DEFAULT = ("⚡", "BIG UPDATE", "बड़ी खबर")
 
 
 CAPTION_FORMATS = [
     # 0: classic
-    "{emoji} {hook}\n\n{label}\n{headline_b}\n\n{summary}\n\n📌 {why}\n\n🗞️ Source: {source}  |  📅 {date}{credit}\n\n{hashtags}",
+    "{emoji} {label}\n{hook}\n\n{headline_b}\n\n{summary}\n\n📌 {why}\n\n🗞️ Source: {source}  |  📅 {date}{credit}\n\n{hashtags}",
     # 1: bullet points
-    "{emoji} {hook}\n\n{headline_b}\n━━━━━━━━━━━━━━━\n{bullets}\n\n💡 {why_label}: {why}\n\n📰 {source} {credit}\n\n{hashtags}",
+    "{emoji} {label}\n{hook}\n━━━━━━━━━━━━━━━\n{bullets}\n\n💡 {why_label}: {why}\n\n📰 {source} {credit}\n\n{hashtags}",
     # 2: short story
-    "{emoji} {hook}\n\n{summary}\n\n👉 {why}\n\n({credit_word}: {source}){credit}\n\n{hashtags}",
+    "{emoji} {label}\n{hook}\n\n{summary}\n\n👉 {why}\n\n({credit_word}: {source}){credit}\n\n{hashtags}",
 ]
 
 
-def label_for(text_list):
+def label_for(text_list, hindi=False):
+    """(emoji, label) for the story; English label for reels/posters is label_for(...)[1] with hindi=False."""
     for text in text_list:
-        hit = next(((e, lab) for keys, e, lab in LABELS if any(k in text.lower() for k in keys)), None)
+        low = (text or "").lower()
+        hit = next((row for row in LABELS if any(k in low for k in row[0])), None)
         if hit:
-            return hit
-    return "⚡", "BIG UPDATE"
+            return hit[1], (hit[3] if hindi else hit[2])
+    return VIRAL_DEFAULT[0], (VIRAL_DEFAULT[2] if hindi else VIRAL_DEFAULT[1])
 
 
 def build_message(cfg, it):
@@ -290,14 +304,15 @@ def build_message(cfg, it):
         return None
     it["_story"] = story
     it["_headline"] = story["headline"]
-    emoji, label = label_for([title, summary])
     hindi = bool(re.search(r"[\u0900-\u097F]", story["headline"]))
+    emoji, label = label_for([title, summary], hindi)
+    it["_label"] = label  # same viral label on the poster
     fmt_i = int(it.get("key", "0")[:4] or "0", 16) % len(CAPTION_FORMATS)
     it["_format"] = fmt_i
     ist = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=5, minutes=30)))
     credit = f"\n📷 {it['_photo_credit_full']}" if it.get("_photo_credit_full") else ""
     msg = CAPTION_FORMATS[fmt_i].format(
-        emoji=emoji, label=bold(label), headline=story["headline"],
+        emoji=emoji, label=label if hindi else bold(label), headline=story["headline"],
         headline_b=story["headline"] if hindi else bold(story["headline"]),
         summary=story["summary"], why=story["why"],
         why_label="यह क्यों अहम है" if hindi else "Why it matters",
@@ -1008,6 +1023,11 @@ def run(cfg, page_id, token, dry):
 def _run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
     _RUN_STATE["state"] = state
+    try:
+        import themes
+        themes.apply(cfg, log)
+    except Exception as e:  # noqa: BLE001
+        log(f"   (weekly theme not applied: {e})")
     items = []
     for n, f in enumerate(cfg["feeds"]):
         if n:
