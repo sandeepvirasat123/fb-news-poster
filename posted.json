@@ -722,7 +722,10 @@
   "0bf0614ef68cabc1",
   "5d5efbde7156ac91",
   "7dfed61b40996e14",
-  "76efec04f9651005"
+  "76efec04f9651005",
+  "a34ad22d921271ac",
+  "b94151f7751f0b19",
+  "bcbc9b321febe206"
  ],
  "log": [
   {
@@ -4000,6 +4003,18 @@
    "title": "RESULT: India vs Sri Lanka, Sri Lanka tour of India, 2026",
    "post_id": "255297287672610_122267341472254288",
    "score": true
+  },
+  {
+   "t": "2026-12-28T01:31:19+00:00",
+   "title": "'Will call Vaibhav': Suryakumar Yadav wants to discuss Sooryavanshi's 'crazy' bat swing - The Times of India",
+   "post_id": "255297287672610_122267381276254288",
+   "hook": "Suryakumar Yadav wants to discuss Vaibhav's 'crazy' bat swing with him in person"
+  },
+  {
+   "t": "2026-12-28T01:31:35+00:00",
+   "title": "\"Got Death Threats For 3 Years\": Australia Star's Shocking Virat Kohli Revelation",
+   "post_id": "255297287672610_122267381402254288",
+   "hook": "Australia batter faced threats"
   }
  ],
  "replied": [
@@ -4948,11 +4963,19 @@
   {
    "t": "2026-12-27T04:03:13+00:00",
    "id": "1504591711802078"
+  },
+  {
+   "t": "2026-12-28T01:31:40+00:00",
+   "id": "1719824633200107"
+  },
+  {
+   "t": "2026-12-28T01:31:46+00:00",
+   "id": "1487624090148038"
   }
  ],
  "roundup_day": "2026-12-27",
  "score_sched": {
-  "fetched": "2026-12-28T01:01:13+00:00",
+  "fetched": "2026-12-28T01:31:01+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -4977,8 +5000,8 @@
   ]
  },
  "comments_day": {
-  "d": "2026-12-27",
-  "n": 20
+  "d": "2026-12-28",
+  "n": 1
  },
  "_hot": true,
  "analytics_week": "2026-W52",
