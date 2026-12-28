@@ -6,20 +6,22 @@ The theme changes on Monday (ISO week). Set "theme" in config.json to force one 
 
 from datetime import datetime, timedelta, timezone
 
+# Warm, high-contrast colours that stand out in the white/blue Facebook & Instagram feeds
+# (no blue: it blends into Facebook's own blue).
 THEMES = [
-    {"name": "Gold Night", "accent": "#FFC400", "banner": "#D3121B", "panel": (6, 10, 24),
+    {"name": "Gold Night", "accent": "#FFC400", "banner": "#E50914", "panel": (8, 8, 14),
      "font_en": "FiraSans-BlackItalic.ttf", "layout": "center",
      "voice_hi": "hi-IN-MadhurNeural", "voice_en": "en-IN-PrabhatNeural", "rate": "+6%"},
-    {"name": "Electric Blue", "accent": "#00E5FF", "banner": "#1453FF", "panel": (3, 12, 38),
+    {"name": "Tiranga", "accent": "#FF9933", "banner": "#138808", "panel": (10, 12, 10),
      "font_en": "Anton-Regular.ttf", "layout": "bottom",
      "voice_hi": "hi-IN-SwaraNeural", "voice_en": "en-IN-NeerjaExpressiveNeural", "rate": "+8%"},
-    {"name": "Fire Orange", "accent": "#FF8A00", "banner": "#C2005A", "panel": (26, 8, 4),
+    {"name": "Neon Lime", "accent": "#C6FF00", "banner": "#D50000", "panel": (10, 10, 10),
      "font_en": "FiraSans-ExtraBoldItalic.ttf", "layout": "top",
      "voice_hi": "hi-IN-MadhurNeural", "voice_en": "en-IN-NeerjaNeural", "rate": "+10%"},
-    {"name": "Stadium Green", "accent": "#36F28C", "banner": "#0B7A3E", "panel": (3, 20, 12),
+    {"name": "Royal Gold", "accent": "#FFD84D", "banner": "#7C3AED", "panel": (16, 6, 30),
      "font_en": "Anton-Regular.ttf", "layout": "center",
      "voice_hi": "hi-IN-SwaraNeural", "voice_en": "en-IN-PrabhatNeural", "rate": "+6%"},
-    {"name": "Royal Purple", "accent": "#FFD84D", "banner": "#6D28D9", "panel": (16, 6, 32),
+    {"name": "Magenta Pop", "accent": "#FFE600", "banner": "#E6007E", "panel": (20, 4, 14),
      "font_en": "FiraSans-BlackItalic.ttf", "layout": "bottom",
      "voice_hi": "hi-IN-MadhurNeural", "voice_en": "en-IN-NeerjaExpressiveNeural", "rate": "+8%"},
 ]

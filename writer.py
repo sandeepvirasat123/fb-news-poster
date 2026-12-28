@@ -52,6 +52,24 @@ def _parse(text):
     return out
 
 
+RECORD_RE = re.compile(r"record|रिकॉर्ड|milestone|fastest|youngest|most (runs|wickets|sixes|centuries|hundreds)|"
+                       r"सबसे (ज्यादा|तेज|कम उम्र)|world first|first ever", re.I)
+RECORD_KIND = re.compile(r"\b(most|fastest|highest|lowest|youngest|oldest|first|only|best|quickest|longest|biggest|"
+                         r"record)\b|सबसे|पहल[ेीा]|सर्वाधिक|रिकॉर्ड", re.I)
+
+
+def is_record_story(title, summary=""):
+    return bool(RECORD_RE.search(f"{title} {summary}"))
+
+
+def record_is_specific(d, facts):
+    """A record post must say WHICH record (most/fastest/...), and the number when the sources give one."""
+    text = " ".join([d.get("headline", ""), d.get("summary", ""), d.get("hook", "")])
+    if not RECORD_KIND.search(text):
+        return False
+    return bool(_numbers(text)) or not _numbers(facts)
+
+
 def write_story(title, summary, desc, source, cf_run, log=print):
     """Returns {"headline", "summary", "why"} in the story's language, or None."""
     facts = "\n".join(x for x in (title, summary, desc) if x)
@@ -74,7 +92,13 @@ def write_story(title, summary, desc, source, cf_run, log=print):
         'e.g. Should Rohit open in the next ODI? - never ask fans to comment/type/tag/share", '
         '"tags": ["2 hashtags of the main player/team/series names in the input, e.g. #ShubmanGill"]}'
     )
-    user = f"Source: {source}\nORIGINAL HEADLINE: {title}\nOther facts:\n{(summary + chr(10) + desc).strip()[:1400]}"
+    record = is_record_story(title, summary)
+    if record:
+        system += (" THIS IS A RECORD STORY: the headline or the first sentence of the summary MUST say exactly WHICH "
+                   "record it is (for example 'most runs in a single T20 World Cup edition'), the record number, and "
+                   "whose record was broken with their number, when the input gives them. Never write only "
+                   "'breaks record' or 'big record' without saying what the record is.")
+    user = f"Source: {source}\nORIGINAL HEADLINE: {title}\nOther facts:\n{(summary + chr(10) + desc).strip()[:2200]}"
     for model in MODELS:
         try:
             res = cf_run(model, {"messages": [{"role": "system", "content": system},
@@ -105,6 +129,9 @@ def write_story(title, summary, desc, source, cf_run, log=print):
             continue
         if len(d["summary"]) < 40:
             continue
+        if record and not record_is_specific(d, facts):
+            log("   (writer: rejected, record story does not say which record / the numbers)")
+            continue
         d["why"] = re.sub(r"^\s*(why\s+)?(this|it)\s+matters(\s+for\s+(cricket\s+)?fans)?(\s+is)?(\s+(due\s+to|because(\s+of)?))?\s*[:,-]?\s*",
                           "", d["why"], flags=re.I)
         d["why"] = re.sub(r"\s+matters for (cricket )?fans (due to|because( of)?)\s+", " is key because of ", d["why"], flags=re.I)
@@ -130,6 +157,8 @@ def write_story(title, summary, desc, source, cf_run, log=print):
             d["why"] = re.sub(r"^\s*(this matters for cricket fans because|this matters because)\s*", "", d["why"], flags=re.I)
             d["why"] = d["why"][:1].upper() + d["why"][1:]
         return d
+    if record:
+        log("   Skipped: record story, but the write-up could not say exactly which record it is.")
     return None
 
 

@@ -628,11 +628,12 @@ def make_poster_clean(item, cfg, bg=None, ai_bg=False):
     y0 = y_end - lh * len(lines)
 
     # label pill
-    lf = _font("Poppins-Bold.ttf", 34) if has_hindi(label) else _font("FiraSans-BlackItalic.ttf", 36)
+    lf = _font("Poppins-Bold.ttf", 40) if has_hindi(label) else _font("FiraSans-BlackItalic.ttf", 44)
     lw = d.textlength(label, font=lf)
-    py = y0 - 84
-    d.rounded_rectangle([64, py, 64 + lw + 44, py + 58], radius=10, fill=red)
-    d.text((64 + 22, py + 29), label, font=lf, fill=(255, 255, 255), anchor="lm")
+    py = y0 - 100
+    d.rounded_rectangle([64, py, 64 + lw + 56, py + 72], radius=12, fill=red)
+    d.rectangle([64, py, 74, py + 72], fill=accent)  # accent edge makes the label pop in the feed
+    d.text((64 + 32, py + 36), label, font=lf, fill=(255, 255, 255), anchor="lm")
 
     for i, line in enumerate(lines):
         col = accent if i == 0 else (255, 255, 255)  # first line in yellow for punch

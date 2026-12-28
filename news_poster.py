@@ -219,6 +219,40 @@ def bold(text):
     return "".join(out)
 
 
+ALL_ITEMS = []  # every feed item of this run (other sites' reports of the same story add facts)
+
+
+def related_facts(it, limit=4):
+    """Titles + summaries of other feed items about the same story (more details, e.g. record numbers)."""
+    import seo
+    words = topic_words(it["title"])
+    stars = set(seo._find(it["title"], seo.STARS))
+    out = []
+    for o in ALL_ITEMS:
+        if o is it or o.get("link") == it.get("link"):
+            continue
+        ow = topic_words(o["title"])
+        common = stars & set(seo._find(o["title"], seo.STARS))
+        if len(words & ow) >= 3 or (common and len(words & ow) >= 1) or len(common) >= 2:
+            out.append(clean_text(f"{o['title']}. {o.get('summary', '')}")[:400])
+        if len(out) >= limit:
+            break
+    return out
+
+
+def article_text(link, max_chars=1800):
+    """First paragraphs of the article itself (used for record stories, which need the exact numbers)."""
+    if "news.google." in link:
+        return ""
+    req = urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        page = r.read(900_000).decode("utf-8", errors="ignore")
+    paras = [clean_text(re.sub(r"<[^>]+>", " ", p)) for p in re.findall(r"<p[^>]*>(.*?)</p>", page, re.S | re.I)]
+    text = " ".join(p for p in paras if len(p) > 60)
+    return text[:max_chars]
+
+
 def article_description(link):
     """The news site's own short description of the story (meta / og:description)."""
     if "news.google." in link:
@@ -298,6 +332,14 @@ def build_message(cfg, it):
     except Exception:  # noqa: BLE001
         log("   (no AI writer available)")
         return None
+    if writer.is_record_story(title, summary):
+        extra = related_facts(it)
+        try:
+            body = article_text(it["link"])
+        except Exception:  # noqa: BLE001
+            body = ""
+        desc = "\n".join(x for x in [desc, body] + extra if x)
+        log(f"   Record story: using {len(extra)} other reports{' + article text' if body else ''} for exact details")
     story = writer.write_story(title, summary, desc, it["source"], cf, log=log)
     if not story:
         log("   Skipped: could not write this story safely in own words.")
@@ -1038,6 +1080,7 @@ def _run(cfg, page_id, token, dry):
                     time.sleep(8)
                     continue
                 log(f"⚠️  {f['name']} failed: {e}")
+    ALL_ITEMS[:] = items
     try:  # today's trending cricket tags (Google Trends India + news buzz)
         import trends
         trends.refresh(state, items, log=log)
