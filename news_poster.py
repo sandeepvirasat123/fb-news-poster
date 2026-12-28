@@ -1023,11 +1023,6 @@ def run(cfg, page_id, token, dry):
 def _run(cfg, page_id, token, dry):
     state = load_json(STATE_PATH, {"keys": [], "log": []})
     _RUN_STATE["state"] = state
-    try:
-        import themes
-        themes.apply(cfg, log)
-    except Exception as e:  # noqa: BLE001
-        log(f"   (weekly theme not applied: {e})")
     items = []
     for n, f in enumerate(cfg["feeds"]):
         if n:
@@ -1211,6 +1206,12 @@ def main():
     ap.add_argument("--delete", default="", help="comma-separated post/video ids to delete from the Page")
     a = ap.parse_args()
     cfg = load_json(CONFIG_PATH, None)
+    if cfg:
+        try:
+            import themes
+            themes.apply(cfg, log)
+        except Exception as e:  # noqa: BLE001
+            log(f"   (weekly theme not applied: {e})")
     if not cfg:
         sys.exit("config.json not found next to this script.")
     page_id, token = os.environ.get("FB_PAGE_ID", "").strip(), os.environ.get("FB_PAGE_TOKEN", "").strip()
