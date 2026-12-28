@@ -63,10 +63,18 @@ def is_record_story(title, summary=""):
     return bool(RECORD_RE.search(f"{title} {summary}"))
 
 
+def _stat_numbers(text):
+    """Real stat numbers (runs, wickets, balls, centuries) - not 'T20I', 'U19' or a year."""
+    t = re.sub(r"\b[A-Za-z]+\d+[A-Za-z]*\b", " ", text or "")
+    return {n for n in re.findall(r"\d+(?:\.\d+)?", t) if not re.fullmatch(r"(19|20)\d\d", n)}
+
+
 def record_is_specific(d, facts):
-    """A record post must say WHICH record (most/fastest/first...) AND give its number."""
+    """A record post must say WHICH record (most/fastest/first... - as the sources say) AND its number."""
     text = " ".join([d.get("headline", ""), d.get("summary", ""), d.get("hook", "")])
-    return bool(RECORD_KIND.search(text)) and bool(_numbers(text))
+    kinds = {m.group(0).lower().strip() for m in RECORD_KIND.finditer(text)}
+    src_kinds = {m.group(0).lower().strip() for m in RECORD_KIND.finditer(facts or "")}
+    return bool(kinds & src_kinds) and bool(_stat_numbers(text) & _stat_numbers(facts))
 
 
 def write_story(title, summary, desc, source, cf_run, log=print):
