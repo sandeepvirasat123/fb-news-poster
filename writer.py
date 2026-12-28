@@ -54,8 +54,9 @@ def _parse(text):
 
 RECORD_RE = re.compile(r"record|रिकॉर्ड|milestone|fastest|youngest|most (runs|wickets|sixes|centuries|hundreds)|"
                        r"सबसे (ज्यादा|तेज|कम उम्र)|world first|first ever", re.I)
-RECORD_KIND = re.compile(r"\b(most|fastest|highest|lowest|youngest|oldest|first|only|best|quickest|longest|biggest|"
-                         r"record)\b|सबसे|पहल[ेीा]|सर्वाधिक|रिकॉर्ड", re.I)
+# the write-up must name the KIND of record (a superlative), not just the word "record"
+RECORD_KIND = re.compile(r"\b(most|fastest|highest|lowest|youngest|oldest|first|only|quickest|longest|biggest|"
+                         r"best|maximum|joint[- ]most)\b|सबसे|पहल[ेीा]\s|सर्वाधिक", re.I)
 
 
 def is_record_story(title, summary=""):
@@ -63,11 +64,9 @@ def is_record_story(title, summary=""):
 
 
 def record_is_specific(d, facts):
-    """A record post must say WHICH record (most/fastest/...), and the number when the sources give one."""
+    """A record post must say WHICH record (most/fastest/first...) AND give its number."""
     text = " ".join([d.get("headline", ""), d.get("summary", ""), d.get("hook", "")])
-    if not RECORD_KIND.search(text):
-        return False
-    return bool(_numbers(text)) or not _numbers(facts)
+    return bool(RECORD_KIND.search(text)) and bool(_numbers(text))
 
 
 def write_story(title, summary, desc, source, cf_run, log=print):
