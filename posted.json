@@ -790,7 +790,8 @@
   "fb4882d44989e181",
   "292265ea606842b8",
   "55fe3a8bb4c950f0",
-  "f41056705ef384f9"
+  "f41056705ef384f9",
+  "665fa6a300cf254d"
  ],
  "log": [
   {
@@ -4164,6 +4165,12 @@
    "title": "Steve Smith likely to retire from Tests ahead of Border-Gavaskar Trophy 2027 - Reports - Khel Now",
    "post_id": "255297287672610_122267449082254288",
    "hook": "Steve Smith may step away from Test cricket before the highly anticipated Border-Gavaskar Trophy"
+  },
+  {
+   "t": "2026-12-28T15:01:31+00:00",
+   "title": "Indian Cricket's Record-Breaking 2026: Ishan Kishan, Arshdeep Singh And Axar Patel Make History",
+   "post_id": "255297287672610_122267455016254288",
+   "hook": "Ishan Kishan and Arshdeep Singh celebrate India's win over Sri Lanka at Pune on Sunday."
   }
  ],
  "replied": [
@@ -5175,7 +5182,7 @@
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-28T14:31:13+00:00",
+  "fetched": "2026-12-28T15:01:11+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
