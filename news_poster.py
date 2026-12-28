@@ -1247,6 +1247,7 @@ def main():
     ap.add_argument("--reel-test", action="store_true", help="make + publish one test Reel and Story")
     ap.add_argument("--analytics", action="store_true", help="read post performance, save analytics.json")
     ap.add_argument("--delete", default="", help="comma-separated post/video ids to delete from the Page")
+    ap.add_argument("--write-test", action="store_true", help="write up current record stories (no posting)")
     a = ap.parse_args()
     cfg = load_json(CONFIG_PATH, None)
     if cfg:
@@ -1264,6 +1265,19 @@ def main():
         sys.exit(0 if check(cfg, page_id, token) else 1)
     if a.score_test:
         sys.exit(score_test(cfg, page_id, token))
+    if a.write_test:
+        import writer
+        for f in cfg["feeds"]:
+            try:
+                ALL_ITEMS.extend(fetch_feed(f))
+            except Exception as e:  # noqa: BLE001
+                log(f"{f['name']} failed: {e}")
+        recs = [i for i in ALL_ITEMS if writer.is_record_story(i["title"], i.get("summary", ""))][:4]
+        log(f"{len(recs)} record stories found")
+        for it in recs:
+            log(f"\n=== {it['title']}")
+            log(build_message(cfg, it) or "(not posted)")
+        return 0
     if a.reel_test:
         sys.exit(reel_test(cfg, page_id, token, a.dry_run))
     if a.delete:

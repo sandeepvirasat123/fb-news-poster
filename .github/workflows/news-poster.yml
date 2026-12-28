@@ -51,6 +51,7 @@ jobs:
           elif [ "$MODE" = "reel-dry" ]; then python news_poster.py --reel-test --dry-run
           elif [ "$MODE" = "reel-test" ]; then python news_poster.py --reel-test
           elif [ "$MODE" = "analytics" ]; then python news_poster.py --analytics
+          elif [ "$MODE" = "write-test" ]; then python news_poster.py --write-test
           elif [ "$MODE" = "delete" ]; then python news_poster.py --delete "${{ github.event.inputs.ids }}"
           elif [ "$MODE" = "scores-debug" ]; then SCORES_DEBUG=1 python -c "import scores; scores.fetch_matches()"
           else python news_poster.py; fi
