@@ -766,7 +766,13 @@
   "2c1267ad06ece14f",
   "c039b83f4e4e7059",
   "f7511ab2220abe65",
-  "1654ad1f47b3e863"
+  "1654ad1f47b3e863",
+  "7d04bf1cb65f2390",
+  "530ade76b0dd9676",
+  "6f068631a322e1b6",
+  "88d528421a644bf6",
+  "24800a6810df6966",
+  "3ae407cc67d90429"
  ],
  "log": [
   {
@@ -4116,6 +4122,12 @@
    "title": "Six on shortlist for Melbourne Renegades sale, 'high likelihood' of IPL ownership",
    "post_id": "255297287672610_122267425994254288",
    "hook": "Melbourne Renegades shortlists potential buyers"
+  },
+  {
+   "t": "2026-12-28T11:31:06+00:00",
+   "title": "Cricket : Sooryavanshi Stars as India Clinch Thrilling Win Over Sri Lanka - NevisPages.com",
+   "post_id": "255297287672610_122267433158254288",
+   "hook": "India wins thrilling match"
   }
  ],
  "replied": [
@@ -4746,6 +4758,11 @@
    "t": "2026-12-28T09:31:35+00:00",
    "video_id": "1700486188292239",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2026-12-28T11:31:13+00:00",
+   "video_id": "1714526633682436",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -5112,7 +5129,7 @@
  ],
  "roundup_day": "2026-12-27",
  "score_sched": {
-  "fetched": "2026-12-28T11:01:20+00:00",
+  "fetched": "2026-12-28T11:30:54+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
