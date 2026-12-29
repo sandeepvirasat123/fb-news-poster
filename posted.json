@@ -826,7 +826,9 @@
   "e8e2728e8a4369ce",
   "344952ba6e7dbae0",
   "144f7f27c73728a9",
-  "db5f0d339f3e6358"
+  "db5f0d339f3e6358",
+  "d73f251ac466d459",
+  "3fa93df6818fd8ab"
  ],
  "log": [
   {
@@ -4290,6 +4292,12 @@
    "title": "Will Joe Root and Virat Kohli Go Past Sachin Tendulkar Next Year? - Open Magazine",
    "post_id": "255297287672610_122267553602254288",
    "hook": "Joe Root and Virat Kohli closing in"
+  },
+  {
+   "t": "2026-12-29T10:01:30+00:00",
+   "title": "Smriti Mandhana Extends Lead At Top Of ODI Rankings, Shafali Verma Climbs In T20Is",
+   "post_id": "255297287672610_122267555330254288",
+   "hook": "Smriti Mandhana extends lead"
   }
  ],
  "replied": [
@@ -4960,6 +4968,11 @@
    "t": "2026-12-29T08:31:32+00:00",
    "video_id": "1200800319064981",
    "why": "top story (score 8)"
+  },
+  {
+   "t": "2026-12-29T10:01:30+00:00",
+   "video_id": "2275626937169196",
+   "why": "top story (score 11)"
   }
  ],
  "stories": [
@@ -5350,7 +5363,7 @@
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T09:30:57+00:00",
+  "fetched": "2026-12-29T10:01:16+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5377,7 +5390,7 @@
  },
  "comments_day": {
   "d": "2026-12-29",
-  "n": 17
+  "n": 18
  },
  "_hot": true,
  "analytics_week": "2026-W52",
