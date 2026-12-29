@@ -822,7 +822,8 @@
   "12396bbdfaeb1d86",
   "b685e97608478206",
   "ffa1e3a059372271",
-  "a8d222a2cda97a39"
+  "a8d222a2cda97a39",
+  "e8e2728e8a4369ce"
  ],
  "log": [
   {
@@ -4268,6 +4269,12 @@
    "title": "Yashasvi Jaiswal sends strong message to selectors; racks up 4th Vijay Hazare Trophy 2026 century - Khel Now",
    "post_id": "255297287672610_122267542922254288",
    "hook": "Yashasvi Jaiswal scores his fourth Vijay Hazare Trophy 2026 century in style"
+  },
+  {
+   "t": "2026-12-29T08:01:15+00:00",
+   "title": "Will Yashasvi Jaiswal’s red-hot VHT form pose threat to Rohit Sharma's place? Know here - Khel Now",
+   "post_id": "255297287672610_122267545418254288",
+   "hook": "Yashasvi Jaiswal impresses with form"
   }
  ],
  "replied": [
@@ -5323,7 +5330,7 @@
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T07:30:55+00:00",
+  "fetched": "2026-12-29T08:01:05+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
