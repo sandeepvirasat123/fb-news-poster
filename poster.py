@@ -68,8 +68,8 @@ def _load_image(url, referer=None):
         raise last
     img = Image.open(io.BytesIO(raw))
     img.load()
-    if img.width < 400 or img.height < 250:
-        raise ValueError(f"image too small ({img.width}x{img.height})")
+    if img.width < 700 or img.height < 400:  # smaller photos look blurry once stretched to 1080 px
+        raise ValueError(f"image too small for a sharp post ({img.width}x{img.height})")
     return img.convert("RGB")
 
 
@@ -137,7 +137,7 @@ def ai_image(title, extra_prompt="", summary="", log=print):
             log(f"   (scene writer failed: {e}; using generic scene)")
             scene = _scene_for(title)
         res = _cf_run("@cf/black-forest-labs/flux-1-schnell",
-                      {"prompt": f"{scene}, {style} {extra_prompt}".strip()[:2000], "steps": 6})
+                      {"prompt": f"{scene}, {style} {extra_prompt}".strip()[:2000], "steps": 8})
         img = Image.open(io.BytesIO(base64.b64decode(res["image"])))
         img.load()
         return img.convert("RGB")
@@ -215,7 +215,9 @@ def wiki_player_photo(name):
             continue
         info = _wiki_json("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(h["title"].replace(" ", "_")))
         desc = (info.get("description") or "") + " " + (info.get("extract") or "")[:300]
-        img = (info.get("originalimage") or info.get("thumbnail") or {}).get("source")
+        img = (info.get("originalimage") or {}).get("source")
+        if not img and (info.get("thumbnail") or {}).get("source"):  # ask Wikimedia for a big version
+            img = re.sub(r"/\d+px-", "/1280px-", info["thumbnail"]["source"])
         if img and "cricket" in desc.lower():
             return img, h["title"]
     return None, None
@@ -341,9 +343,24 @@ def _hex(c):
     return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
+def _sharp_resize(img, size):
+    """High-quality resize; when a picture is enlarged, sharpen it a little so it does not look soft."""
+    up = size[0] / img.width
+    img = img.resize(size, Image.LANCZOS)
+    if up > 1.1:
+        img = img.filter(ImageFilter.UnsharpMask(radius=1.4 + min(up, 2.5) * 0.4, percent=int(60 + min(up, 2.5) * 25),
+                                                 threshold=2))
+    return img
+
+
+def save_jpeg(img, out):
+    """Facebook re-compresses uploads: start from the best quality, full colour detail (sharp red/yellow text)."""
+    img.convert("RGB").save(out, "JPEG", quality=96, subsampling=0, optimize=True)
+
+
 def _cover(img, w, h):
     s = max(w / img.width, h / img.height)
-    img = img.resize((int(img.width * s + 1), int(img.height * s + 1)), Image.LANCZOS)
+    img = _sharp_resize(img, (int(img.width * s + 1), int(img.height * s + 1)))
     x, y = (img.width - w) // 2, max(0, int((img.height - h) * 0.4))
     return img.crop((x, y, x + w, y + h))
 
@@ -549,7 +566,7 @@ def make_poster_bold(item, cfg, bg=None, ai_bg=False):
     d.text((W - 30, footer_top - 14), note, font=nf, fill=(205, 205, 205), anchor="rd")
 
     out = io.BytesIO()
-    canvas.save(out, "JPEG", quality=93, optimize=True)
+    save_jpeg(canvas, out)
     return out.getvalue()
 
 
@@ -557,8 +574,8 @@ def _fit_whole_photo(img, W, H, top=118):
     """Show the WHOLE photo (never cut): sharp photo at the top, blurred copy of it fills the rest."""
     back = _cover(img, W, H).filter(ImageFilter.GaussianBlur(28))
     back = ImageEnhance.Brightness(back).enhance(0.55)
-    scale = min(W / img.width, (H * 0.62) / img.height)
-    fg = img.resize((int(img.width * scale), int(img.height * scale)), Image.LANCZOS)
+    scale = min(W / img.width, (H * 0.62) / img.height, 1.6)  # never stretch a small photo too much
+    fg = _sharp_resize(img, (int(img.width * scale), int(img.height * scale)))
     x = (W - fg.width) // 2
     # soft shadow under the photo
     sh = Image.new("L", (W, H), 0)
@@ -654,7 +671,7 @@ def make_poster_clean(item, cfg, bg=None, ai_bg=False):
     d.text((W - 64, footer_y + 44), fl, font=ff, fill=accent, anchor="rm")
 
     out = io.BytesIO()
-    canvas.save(out, "JPEG", quality=93, optimize=True)
+    save_jpeg(canvas, out)
     return out.getvalue()
 
 
@@ -799,5 +816,5 @@ def make_scorecard(m, event, cfg):
     d.text((W - 64, fy + 44), "Follow for live cricket updates", font=ff, fill=accent, anchor="rm")
 
     out = io.BytesIO()
-    canvas.convert("RGB").save(out, "JPEG", quality=93, optimize=True)
+    save_jpeg(canvas, out)
     return out.getvalue()

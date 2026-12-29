@@ -113,7 +113,7 @@ def story_image(beat, bg_img, cfg):
     canvas = Image.alpha_composite(canvas, _brand_layer(cfg, accent))
     canvas = Image.alpha_composite(canvas, _beat_layer(beat[0], beat[1], beat[2], accent, beat[3]))
     out = io.BytesIO()
-    canvas.convert("RGB").save(out, "JPEG", quality=92)
+    canvas.convert("RGB").save(out, "JPEG", quality=96, subsampling=0)
     return out.getvalue()
 
 
@@ -152,7 +152,7 @@ def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
     accent = poster._hex(cfg.get("accent", "#FFC400"))
     tmp = tempfile.mkdtemp(prefix="reel")
     bg_path = os.path.join(tmp, "bg.jpg")
-    _bg(bg_img).save(bg_path, quality=92)
+    _bg(bg_img).save(bg_path, quality=97, subsampling=0)
     brand_path = os.path.join(tmp, "brand.png")
     _brand_layer(cfg, accent).save(brand_path)
     beat_paths = []
@@ -214,7 +214,8 @@ def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
              f"format=yuv420p[vout]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
         "-filter_complex", ";".join(f), "-map", "[vout]", "-map", f"{audio_idx}:a",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-level", "4.2",
+        "-maxrate", "16M", "-bufsize", "32M", "-g", "60", "-r", "30",
         "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-t", f"{dur:.2f}", "-movflags", "+faststart", out_path]
     subprocess.run(cmd, check=True, timeout=600)
     # cover picture: a frame with the first card fully shown (Facebook otherwise may pick a dark frame)
