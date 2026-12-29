@@ -816,7 +816,13 @@
   "d7e7e7b3c428b07a",
   "7de3ffa038beab9d",
   "7060177aecf90fa3",
-  "3d46b1b00d10f347"
+  "3d46b1b00d10f347",
+  "d19cb979c6ee1e03",
+  "97b22e16dfc13310",
+  "12396bbdfaeb1d86",
+  "b685e97608478206",
+  "ffa1e3a059372271",
+  "a8d222a2cda97a39"
  ],
  "log": [
   {
@@ -4256,6 +4262,12 @@
    "title": "Vaibhav Sooryavanshi's Rs 1.10 crore IPL salary 'can't be fair': Harsha Bhogle's big message to IPL - The Times of India",
    "post_id": "255297287672610_122267535638254288",
    "hook": "Harsha Bhogle criticizes Vaibhav"
+  },
+  {
+   "t": "2026-12-29T07:31:10+00:00",
+   "title": "Yashasvi Jaiswal sends strong message to selectors; racks up 4th Vijay Hazare Trophy 2026 century - Khel Now",
+   "post_id": "255297287672610_122267542922254288",
+   "hook": "Yashasvi Jaiswal scores his fourth Vijay Hazare Trophy 2026 century in style"
   }
  ],
  "replied": [
@@ -4916,6 +4928,11 @@
    "t": "2026-12-29T06:17:30+00:00",
    "video_id": "1882618739690199",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2026-12-29T07:31:27+00:00",
+   "video_id": "1708674784068794",
+   "why": "top story (score 10)"
   }
  ],
  "stories": [
@@ -5306,7 +5323,7 @@
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T07:01:18+00:00",
+  "fetched": "2026-12-29T07:30:55+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5333,7 +5350,7 @@
  },
  "comments_day": {
   "d": "2026-12-29",
-  "n": 11
+  "n": 16
  },
  "_hot": true,
  "analytics_week": "2026-W52",
