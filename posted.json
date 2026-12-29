@@ -803,7 +803,12 @@
   "bb9eb2e47d81c041",
   "b509b3bc7f8f73e5",
   "faf70d16b7633873",
-  "86488e261d9a785f"
+  "86488e261d9a785f",
+  "efc5fa337966e415",
+  "4f9045688aef2d7b",
+  "c95c2cd20212bac1",
+  "84590702804b3270",
+  "b83a2569ec8dcd9a"
  ],
  "log": [
   {
@@ -4213,6 +4218,18 @@
    "title": "\"Had A Heart Attack\": Irfan Pathan Schools Paparazzi After Scary Incident Involving His Son",
    "post_id": "255297287672610_122267517116254288",
    "hook": "Irfan Pathan confronts paparazzi"
+  },
+  {
+   "t": "2026-12-29T04:31:35+00:00",
+   "title": "गौतम गंभीर को लेकर क्या बोले हर्षा भोगले?: कोच के तंज पर कमेंटेटर ने तोड़ी चुप्पी; कहा- मैं बेवजह शिकार बन गया",
+   "post_id": "255297287672610_122267526122254288",
+   "hook": "हर्षा भोगले ने चुप्पी तोड़ी"
+  },
+  {
+   "t": "2026-12-29T04:31:50+00:00",
+   "title": "Naseeruddin Shah once called Kohli ‘arrogant’: Now he has a message for his ‘so-called fans’ - Telegraph India",
+   "post_id": "255297287672610_122267526242254288",
+   "hook": "Naseeruddin Shah targets fans"
   }
  ],
  "replied": [
@@ -4858,6 +4875,11 @@
    "t": "2026-12-28T14:01:40+00:00",
    "video_id": "1711248193729548",
    "why": "top story (score 8)"
+  },
+  {
+   "t": "2026-12-29T04:31:50+00:00",
+   "video_id": "2989787131376632",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -5236,11 +5258,19 @@
   {
    "t": "2026-12-29T03:01:58+00:00",
    "id": "2347867949331837"
+  },
+  {
+   "t": "2026-12-29T04:32:46+00:00",
+   "id": "1855623745505396"
+  },
+  {
+   "t": "2026-12-29T04:32:51+00:00",
+   "id": "1211540871392480"
   }
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T04:01:23+00:00",
+  "fetched": "2026-12-29T04:31:09+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5267,7 +5297,7 @@
  },
  "comments_day": {
   "d": "2026-12-29",
-  "n": 3
+  "n": 6
  },
  "_hot": true,
  "analytics_week": "2026-W52",
