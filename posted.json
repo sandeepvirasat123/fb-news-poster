@@ -811,7 +811,12 @@
   "b83a2569ec8dcd9a",
   "2b9bed88366ddecf",
   "ee9335ac1bbd2956",
-  "9bca13e5dc5c8d37"
+  "9bca13e5dc5c8d37",
+  "d85dab61e9e7a543",
+  "d7e7e7b3c428b07a",
+  "7de3ffa038beab9d",
+  "7060177aecf90fa3",
+  "3d46b1b00d10f347"
  ],
  "log": [
   {
@@ -4245,6 +4250,12 @@
    "title": "Urvil Patel: 'I don't start doubting myself or thinking about failure'",
    "post_id": "255297287672610_122267534036254288",
    "hook": "Urvil Patel stays focused"
+  },
+  {
+   "t": "2026-12-29T06:17:15+00:00",
+   "title": "Vaibhav Sooryavanshi's Rs 1.10 crore IPL salary 'can't be fair': Harsha Bhogle's big message to IPL - The Times of India",
+   "post_id": "255297287672610_122267535638254288",
+   "hook": "Harsha Bhogle criticizes Vaibhav"
   }
  ],
  "replied": [
@@ -4900,6 +4911,11 @@
    "t": "2026-12-29T06:03:09+00:00",
    "video_id": "1202366952249762",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2026-12-29T06:17:30+00:00",
+   "video_id": "1882618739690199",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -5290,7 +5306,7 @@
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T06:02:30+00:00",
+  "fetched": "2026-12-29T06:16:57+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5317,12 +5333,12 @@
  },
  "comments_day": {
   "d": "2026-12-29",
-  "n": 7
+  "n": 11
  },
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-29T06:02:28+00:00",
+  "t": "2026-12-29T06:16:55+00:00",
   "google": [
    [
     "rinku singh",
@@ -5553,6 +5569,11 @@
     "हार्दिक पांड्या",
     "#HardikPandya",
     "500+"
+   ],
+   [
+    "yashasvi jaiswal",
+    "#YashasviJaiswal",
+    "1000+"
    ]
   ],
   "buzz": [
