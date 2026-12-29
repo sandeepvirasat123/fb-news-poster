@@ -4360,6 +4360,12 @@
    "title": "INNINGS BREAK: India Women vs South Africa Women, India Women tour of South Africa, 2026",
    "post_id": "255297287672610_122267602724254288",
    "score": true
+  },
+  {
+   "t": "2026-12-29T19:30:59+00:00",
+   "title": "LIVE: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+   "post_id": "255297287672610_122267611718254288",
+   "score": true
   }
  ],
  "replied": [
@@ -4637,8 +4643,8 @@
   },
   "a95c896c-a958-4171-bb90-104cf24e9d8a": {
    "preview": true,
-   "live_n": 2,
-   "live_t": "2026-12-29T18:01:06+00:00",
+   "live_n": 3,
+   "live_t": "2026-12-29T19:30:59+00:00",
    "break": true
   }
  },
@@ -5443,11 +5449,15 @@
   {
    "t": "2026-12-29T04:32:51+00:00",
    "id": "1211540871392480"
+  },
+  {
+   "t": "2026-12-29T19:31:18+00:00",
+   "id": "1490522522547974"
   }
  ],
  "roundup_day": "2026-12-29",
  "score_sched": {
-  "fetched": "2026-12-29T19:01:02+00:00",
+  "fetched": "2026-12-29T19:30:59+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5473,13 +5483,13 @@
   ]
  },
  "comments_day": {
-  "d": "2026-12-29",
-  "n": 20
+  "d": "2026-12-30",
+  "n": 1
  },
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-29T17:30:55+00:00",
+  "t": "2026-12-29T19:30:57+00:00",
   "google": [
    [
     "rinku singh",
@@ -5745,6 +5755,11 @@
     "रिंकू सिंह",
     "#RinkuSingh",
     "2000+"
+   ],
+   [
+    "smriti mandhana",
+    "#SmritiMandhana",
+    "5000+"
    ]
   ],
   "buzz": [
@@ -5795,7 +5810,8 @@
    "#INDvAUS",
    "#VijayHazareTrophy",
    "#RahulDravid",
-   "#YuvrajSingh"
+   "#YuvrajSingh",
+   "#ShreeCharani"
   ]
  }
 }
