@@ -823,7 +823,9 @@
   "b685e97608478206",
   "ffa1e3a059372271",
   "a8d222a2cda97a39",
-  "e8e2728e8a4369ce"
+  "e8e2728e8a4369ce",
+  "344952ba6e7dbae0",
+  "144f7f27c73728a9"
  ],
  "log": [
   {
@@ -4275,6 +4277,12 @@
    "title": "Will Yashasvi Jaiswal’s red-hot VHT form pose threat to Rohit Sharma's place? Know here - Khel Now",
    "post_id": "255297287672610_122267545418254288",
    "hook": "Yashasvi Jaiswal impresses with form"
+  },
+  {
+   "t": "2026-12-29T08:31:32+00:00",
+   "title": "Virat Kohli, Irfan Pathan And Princess Diana: You Need The Media, Until You Don't | Cricket News - NDTV Sports",
+   "post_id": "255297287672610_122267548220254288",
+   "hook": "Virat Kohli needs media"
   }
  ],
  "replied": [
@@ -4940,6 +4948,11 @@
    "t": "2026-12-29T07:31:27+00:00",
    "video_id": "1708674784068794",
    "why": "top story (score 10)"
+  },
+  {
+   "t": "2026-12-29T08:31:32+00:00",
+   "video_id": "1200800319064981",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -5330,7 +5343,7 @@
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T08:01:05+00:00",
+  "fetched": "2026-12-29T08:31:16+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5357,12 +5370,12 @@
  },
  "comments_day": {
   "d": "2026-12-29",
-  "n": 16
+  "n": 17
  },
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-29T06:16:55+00:00",
+  "t": "2026-12-29T08:31:15+00:00",
   "google": [
    [
     "rinku singh",
@@ -5598,6 +5611,11 @@
     "yashasvi jaiswal",
     "#YashasviJaiswal",
     "1000+"
+   ],
+   [
+    "jack clayton cricket",
+    "#JackClaytonCricket",
+    "5000+"
    ]
   ],
   "buzz": [
