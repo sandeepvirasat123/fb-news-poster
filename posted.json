@@ -4366,6 +4366,12 @@
    "title": "LIVE: India Women vs South Africa Women, India Women tour of South Africa, 2026",
    "post_id": "255297287672610_122267611718254288",
    "score": true
+  },
+  {
+   "t": "2026-12-29T20:01:05+00:00",
+   "title": "RESULT: India Women vs South Africa Women, India Women tour of South Africa, 2026",
+   "post_id": "255297287672610_122267613890254288",
+   "score": true
   }
  ],
  "replied": [
@@ -4645,7 +4651,8 @@
    "preview": true,
    "live_n": 3,
    "live_t": "2026-12-29T19:30:59+00:00",
-   "break": true
+   "break": true,
+   "result": true
   }
  },
  "reels": [
@@ -5453,12 +5460,16 @@
   {
    "t": "2026-12-29T19:31:18+00:00",
    "id": "1490522522547974"
+  },
+  {
+   "t": "2026-12-29T20:01:23+00:00",
+   "id": "1205444792173601"
   }
  ],
  "roundup_day": "2026-12-29",
  "score_sched": {
-  "fetched": "2026-12-29T19:30:59+00:00",
-  "live": 2,
+  "fetched": "2026-12-29T20:01:05+00:00",
+  "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
    "2026-12-18T02:00:00+00:00",
@@ -5484,7 +5495,7 @@
  },
  "comments_day": {
   "d": "2026-12-30",
-  "n": 1
+  "n": 2
  },
  "_hot": true,
  "analytics_week": "2026-W52",
