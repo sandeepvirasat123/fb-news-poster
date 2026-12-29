@@ -796,7 +796,10 @@
   "6176bc094179931d",
   "3e9e8bec3a631438",
   "3bb7a86b357dc02c",
-  "10610625e8b1e06e"
+  "10610625e8b1e06e",
+  "1942981d48aeb13e",
+  "70db06cf84242675",
+  "833d4f969b837991"
  ],
  "log": [
   {
@@ -4182,6 +4185,18 @@
    "title": "India Vice-Captain Shafali Verma addresses media ahead of second T20I against South Africa - Cricket World",
    "post_id": "255297287672610_122267457992254288",
    "hook": "Shafali Verma speaks to media"
+  },
+  {
+   "t": "2026-12-29T01:31:11+00:00",
+   "title": "Rahul Dravid's Reaction When Virat Kohli Started Dating Anushka Sharma Revealed By Harsh Bhogle",
+   "post_id": "255297287672610_122267508026254288",
+   "hook": "Virat Kohli found love with Anushka Sharma"
+  },
+  {
+   "t": "2026-12-29T01:31:33+00:00",
+   "title": "Cricket match squads | PAKU19 vs INDU19, Final, ACC Men's U19 Asia Cup 2026 - Cricbuzz",
+   "post_id": "255297287672610_122267508236254288",
+   "hook": "Pakistan Under-19 team has chosen its final players for the ACC Men's U19 Asia Cup Final against India"
   }
  ],
  "replied": [
@@ -5189,11 +5204,19 @@
   {
    "t": "2026-12-28T05:31:20+00:00",
    "id": "1577764361011188"
+  },
+  {
+   "t": "2026-12-29T01:31:37+00:00",
+   "id": "1727107079090398"
+  },
+  {
+   "t": "2026-12-29T01:31:43+00:00",
+   "id": "1836185354125086"
   }
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T01:01:14+00:00",
+  "fetched": "2026-12-29T01:30:57+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5219,8 +5242,8 @@
   ]
  },
  "comments_day": {
-  "d": "2026-12-28",
-  "n": 20
+  "d": "2026-12-29",
+  "n": 1
  },
  "_hot": true,
  "analytics_week": "2026-W52",
