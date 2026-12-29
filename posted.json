@@ -5240,7 +5240,7 @@
  ],
  "roundup_day": "2026-12-28",
  "score_sched": {
-  "fetched": "2026-12-29T03:01:07+00:00",
+  "fetched": "2026-12-29T03:31:11+00:00",
   "live": 2,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5272,7 +5272,7 @@
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-29T01:01:13+00:00",
+  "t": "2026-12-29T03:31:10+00:00",
   "google": [
    [
     "rinku singh",
@@ -5551,7 +5551,8 @@
    "#RichaGhosh",
    "#KapilDev",
    "#INDvAUS",
-   "#VijayHazareTrophy"
+   "#VijayHazareTrophy",
+   "#RahulDravid"
   ]
  }
 }
