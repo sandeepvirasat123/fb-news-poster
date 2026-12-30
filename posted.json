@@ -851,7 +851,13 @@
   "ecf9a362bb9b1737",
   "e35ef077464b15f9",
   "8c158648d50c977b",
-  "7c0f1659286aeaf8"
+  "7c0f1659286aeaf8",
+  "d2c7c936cf9a8407",
+  "461b682e2b49c9f4",
+  "bea2be5d16ee5316",
+  "1faa3a0a4db580d3",
+  "4f4ee93d60598477",
+  "bba3b0b669c49e21"
  ],
  "log": [
   {
@@ -4447,6 +4453,18 @@
    "title": "हर्षा भोगले की साल 2026 की बेस्ट टेस्ट-11: केवल इस भारतीय को जगह, पाकिस्तान का भी एक खिलाड़ी शामिल; देखें टीम",
    "post_id": "255297287672610_122267677886254288",
    "hook": "हर्षा भोगले ने अपनी टेस्ट-11 चुनी"
+  },
+  {
+   "t": "2026-12-30T09:01:15+00:00",
+   "title": "Yashasvi Jaiswal Injured During Mumbai's Vijay Hazare Trophy Match - News18",
+   "post_id": "255297287672610_122267684138254288",
+   "hook": "Yashasvi Jaiswal suffers injury"
+  },
+  {
+   "t": "2026-12-30T09:01:37+00:00",
+   "title": "Vaibhav Sooryavanshi In Test Cricket! Ex-England Captain Picks 15-Year-Old In Most Entertaining Red-Ball XI - Outlook India",
+   "post_id": "255297287672610_122267684330254288",
+   "hook": "Vaibhav Sooryavanshi gets Test recognition"
   }
  ],
  "replied": [
@@ -5160,6 +5178,11 @@
    "t": "2026-12-30T07:31:29+00:00",
    "video_id": "1164990163039072",
    "why": "top story (score 10)"
+  },
+  {
+   "t": "2026-12-30T09:01:37+00:00",
+   "video_id": "1886092559324174",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -5574,7 +5597,7 @@
  ],
  "roundup_day": "2026-12-29",
  "score_sched": {
-  "fetched": "2026-12-30T07:50:05+00:00",
+  "fetched": "2026-12-30T09:01:00+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5596,12 +5619,13 @@
    "2026-12-29T16:00:00+00:00",
    "2026-12-30T16:00:00+00:00",
    "2027-01-03T08:30:00+00:00",
-   "2027-01-04T23:30:00+00:00"
+   "2027-01-04T23:30:00+00:00",
+   "2027-01-06T08:30:00+00:00"
   ]
  },
  "comments_day": {
   "d": "2026-12-30",
-  "n": 7
+  "n": 11
  },
  "_hot": true,
  "analytics_week": "2026-W52",
