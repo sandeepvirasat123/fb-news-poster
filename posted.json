@@ -836,7 +836,10 @@
   "c3d82669ad9e86cd",
   "fe8ea14892d90d58",
   "af4233549d667ca2",
-  "8e99fe59b5bd286e"
+  "8e99fe59b5bd286e",
+  "937ff7c3796b4d07",
+  "51cedce237f01da9",
+  "55b6264c89928718"
  ],
  "log": [
   {
@@ -4372,6 +4375,18 @@
    "title": "RESULT: India Women vs South Africa Women, India Women tour of South Africa, 2026",
    "post_id": "255297287672610_122267613890254288",
    "score": true
+  },
+  {
+   "t": "2026-12-30T01:31:29+00:00",
+   "title": "Yuvraj Singh Reveals The 'Only Thing He Was Hurt About' At The End Of His Career",
+   "post_id": "255297287672610_122267640596254288",
+   "hook": "Yuvraj Singh shares his honest feelings about the end of his illustrious cricket career"
+  },
+  {
+   "t": "2026-12-30T01:31:52+00:00",
+   "title": "\"Gets Hammered All The Time\": World Cup Winner Questions India's Key Player After Sri Lanka T20Is",
+   "post_id": "255297287672610_122267640812254288",
+   "hook": "Srikkanth criticizes India bowler"
   }
  ],
  "replied": [
@@ -5464,11 +5479,19 @@
   {
    "t": "2026-12-29T20:01:23+00:00",
    "id": "1205444792173601"
+  },
+  {
+   "t": "2026-12-30T01:31:58+00:00",
+   "id": "4114863358649872"
+  },
+  {
+   "t": "2026-12-30T01:32:04+00:00",
+   "id": "1520803446668092"
   }
  ],
  "roundup_day": "2026-12-29",
  "score_sched": {
-  "fetched": "2026-12-30T01:01:05+00:00",
+  "fetched": "2026-12-30T01:30:57+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5495,7 +5518,7 @@
  },
  "comments_day": {
   "d": "2026-12-30",
-  "n": 2
+  "n": 3
  },
  "_hot": true,
  "analytics_week": "2026-W52",
