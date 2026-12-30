@@ -846,7 +846,9 @@
   "e9438d3587294086",
   "d86ff80510a74ecb",
   "e3d16692b5d727b1",
-  "961079b033d77bdd"
+  "961079b033d77bdd",
+  "9793078538de5274",
+  "ecf9a362bb9b1737"
  ],
  "log": [
   {
@@ -4418,6 +4420,18 @@
    "title": "विराट कोहली के 100 शतकों का सपना रह जाएगा अधूरा?: पूर्व भारतीय क्रिकेटर ने जताया संदेह, बोले- राह बेहद मुश्किल",
    "post_id": "255297287672610_122267662976254288",
    "hook": "विराट कोहली के 100 शतकों का सपना"
+  },
+  {
+   "t": "2026-12-30T06:01:29+00:00",
+   "title": "Bad news for Shubman Gill's Team India ahead of BGT vs Australia, Jasprit Bumrah unlikely to play in all 5 Te - India.com",
+   "post_id": "255297287672610_122267670308254288",
+   "hook": "Team India suffers setback"
+  },
+  {
+   "t": "2026-12-30T06:01:44+00:00",
+   "title": "'Yashasvi Jaiswal should surely be picked in India’s squad for the 2027 World Cup': Dilip Vengsarkar - The Times of India",
+   "post_id": "255297287672610_122267670464254288",
+   "hook": "Dilip Vengsarkar recommends Yashasvi Jaiswal"
   }
  ],
  "replied": [
@@ -5121,6 +5135,11 @@
    "t": "2026-12-30T04:31:36+00:00",
    "video_id": "1048848180940544",
    "why": "top story (score 13)"
+  },
+  {
+   "t": "2026-12-30T06:01:44+00:00",
+   "video_id": "1856725765543997",
+   "why": "top story (score 12)"
   }
  ],
  "stories": [
@@ -5535,7 +5554,7 @@
  ],
  "roundup_day": "2026-12-29",
  "score_sched": {
-  "fetched": "2026-12-30T05:30:53+00:00",
+  "fetched": "2026-12-30T06:01:19+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
