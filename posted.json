@@ -839,7 +839,11 @@
   "8e99fe59b5bd286e",
   "937ff7c3796b4d07",
   "51cedce237f01da9",
-  "55b6264c89928718"
+  "55b6264c89928718",
+  "9f292508f1338e4e",
+  "e2b0963e3981ee51",
+  "0568b24543f88856",
+  "e9438d3587294086"
  ],
  "log": [
   {
@@ -4387,6 +4391,18 @@
    "title": "\"Gets Hammered All The Time\": World Cup Winner Questions India's Key Player After Sri Lanka T20Is",
    "post_id": "255297287672610_122267640812254288",
    "hook": "Srikkanth criticizes India bowler"
+  },
+  {
+   "t": "2026-12-30T03:01:42+00:00",
+   "title": "From IPL Orange Cap to historic U19 World Cup final: List of records Vaibhav Sooryavanshi broke in 2026 - Moneycontrol.com",
+   "post_id": "255297287672610_122267655026254288",
+   "hook": "Vaibhav Sooryavanshi's incredible rise in 2026 has seen him set multiple cricket records, leaving fans in awe."
+  },
+  {
+   "t": "2026-12-30T03:01:58+00:00",
+   "title": "Harmanpreet and Smriti: The twin towers of Indian cricket - The Hindu",
+   "post_id": "255297287672610_122267655200254288",
+   "hook": "Harmanpreet and Smriti dominate cricket"
   }
  ],
  "replied": [
@@ -5487,11 +5503,19 @@
   {
    "t": "2026-12-30T01:32:04+00:00",
    "id": "1520803446668092"
+  },
+  {
+   "t": "2026-12-30T03:02:03+00:00",
+   "id": "2734841570307100"
+  },
+  {
+   "t": "2026-12-30T03:02:08+00:00",
+   "id": "1090651017396889"
   }
  ],
  "roundup_day": "2026-12-29",
  "score_sched": {
-  "fetched": "2026-12-30T02:31:17+00:00",
+  "fetched": "2026-12-30T03:01:20+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5518,7 +5542,7 @@
  },
  "comments_day": {
   "d": "2026-12-30",
-  "n": 3
+  "n": 5
  },
  "_hot": true,
  "analytics_week": "2026-W52",
