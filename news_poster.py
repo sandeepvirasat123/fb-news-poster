@@ -776,33 +776,37 @@ def _count_today(state, key):
     return [e for e in state.get(key, []) if _ist(datetime.fromisoformat(e["t"])).strftime("%Y-%m-%d") == today]
 
 
-def reel_caption(text, cfg, limit=380):
-    """Facebook's Reel quality checklist wants a 10-400 character caption (100-200 does best):
-    hook line + short detail + question + a few hashtags, always under the limit."""
+def reel_caption(text, cfg, limit=200, min_tags=6):
+    """Facebook's Reel tips: caption of 100-200 characters and MORE than 5 hashtags.
+    So: the hook line (cut at a word if needed) + 6 hashtags (story tags first, then short reel tags)."""
     tags = list(dict.fromkeys(re.findall(r"#\w+", text)))
-    for t in cfg.get("reels", {}).get("extra_tags", ["#CricketReels", "#Reels"]):
+    extra = sorted(cfg.get("reels", {}).get("extra_tags", ["#CricketReels", "#Reels"]) + ["#Cricket"], key=len)
+    for t in extra:
+        if len(tags) >= min_tags + 1:
+            break
         if t.lower() not in {x.lower() for x in tags}:
             tags.append(t)
     body = re.sub(r"#\w+", "", text)
     lines = [ln.strip() for ln in body.split("\n") if ln.strip() and not ln.strip().startswith("👉 Follow")]
     hook = lines[0] if lines else ""
     question = next((ln for ln in lines if ln.startswith("💬")), "")
-    rest = [ln for ln in lines[1:] if ln != question]
-    detail = re.split(r"(?<=[.!?।])\s+", rest[0])[0] if rest else ""
-    parts = [hook, detail, question]
-    tags = tags[:6]
-    while True:
-        out = "\n\n".join(p for p in parts if p) + ("\n\n" + " ".join(tags) if tags else "")
-        if len(out) <= limit:
-            return out
-        if len(tags) > 3:
-            tags.pop()
-        elif parts[1]:
-            parts[1] = ""
-        elif parts[2]:
-            parts[2] = ""
-        else:
-            return out[:limit].rsplit(" ", 1)[0]
+    story_tags = [t for t in tags if t not in extra]
+    tags = (story_tags[:3] + [t for t in tags if t not in story_tags[:3]])[:min_tags + 1]
+
+    def build(h, q, tg):
+        return "\n\n".join(x for x in (h, q) if x) + "\n\n" + " ".join(tg)
+
+    out = build(hook, question, tags)
+    if len(out) > limit:
+        out = build(hook, "", tags)
+    while len(out) > limit and len(tags) > min_tags:
+        tags.pop()
+        out = build(hook, "", tags)
+    if len(out) > limit:  # shorten the hook at a word boundary
+        room = limit - len(" ".join(tags)) - 3
+        h = hook[:room].rsplit(" ", 1)[0].rstrip(",;:-") + "…"
+        out = build(h, "", tags)
+    return out
 
 
 def maybe_reel(cfg, page_id, token, state, dry, beats, voice, bg, description, why=""):
