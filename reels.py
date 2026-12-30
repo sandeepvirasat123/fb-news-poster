@@ -31,20 +31,41 @@ HINDI = re.compile(r"[ऀ-ॿ]")
 
 
 # ------------------------------------------------------------------ pictures
+def _design_bg(w, h):
+    """Colourful full-frame background (theme colours, stadium lights, stripes) when there is no photo."""
+    c1 = [v * 0.55 for v in poster._hex(THEME.get("banner", "#D3121B"))]
+    c2 = [v + 18 for v in tuple(THEME.get("panel", (8, 10, 24)))]
+    img = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(img, "RGBA")
+    for y in range(h):
+        k = y / h
+        d.line([(0, y), (w, y)], fill=tuple(int(min(255, a * (1 - k) + b * k)) for a, b in zip(c1, c2)))
+    for x in range(-h, w, 120):  # diagonal stripes
+        d.line([(x, h), (x + h, 0)], fill=(255, 255, 255, 14), width=46)
+    glow = Image.new("L", (w, h), 0)
+    gd = ImageDraw.Draw(glow)
+    for cx in (int(w * 0.15), int(w * 0.85)):  # floodlights
+        gd.ellipse([cx - 260, 60, cx + 260, 580], fill=150)
+    glow = glow.filter(ImageFilter.GaussianBlur(120))
+    img = Image.composite(Image.new("RGB", (w, h), (255, 244, 214)), img, glow)
+    return img
+
+
 def _bg(img):
     """Background canvas a bit larger than the video so it can slowly pan."""
     big_w, big_h = int(W * 1.12), int(H * 1.12)
     if img is None:
-        base = poster._design_background(big_w, big_h)
+        base = _design_bg(big_w, big_h)
     else:
         base = poster._cover(img, big_w, big_h)
-        base = ImageEnhance.Brightness(base).enhance(0.62)
-        base = ImageEnhance.Color(base).enhance(1.1)
+        base = ImageEnhance.Brightness(base).enhance(0.82)  # keep the picture visible edge to edge
+        base = ImageEnhance.Color(base).enhance(1.15)
     # darken bottom + top a little for readable text
     shade = Image.new("L", (1, big_h))
     for y in range(big_h):
         k = y / big_h
-        shade.putpixel((0, y), int(150 * max(0, 1 - k / 0.18) + 120 * max(0, (k - 0.55) / 0.45)))
+        # soft fade only - strong dark bands at top/bottom look like a "border" to Facebook's quality check
+        shade.putpixel((0, y), int(70 * max(0, 1 - k / 0.14) + 80 * max(0, (k - 0.6) / 0.4)))
     return Image.composite(Image.new("RGB", base.size, (5, 8, 18)), base, shade.resize(base.size))
 
 
@@ -210,8 +231,7 @@ def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
                  f"fade=t=out:st={max(a, b - 0.3):.2f}:d=0.3:alpha=1[o{i}]")
         f.append(f"[{last}][o{i}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{i + 1}]")
         last = f"v{i + 1}"
-    f.append(f"[{last}]drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0x{''.join(f'{c:02X}' for c in accent)}:t=fill,"
-             f"format=yuv420p[vout]")
+    f.append(f"[{last}]format=yuv420p[vout]")  # no bar on the frame edge (Facebook reads edge bars as a border)
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
         "-filter_complex", ";".join(f), "-map", "[vout]", "-map", f"{audio_idx}:a",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-level", "4.2",

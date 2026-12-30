@@ -776,16 +776,38 @@ def _count_today(state, key):
     return [e for e in state.get(key, []) if _ist(datetime.fromisoformat(e["t"])).strftime("%Y-%m-%d") == today]
 
 
+def reel_caption(text, cfg, limit=380):
+    """Facebook's Reel quality checklist wants a 10-400 character caption (100-200 does best):
+    hook line + short detail + question + a few hashtags, always under the limit."""
+    tags = list(dict.fromkeys(re.findall(r"#\w+", text)))
+    for t in cfg.get("reels", {}).get("extra_tags", ["#CricketReels", "#Reels"]):
+        if t.lower() not in {x.lower() for x in tags}:
+            tags.append(t)
+    body = re.sub(r"#\w+", "", text)
+    lines = [ln.strip() for ln in body.split("\n") if ln.strip() and not ln.strip().startswith("👉 Follow")]
+    hook = lines[0] if lines else ""
+    question = next((ln for ln in lines if ln.startswith("💬")), "")
+    rest = [ln for ln in lines[1:] if ln != question]
+    detail = re.split(r"(?<=[.!?।])\s+", rest[0])[0] if rest else ""
+    parts = [hook, detail, question]
+    tags = tags[:6]
+    while True:
+        out = "\n\n".join(p for p in parts if p) + ("\n\n" + " ".join(tags) if tags else "")
+        if len(out) <= limit:
+            return out
+        if len(tags) > 3:
+            tags.pop()
+        elif parts[1]:
+            parts[1] = ""
+        elif parts[2]:
+            parts[2] = ""
+        else:
+            return out[:limit].rsplit(" ", 1)[0]
+
+
 def maybe_reel(cfg, page_id, token, state, dry, beats, voice, bg, description, why=""):
     """Make + publish a Reel if today's Reel budget allows. Never breaks the normal post."""
-    # Reels are found through the Reels tab / hashtag pages: add the big cricket-reel tags (max 10 in all)
-    n_tags = len(re.findall(r"#\w+", description))
-    for t in cfg.get("reels", {}).get("extra_tags", ["#CricketReels", "#Reels"]):
-        if n_tags >= 10:
-            break
-        if t.lower() not in description.lower():
-            description = f"{description} {t}"
-            n_tags += 1
+    description = reel_caption(description, cfg)
     rcfg = cfg.get("reels", {})
     if not rcfg.get("enabled", True):
         return False
