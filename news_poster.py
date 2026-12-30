@@ -1047,7 +1047,7 @@ def reel_test(cfg, page_id, token, dry):
     log(f"🎬 Test reel made: {dur:.1f}s, {os.path.getsize(path) // 1024} KB")
     if dry:
         return 0
-    desc = engagement.filler_caption(f, cfg)
+    desc = reel_caption(engagement.filler_caption(f, cfg), cfg)
     try:
         vid = reels.publish_reel(graph(cfg), cfg.get("graph_version", "v26.0"), page_id, token, path, desc, log=log)
         state.setdefault("reels", []).append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
