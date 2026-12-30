@@ -5535,7 +5535,7 @@
  ],
  "roundup_day": "2026-12-29",
  "score_sched": {
-  "fetched": "2026-12-30T04:30:55+00:00",
+  "fetched": "2026-12-30T05:01:13+00:00",
   "live": 1,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5567,7 +5567,7 @@
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-30T02:31:15+00:00",
+  "t": "2026-12-30T05:01:11+00:00",
   "google": [
    [
     "rinku singh",
@@ -5848,6 +5848,11 @@
     "steve smith",
     "#SteveSmith",
     "50000+"
+   ],
+   [
+    "australia national cricket team vs new zealand national cricket team",
+    "#AUSvNZ",
+    "20000+"
    ]
   ],
   "buzz": [
@@ -5899,7 +5904,8 @@
    "#VijayHazareTrophy",
    "#RahulDravid",
    "#YuvrajSingh",
-   "#ShreeCharani"
+   "#ShreeCharani",
+   "#JaspritBumrah"
   ]
  }
 }
