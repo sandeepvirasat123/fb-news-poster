@@ -875,7 +875,9 @@
   "fa78efce88ec1a90",
   "871b4610f6d4c424",
   "92d9ca4baff4b7d1",
-  "b35abb95283497af"
+  "b35abb95283497af",
+  "99e6da4dc6ab36a8",
+  "fc84fb15fc25694d"
  ],
  "log": [
   {
@@ -4567,6 +4569,18 @@
    "title": "India's World Cup Dreams Given Big Reality Check: \"Don't Think They Have The Team To Win The Final\"",
    "post_id": "255297287672610_122267800232254288",
    "hook": "India faces criticism"
+  },
+  {
+   "t": "2026-12-31T04:31:10+00:00",
+   "title": "BCCI appoints ex-MS Dhoni ally Tommy Simsek to Gautam Gambhir's Team India support staff - Cricket Addictor",
+   "post_id": "255297287672610_122267808482254288",
+   "hook": "BCCI brings in Tommy Simsek"
+  },
+  {
+   "t": "2026-12-31T04:31:26+00:00",
+   "title": "From Vaibhav Sooryavanshi's debut to Suryakumar Yadav's T20I exit: India's 7 biggest selection calls of 2026 - Hindustan Times",
+   "post_id": "255297287672610_122267808650254288",
+   "hook": "India makes changes"
   }
  ],
  "replied": [
@@ -5312,6 +5326,11 @@
    "t": "2026-12-30T16:16:32+00:00",
    "video_id": "1215748051024126",
    "why": "test"
+  },
+  {
+   "t": "2026-12-31T04:31:26+00:00",
+   "video_id": "1843617596914520",
+   "why": "top story (score 12)"
   }
  ],
  "stories": [
@@ -5742,11 +5761,15 @@
   {
    "t": "2026-12-31T03:01:56+00:00",
    "id": "1311692307838055"
+  },
+  {
+   "t": "2026-12-31T04:32:31+00:00",
+   "id": "1162551563442661"
   }
  ],
  "roundup_day": "2026-12-30",
  "score_sched": {
-  "fetched": "2026-12-31T03:30:56+00:00",
+  "fetched": "2026-12-31T04:30:58+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5779,7 +5802,7 @@
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2026-12-31T02:01:14+00:00",
+  "t": "2026-12-31T04:30:56+00:00",
   "google": [
    [
     "rinku singh",
