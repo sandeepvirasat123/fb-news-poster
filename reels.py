@@ -196,10 +196,21 @@ def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
 
     lang = "hi" if HINDI.search(voice_text or "") else "en"
     voice_path = os.path.join(tmp, "voice.mp3")
+    # Facebook: Reels under 15 s get the most views (and they must be over 10 s)
+    max_s = float(cfg.get("reel_max_seconds", 14.5))
+    tempo_max = 1.25
     vdur = make_voice(voice_text, voice_path, lang) if voice_text else 0.0
+    sents = [x for x in re.split(r"(?<=[.!?।])\s+", voice_text or "") if x.strip()]
+    while vdur and vdur > (max_s - 1.0) * tempo_max and len(sents) > 1:
+        sents = sents[:-1]  # drop the last sentence until it fits
+        vdur = make_voice(" ".join(sents), voice_path, lang)
+    tempo = 1.0
+    if vdur > max_s - 1.0:
+        tempo = min(tempo_max, vdur / (max_s - 1.0))
+        vdur = vdur / tempo
     if vdur:
-        log(f"   Voiceover: {vdur:.1f}s ({VOICES[lang]})")
-    dur = max(14.0, min(45.0, (vdur + 1.5) if vdur else 4.2 * len(beats)))
+        log(f"   Voiceover: {vdur:.1f}s ({VOICES[lang]}{f', {tempo:.2f}x' if tempo > 1 else ''})")
+    dur = min(max_s, max(10.8, (vdur + 0.9) if vdur else 3.4 * len(beats)))
 
     # beat timings: proportional to text length, first beat a bit longer (hook)
     weights = [110 if b[0] == "__image__" else len(b[1]) + 0.6 * len(b[2] or "") + 25 for b in beats]
@@ -213,6 +224,11 @@ def make_reel(beats, bg_img, voice_text, cfg, out_path, log=print):
     inputs = ["-loop", "1", "-t", f"{dur:.2f}", "-i", bg_path, "-loop", "1", "-t", f"{dur:.2f}", "-i", brand_path]
     for p in beat_paths:
         inputs += ["-loop", "1", "-t", f"{dur:.2f}", "-i", p]
+    if vdur and tempo > 1:
+        fast = os.path.join(tmp, "voice-fast.m4a")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice_path, "-filter:a", f"atempo={tempo:.3f}",
+                        fast], check=True, timeout=120)
+        voice_path = fast
     if vdur:
         inputs += ["-i", voice_path]
     else:
@@ -296,6 +312,13 @@ def _post(url, data, timeout=120):
             return e.code, {}
 
 
+def _title(description):
+    """Short title (the hook) - helps Facebook understand what the Reel is about."""
+    first = re.sub(r"#\w+", "", description).strip().split("\n")[0]
+    first = re.sub(r"^[^\w\u0900-\u097f]+", "", first).strip()
+    return first[:90].rsplit(" ", 1)[0] if len(first) > 90 else first
+
+
 def publish_reel(graph_url, version, page_id, token, mp4_path, description, log=print):
     """Reels Publishing API: start -> upload to rupload.facebook.com -> finish."""
     st, res = _post(f"{graph_url}/{page_id}/video_reels", {"upload_phase": "start", "access_token": token})
@@ -316,7 +339,7 @@ def publish_reel(graph_url, version, page_id, token, mp4_path, description, log=
     covered = set_cover(graph_url, token, vid, cover_path(mp4_path), log)
     st, res = _post(f"{graph_url}/{page_id}/video_reels", {
         "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-        "description": description, "access_token": token})
+        "description": description, "title": _title(description), "access_token": token})
     if st != 200 or not res.get("success", False):
         raise RuntimeError(f"reel publish failed: {res}")
     if not covered:  # some videos accept the cover only after publishing
