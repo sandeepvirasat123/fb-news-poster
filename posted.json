@@ -883,7 +883,12 @@
   "b62bb48f34d1efc5",
   "ab1c09897b15a68f",
   "99e5bc528841724d",
-  "801891a33ff431a6"
+  "801891a33ff431a6",
+  "ee4dd79256118ffc",
+  "0fd41df004a48170",
+  "6873cf63d48aff80",
+  "0a85c8e9771e4f4e",
+  "1639ecaa6da73b44"
  ],
  "log": [
   {
@@ -4599,6 +4604,18 @@
    "title": "IND vs AUS 2027 Test series: Australia to travel in small batches to India as Steve Smith remains uncertain and Nathan Lyon likely to join team - Report - Yahoo Sports",
    "post_id": "255297287672610_122267816984254288",
    "hook": "Australia travels cautiously"
+  },
+  {
+   "t": "2026-12-31T07:02:15+00:00",
+   "title": "Rishabh Pant, KL Rahul Snubbed, Not A Single Indian Included In Cricket Greats' World Test XI Of 2026",
+   "post_id": "255297287672610_122267823056254288",
+   "hook": "Rishabh Pant misses out"
+  },
+  {
+   "t": "2026-12-31T07:02:54+00:00",
+   "title": "टी20 सीरीज: दक्षिण अफ्रीका ने भारत को 2-1 से हराया; क्या बल्लेबाजी ने डुबोई टीम इंडिया की नैया, कहां हुई चूक?",
+   "post_id": "255297287672610_122267823290254288",
+   "hook": "दक्षिण अफ्रीकी महिला टीम ने भारतीय टीम के सामने 2-1 से जीत हासिल की, जिसमें तुमी सेखुखुने की घातक गेंदबाजी शामिल थी।"
   }
  ],
  "replied": [
@@ -5354,6 +5371,11 @@
    "t": "2026-12-31T05:31:33+00:00",
    "video_id": "1579677510656253",
    "why": "top story (score 10)"
+  },
+  {
+   "t": "2026-12-31T07:02:54+00:00",
+   "video_id": "1528127119253134",
+   "why": "top story (score 11)"
   }
  ],
  "stories": [
@@ -5792,7 +5814,7 @@
  ],
  "roundup_day": "2026-12-30",
  "score_sched": {
-  "fetched": "2026-12-31T05:31:10+00:00",
+  "fetched": "2026-12-31T07:01:57+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5820,7 +5842,7 @@
  },
  "comments_day": {
   "d": "2026-12-31",
-  "n": 6
+  "n": 9
  },
  "_hot": true,
  "analytics_week": "2026-W52",
