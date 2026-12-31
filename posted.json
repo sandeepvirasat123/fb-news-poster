@@ -872,7 +872,10 @@
   "c923aa57c7c25cee",
   "a794c3c1969661ba",
   "5e8735be05319e30",
-  "fa78efce88ec1a90"
+  "fa78efce88ec1a90",
+  "871b4610f6d4c424",
+  "92d9ca4baff4b7d1",
+  "b35abb95283497af"
  ],
  "log": [
   {
@@ -4552,6 +4555,18 @@
    "title": "Indian sport in 2027: From cricket World Cup to Neeraj Chopra’s comeback, what to watch - The Indian Express",
    "post_id": "255297287672610_122267790206254288",
    "hook": "India targets World Cup"
+  },
+  {
+   "t": "2026-12-31T03:01:19+00:00",
+   "title": "No Place For Ishan Kishan As Ex-India Star Names His ODI XI Of 2026, Picks Shubman Gill As Captain",
+   "post_id": "255297287672610_122267799992254288",
+   "hook": "Ex-India star selects Shubman Gill as captain"
+  },
+  {
+   "t": "2026-12-31T03:01:46+00:00",
+   "title": "India's World Cup Dreams Given Big Reality Check: \"Don't Think They Have The Team To Win The Final\"",
+   "post_id": "255297287672610_122267800232254288",
+   "hook": "India faces criticism"
   }
  ],
  "replied": [
@@ -5719,6 +5734,14 @@
   {
    "t": "2026-12-31T01:31:40+00:00",
    "id": "2054655158546000"
+  },
+  {
+   "t": "2026-12-31T03:01:51+00:00",
+   "id": "2488411111988798"
+  },
+  {
+   "t": "2026-12-31T03:01:56+00:00",
+   "id": "1311692307838055"
   }
  ],
  "roundup_day": "2026-12-30",
@@ -5751,7 +5774,7 @@
  },
  "comments_day": {
   "d": "2026-12-31",
-  "n": 1
+  "n": 2
  },
  "_hot": true,
  "analytics_week": "2026-W52",
