@@ -919,7 +919,12 @@
   "c6be37619f566839",
   "a686ccdd9339a489",
   "201342679ad1d3fe",
-  "609d278091834ea1"
+  "609d278091834ea1",
+  "3c8f31fa9d18a12d",
+  "7a22144b3767484d",
+  "d4c70f4e75a0ff08",
+  "515c20c7f3b57011",
+  "877469172f3825f8"
  ],
  "log": [
   {
@@ -4683,6 +4688,12 @@
    "title": "Can Naman Dhir solve Team India's Hardik Pandya dilemma ahead of 2027 World Cup? - myKhel",
    "post_id": "255297287672610_122267859074254288",
    "hook": "Naman Dhir steps up for India"
+  },
+  {
+   "t": "2026-12-31T14:32:22+00:00",
+   "title": "The first ever Test match was played in Melbourne in 1877, Australia vs England",
+   "post_id": "255297287672610_122267868542254288",
+   "filler": true
   }
  ],
  "replied": [
@@ -5458,6 +5469,11 @@
    "t": "2026-12-31T13:01:36+00:00",
    "video_id": "1720334989561204",
    "why": "top story (score 10)"
+  },
+  {
+   "t": "2026-12-31T14:30:57+00:00",
+   "video_id": "29505694019072635",
+   "why": "evening top-3 roundup"
   }
  ],
  "stories": [
@@ -5894,7 +5910,7 @@
    "id": "1162551563442661"
   }
  ],
- "roundup_day": "2026-12-30",
+ "roundup_day": "2026-12-31",
  "score_sched": {
   "fetched": "2026-12-31T13:31:20+00:00",
   "live": 0,
