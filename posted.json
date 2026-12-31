@@ -880,7 +880,10 @@
   "fc84fb15fc25694d",
   "bcae4b029a5cc022",
   "6bd046cc0a8fb01f",
-  "b62bb48f34d1efc5"
+  "b62bb48f34d1efc5",
+  "ab1c09897b15a68f",
+  "99e5bc528841724d",
+  "801891a33ff431a6"
  ],
  "log": [
   {
@@ -4590,6 +4593,12 @@
    "title": "Smriti Mandhana Makes Blunt Confession After India's 7-Wicket Loss To South Africa In 3rd WT20I",
    "post_id": "255297287672610_122267813846254288",
    "hook": "Smriti Mandhana regrets her score"
+  },
+  {
+   "t": "2026-12-31T06:01:20+00:00",
+   "title": "IND vs AUS 2027 Test series: Australia to travel in small batches to India as Steve Smith remains uncertain and Nathan Lyon likely to join team - Report - Yahoo Sports",
+   "post_id": "255297287672610_122267816984254288",
+   "hook": "Australia travels cautiously"
   }
  ],
  "replied": [
@@ -5811,7 +5820,7 @@
  },
  "comments_day": {
   "d": "2026-12-31",
-  "n": 4
+  "n": 6
  },
  "_hot": true,
  "analytics_week": "2026-W52",
