@@ -937,7 +937,11 @@
   "64b323262d2a5448",
   "a47a0ae22239e7a3",
   "427e581f916803ab",
-  "53b5d38b3a26e88e"
+  "53b5d38b3a26e88e",
+  "2f8aa50c2c44b53d",
+  "0e45cb2d4fc7aea6",
+  "639955452c5029b1",
+  "53dfe13bcf409293"
  ],
  "log": [
   {
@@ -4737,6 +4741,12 @@
    "title": "बुमराह को लेकर अश्विन ने टीम इंडिया को दी चेतावनी, कहा - खेलने और आराम का फैसला मेडिकल टीम करे - India TV Hindi",
    "post_id": "255297287672610_122267941868254288",
    "hook": "अश्विन ने दी चेतावनी"
+  },
+  {
+   "t": "2027-01-01T04:31:51+00:00",
+   "title": "Suryakumar Yadav Picks His 'Cricketer Of The Year', One Big Surprise In 50-50 Call",
+   "post_id": "255297287672610_122267950646254288",
+   "hook": "Suryakumar Yadav names his Cricketer of the Year, but sparks controversy with two omissions"
   }
  ],
  "replied": [
@@ -5517,6 +5527,11 @@
    "t": "2026-12-31T14:30:57+00:00",
    "video_id": "29505694019072635",
    "why": "evening top-3 roundup"
+  },
+  {
+   "t": "2027-01-01T04:32:18+00:00",
+   "video_id": "3035762643452289",
+   "why": "top story (score 14)"
   }
  ],
  "stories": [
@@ -5967,11 +5982,15 @@
   {
    "t": "2027-01-01T03:02:03+00:00",
    "id": "1673867577761319"
+  },
+  {
+   "t": "2027-01-01T04:33:23+00:00",
+   "id": "1844805253242424"
   }
  ],
  "roundup_day": "2026-12-31",
  "score_sched": {
-  "fetched": "2027-01-01T03:01:10+00:00",
+  "fetched": "2027-01-01T04:31:34+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -5999,7 +6018,7 @@
  },
  "comments_day": {
   "d": "2027-01-01",
-  "n": 4
+  "n": 7
  },
  "_hot": true,
  "analytics_week": "2026-W52",
