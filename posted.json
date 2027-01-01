@@ -970,7 +970,12 @@
   "86d7083e2bf8f76a",
   "38ecedc6ae6858b2",
   "beea5064b5677927",
-  "522b088ae2ea1bc7"
+  "522b088ae2ea1bc7",
+  "dcc21fa7fe589e7b",
+  "aaf17958bb45b12b",
+  "29bba16bd4c59b1b",
+  "add3e7751438e253",
+  "f7d3fb3f3a746a18"
  ],
  "log": [
   {
@@ -4812,6 +4817,12 @@
    "title": "Gautam Gambhir's Message For 2027 Is All About \"Dream And Love\"",
    "post_id": "255297287672610_122267984324254288",
    "hook": "Gautam Gambhir shares his thoughts"
+  },
+  {
+   "t": "2027-01-01T10:31:30+00:00",
+   "title": "Jay Shah, Gambhir, IPL franchises lead cricket fraternity's New Year greetings - The Hans India",
+   "post_id": "255297287672610_122267989772254288",
+   "hook": "Jay Shah sends New Year greetings"
   }
  ],
  "replied": [
@@ -5612,6 +5623,11 @@
    "t": "2027-01-01T09:31:07+00:00",
    "video_id": "29361293763573362",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2027-01-01T10:31:41+00:00",
+   "video_id": "1910105666653836",
+   "why": "top story (score 9)"
   }
  ],
  "stories": [
@@ -6074,7 +6090,7 @@
  ],
  "roundup_day": "2026-12-31",
  "score_sched": {
-  "fetched": "2027-01-01T09:30:50+00:00",
+  "fetched": "2027-01-01T10:31:16+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
