@@ -986,7 +986,11 @@
   "483c47ed6f952ab0",
   "f30b9970588430fc",
   "9a7fc77f474ad128",
-  "3232cdd46e89904d"
+  "3232cdd46e89904d",
+  "ff1af01bdb66dac7",
+  "fa2dfc10616c42a7",
+  "a00bcf560a4d86a2",
+  "8bb990a666a7dc47"
  ],
  "log": [
   {
@@ -4852,6 +4856,12 @@
    "title": "Jordan goes from villain to hero as Sixers beat Renegades in dramatic finish",
    "post_id": "255297287672610_122268001292254288",
    "hook": "Sixers win dramatic match"
+  },
+  {
+   "t": "2027-01-01T14:32:20+00:00",
+   "title": "Another Sachin Record in danger, Virat Kohli 66 runs shy of clocking mighty record in 1st ODI vs Zimbabwe - SportsTak",
+   "post_id": "255297287672610_122268013310254288",
+   "hook": "Virat Kohli arrives in Kolkata ahead of Zimbabwe ODI, record on his mind"
   }
  ],
  "replied": [
@@ -5658,6 +5668,11 @@
    "t": "2027-01-01T10:31:41+00:00",
    "video_id": "1910105666653836",
    "why": "top story (score 9)"
+  },
+  {
+   "t": "2027-01-01T14:30:59+00:00",
+   "video_id": "1677830733278637",
+   "why": "evening top-3 roundup"
   }
  ],
  "stories": [
@@ -6118,9 +6133,9 @@
    "id": "1551343996841411"
   }
  ],
- "roundup_day": "2026-12-31",
+ "roundup_day": "2027-01-01",
  "score_sched": {
-  "fetched": "2027-01-01T13:01:04+00:00",
+  "fetched": "2027-01-01T14:30:59+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
