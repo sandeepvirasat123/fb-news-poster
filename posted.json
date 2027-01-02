@@ -994,7 +994,12 @@
   "7bc67b751abc53a9",
   "ab1aadffb69bb807",
   "1ebfc1d321a699ac",
-  "1f7795f1085da5e4"
+  "1f7795f1085da5e4",
+  "9523aa51e4abc053",
+  "7416ebebec12afcd",
+  "662c7d581337c0b7",
+  "a6b0e39488a5a385",
+  "8c39ffc49ebf72ad"
  ],
  "log": [
   {
@@ -4878,6 +4883,18 @@
    "title": "Prasidh-Gurnoor-Siraj in race for final pace slot as India prepare to unveil BGT squad - Rediff.com",
    "post_id": "255297287672610_122268023642254288",
    "hook": "Prasidh competes for final pace slot"
+  },
+  {
+   "t": "2027-01-02T01:31:10+00:00",
+   "title": "Virat 310 away from 10,000 runs in Asia: Rohit Sharma 2 away from 400 sixes - Bhaskar English",
+   "post_id": "255297287672610_122268069956254288",
+   "hook": "Virat approaches landmark"
+  },
+  {
+   "t": "2027-01-02T01:31:27+00:00",
+   "title": "‘Respect them’: Shami wants Indian team management to give a free hand to Kohli, Rohit - The Rahnuma Daily",
+   "post_id": "255297287672610_122268070118254288",
+   "hook": "Mohammed Shami wants more freedom for Kohli and Rohit to make their own decisions"
   }
  ],
  "replied": [
@@ -6152,11 +6169,19 @@
   {
    "t": "2027-01-01T05:34:04+00:00",
    "id": "1551343996841411"
+  },
+  {
+   "t": "2027-01-02T01:31:32+00:00",
+   "id": "1160805256862411"
+  },
+  {
+   "t": "2027-01-02T01:31:37+00:00",
+   "id": "1582301307281783"
   }
  ],
  "roundup_day": "2027-01-01",
  "score_sched": {
-  "fetched": "2027-01-02T00:30:50+00:00",
+  "fetched": "2027-01-02T01:30:51+00:00",
   "live": 0,
   "starts": [
    "2026-12-17T18:00:00+00:00",
@@ -6183,13 +6208,13 @@
   ]
  },
  "comments_day": {
-  "d": "2027-01-01",
-  "n": 20
+  "d": "2027-01-02",
+  "n": 3
  },
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2027-01-01T23:01:08+00:00",
+  "t": "2027-01-02T01:30:50+00:00",
   "google": [
    [
     "rinku singh",
@@ -6530,6 +6555,11 @@
     "indian cricket team",
     "#IndianCricketTeam",
     "500+"
+   ],
+   [
+    "babar azam",
+    "#BabarAzam",
+    "100+"
    ]
   ],
   "buzz": [
