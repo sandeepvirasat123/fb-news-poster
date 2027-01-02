@@ -1020,7 +1020,11 @@
   "580662cb4ca48a4f",
   "b7aa97744f857ae6",
   "5a6b47ba4c95f366",
-  "45e612ca7eca7f7b"
+  "45e612ca7eca7f7b",
+  "92591c4832675911",
+  "03bccaac78fcd994",
+  "d0ba2ed45cbdb770",
+  "a066902c569f62bf"
  ],
  "log": [
   {
@@ -6291,12 +6295,12 @@
  },
  "comments_day": {
   "d": "2027-01-02",
-  "n": 19
+  "n": 20
  },
  "_hot": true,
  "analytics_week": "2026-W52",
  "trending": {
-  "t": "2027-01-02T04:01:17+00:00",
+  "t": "2027-01-02T06:31:17+00:00",
   "google": [
    [
     "rinku singh",
@@ -6642,6 +6646,11 @@
     "babar azam",
     "#BabarAzam",
     "100+"
+   ],
+   [
+    "बॉर्डर-गावस्कर ट्रॉफी",
+    "#BGT",
+    "1000+"
    ]
   ],
   "buzz": [
@@ -6696,7 +6705,8 @@
    "#ShreeCharani",
    "#JaspritBumrah",
    "#Ashwin",
-   "#SLvNZ"
+   "#SLvNZ",
+   "#TravisHead"
   ]
  }
 }
