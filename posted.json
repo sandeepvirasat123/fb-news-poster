@@ -999,7 +999,13 @@
   "7416ebebec12afcd",
   "662c7d581337c0b7",
   "a6b0e39488a5a385",
-  "8c39ffc49ebf72ad"
+  "8c39ffc49ebf72ad",
+  "328b579de336f998",
+  "ea9ff4113f490ed8",
+  "6d5df207e84fa740",
+  "e259529b824522fc",
+  "8836eb2259cd1809",
+  "916aad8c32b14c4c"
  ],
  "log": [
   {
@@ -4895,6 +4901,12 @@
    "title": "‘Respect them’: Shami wants Indian team management to give a free hand to Kohli, Rohit - The Rahnuma Daily",
    "post_id": "255297287672610_122268070118254288",
    "hook": "Mohammed Shami wants more freedom for Kohli and Rohit to make their own decisions"
+  },
+  {
+   "t": "2027-01-02T03:01:15+00:00",
+   "title": "Mohammed Shami Knows Vaibhav Sooryavanshi's Weaknesses But Won't Reveal Them. Here's Why",
+   "post_id": "255297287672610_122268077282254288",
+   "hook": "Mohammed Shami praises Vaibhav"
   }
  ],
  "replied": [
@@ -6177,6 +6189,10 @@
   {
    "t": "2027-01-02T01:31:37+00:00",
    "id": "1582301307281783"
+  },
+  {
+   "t": "2027-01-02T03:01:30+00:00",
+   "id": "1222421460297929"
   }
  ],
  "roundup_day": "2027-01-01",
@@ -6209,7 +6225,7 @@
  },
  "comments_day": {
   "d": "2027-01-02",
-  "n": 3
+  "n": 8
  },
  "_hot": true,
  "analytics_week": "2026-W52",
