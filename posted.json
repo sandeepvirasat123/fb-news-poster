@@ -1005,7 +1005,9 @@
   "6d5df207e84fa740",
   "e259529b824522fc",
   "8836eb2259cd1809",
-  "916aad8c32b14c4c"
+  "916aad8c32b14c4c",
+  "cfb54645daed6111",
+  "71b3fa8115856ead"
  ],
  "log": [
   {
@@ -4907,6 +4909,12 @@
    "title": "Mohammed Shami Knows Vaibhav Sooryavanshi's Weaknesses But Won't Reveal Them. Here's Why",
    "post_id": "255297287672610_122268077282254288",
    "hook": "Mohammed Shami praises Vaibhav"
+  },
+  {
+   "t": "2027-01-02T03:31:13+00:00",
+   "title": "India Wins Third ICC Men’s T20 World Cup Title; President, Vice President and PM Congratulate Winning Team - News On AIR",
+   "post_id": "255297287672610_122268079682254288",
+   "hook": "India claims third T20 title"
   }
  ],
  "replied": [
@@ -5723,6 +5731,11 @@
    "t": "2027-01-01T16:01:11+00:00",
    "video_id": "1189500373778728",
    "why": "top story (score 11)"
+  },
+  {
+   "t": "2027-01-02T03:31:13+00:00",
+   "video_id": "29751704087827846",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -6193,6 +6206,10 @@
   {
    "t": "2027-01-02T03:01:30+00:00",
    "id": "1222421460297929"
+  },
+  {
+   "t": "2027-01-02T03:32:08+00:00",
+   "id": "1703937201475444"
   }
  ],
  "roundup_day": "2027-01-01",
@@ -6225,7 +6242,7 @@
  },
  "comments_day": {
   "d": "2027-01-02",
-  "n": 8
+  "n": 9
  },
  "_hot": true,
  "analytics_week": "2026-W52",
