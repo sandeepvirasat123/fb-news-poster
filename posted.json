@@ -1015,7 +1015,12 @@
   "1ac2756813b24685",
   "e97d148913fe6731",
   "22d42a6e6cfcce09",
-  "7e5969cbb45b4ae3"
+  "7e5969cbb45b4ae3",
+  "2979a9731fdb6fbe",
+  "580662cb4ca48a4f",
+  "b7aa97744f857ae6",
+  "5a6b47ba4c95f366",
+  "45e612ca7eca7f7b"
  ],
  "log": [
   {
@@ -4935,6 +4940,12 @@
    "title": "Travis Head makes Australia captaincy call, Starc remains on track for Sydney Test - The Guardian",
    "post_id": "255297287672610_122268086984254288",
    "hook": "Travis Head makes captaincy decision"
+  },
+  {
+   "t": "2027-01-02T06:01:44+00:00",
+   "title": "एशिया कप के लिए बांग्लादेश नहीं जाएगी टीम इंडिया? BCCI के रुख से PCB चीफ मोहस‍िन नकवी परेशान - AajTak",
+   "post_id": "255297287672610_122268095810254288",
+   "hook": "भारतीय टीम ने एशिया कप में बांग्लादेश के साथ मैच खेलने से इनकार कर दिया है।"
   }
  ],
  "replied": [
@@ -5761,6 +5772,11 @@
    "t": "2027-01-02T04:32:09+00:00",
    "video_id": "2393975628069068",
    "why": "top story (score 11)"
+  },
+  {
+   "t": "2027-01-02T06:01:49+00:00",
+   "video_id": "1695450399045143",
+   "why": "top story (score 8)"
   }
  ],
  "stories": [
@@ -6275,7 +6291,7 @@
  },
  "comments_day": {
   "d": "2027-01-02",
-  "n": 15
+  "n": 19
  },
  "_hot": true,
  "analytics_week": "2026-W52",
